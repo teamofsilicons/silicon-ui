@@ -35,6 +35,8 @@ export function Sidebar({ nav }: { nav: NavCategory[] }) {
   if (openedAt !== pathname) { setOpenedAt(pathname); setOpen(false); }
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
+      // A demo on the page that answers ⌘K itself (App shell's command palette) has already taken it.
+      if (event.defaultPrevented) return;
       if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") { event.preventDefault(); setOpen(true); search.current?.focus(); }
     };
     window.addEventListener("keydown", onKey);

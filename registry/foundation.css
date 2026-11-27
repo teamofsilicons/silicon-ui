@@ -24,6 +24,9 @@
   --border: oklch(93.5% 0 0);
   --border-subtle: oklch(96.5% 0 0);
   --border-strong: oklch(82% 0 0);
+  /* An app frame (AppShell): the canvas around the page box, and the page box's hairline (#e5e7eb in light). */
+  --canvas: var(--neutral-2);
+  --page-line: oklch(92.8% .006 264);
   --accent: oklch(33% 0 0);
   --accent-strong: oklch(24% 0 0);
   --accent-subtle: oklch(33% 0 0 / .1);
@@ -167,6 +170,8 @@
   --border: oklch(29% 0 0);
   --border-subtle: oklch(25% 0 0);
   --border-strong: oklch(40% 0 0);
+  --canvas: var(--background);
+  --page-line: var(--border);
   --focus-ring: transparent;
   --accent: oklch(80% 0 0);
   --accent-strong: oklch(91% 0 0);
