@@ -2,6 +2,16 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28
+
+### Added
+
+- **[Search field](https://ui.teamofsilicons.com/search-field) `hideLabel` (experimental).** The label stays for screen readers but isn't shown, for a field whose place says what it searches, such as a sidebar's head. `--search-field-border` sets the resting border (default `--border-strong`); hover and focus still darken it. Both come from the Apps store's sidebar, which reached into the component for them.
+
+### Fixed
+
+- **Search field's clear button draws its cross at full size.** The button now resets its padding: the browser's own (1px 6px) left the 16px cross 12px of room, so a page with `svg { max-width: 100% }` squeezed it narrow (as in the Apps store).
+
 ## 2026-11-18
 
 ### Changed
