@@ -3783,7 +3783,41 @@
           "motion",
           "product"
         ],
-        "status": "stable"
+        "status": "stable",
+        "experimentalProps": {
+          "UserMenu": {
+            "triggerSize": [
+              "*"
+            ],
+            "fullWidth": [
+              "*"
+            ],
+            "accounts": [
+              "*"
+            ],
+            "currentAccountId": [
+              "*"
+            ],
+            "onSwitch": [
+              "*"
+            ],
+            "onAddAccount": [
+              "*"
+            ],
+            "onManageAccounts": [
+              "*"
+            ],
+            "accountLabels": [
+              "*"
+            ],
+            "side": [
+              "*"
+            ],
+            "presentation": [
+              "*"
+            ]
+          }
+        }
       }
     },
     {

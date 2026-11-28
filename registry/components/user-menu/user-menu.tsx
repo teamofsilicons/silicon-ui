@@ -5,7 +5,7 @@ import type { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, PointerEvent
 import { createPortal } from "react-dom";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import type { PanInfo, Transition, Variants } from "motion/react";
-import { ChevronDown, LoaderCircle, LogOut, Monitor, Moon, Sun, SunMoon } from "lucide-react";
+import { Check, ChevronDown, ChevronsUpDown, LoaderCircle, LogOut, Monitor, Moon, Sun, SunMoon, UserRoundPlus, UsersRound } from "lucide-react";
 import { motionTokens } from "@/lib/motion-tokens";
 import { useNearestItem } from "@/lib/fluid-hover";
 import styles from "./user-menu.module.css";
@@ -28,6 +28,17 @@ const themes: { value: ThemePreference; label: string; icon: ReactNode }[] = [
 
 export interface UserMenuUser { name: string; email: string; plan?: string; avatarSrc?: string; avatarSrcSet?: string }
 export interface UserMenuItem { label: string; icon?: ReactNode; keys?: string[]; onSelect?: () => void }
+/** One account signed in on this browser, for a menu that switches between them. */
+export interface UserMenuAccount {
+  /** Stable id, passed to onSwitch. */
+  id: string;
+  name: string;
+  /** The line under the name, such as "c:anil" or an email. */
+  handle?: string;
+  avatarSrc?: string;
+  /** A work account's organisation, shown after the handle. */
+  org?: string;
+}
 
 /**
  * The account menu behind a person's photo in an app's top bar. It holds a compact identity header, a short group of account
@@ -52,11 +63,36 @@ export interface UserMenuProps {
   onSignOut?: () => void | Promise<unknown>;
   signOutKeys?: string[];
   align?: "start" | "center" | "end";
-  /** Shows the name and a chevron beside the avatar from 640px up. */
+  /** Shows the name and a chevron beside the avatar from 640px up (at every width with `fullWidth`). */
   showName?: boolean;
+  /** Experimental. The trigger's height: `md` (default) a 40px pill with a 32px photo; `sm` a 32px row with a 24px photo. */
+  triggerSize?: "sm" | "md";
+  /** Experimental. A sidebar's account row, as Silicon Accounts draws it: the trigger fills its container with the nav
+   *  rows' corner, the photo a rounded square, the name taking the room (not capped), up-down chevrons at the end. The
+   *  name and chevrons stay under 640px. Use with `showName`, `triggerSize="sm"` and `side="top"`. */
+  fullWidth?: boolean;
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;
+  /** Experimental. Every account signed in on this browser, the current one included. The menu lists them as a choice
+   *  (photo, name, handle and org, a tick on the current one) in place of the identity header. */
+  accounts?: UserMenuAccount[];
+  /** Experimental. The `accounts` entry that is signed in now. */
+  currentAccountId?: string;
+  /** Experimental. Called with another account's id when it is chosen; the menu closes first. */
+  onSwitch?: (accountId: string) => void;
+  /** Experimental. Shows "Add another account" under the accounts. */
+  onAddAccount?: () => void;
+  /** Experimental. Shows "Your accounts" under the accounts. */
+  onManageAccounts?: () => void;
+  /** Experimental. Words for the two account lines. */
+  accountLabels?: { add?: string; manage?: string };
+  /** Experimental. Where the panel opens: by default below, or above when there is no room; `top` always above (a
+   *  sidebar's foot). */
+  side?: "auto" | "top";
+  /** Experimental. `list` draws no trigger and no popup: the accounts and actions are rows in place, for a phone sheet
+   *  that already holds the sidebar. Status and theme switches are left out there. */
+  presentation?: "menu" | "list";
   /** Renders the desktop panel in a portal on the body. Pass false to keep it inside the trigger's wrapper. */
   portal?: boolean;
   /** The trigger button, for returning focus after the menu is swapped out. */
@@ -142,7 +178,7 @@ function focusStop(stop: HTMLElement | undefined) {
   target?.focus({ preventScroll: true });
 }
 
-export function UserMenu({ user, status: statusProp, defaultStatus = "available", onStatusChange, theme: themeProp, defaultTheme = "system", onThemeChange, showTheme = true, items = [], onSignOut, signOutKeys, align = "end", showName = false, open: openProp, defaultOpen = false, onOpenChange, portal = true, ref, className }: UserMenuProps) {
+export function UserMenu({ user, status: statusProp, defaultStatus = "available", onStatusChange, theme: themeProp, defaultTheme = "system", onThemeChange, showTheme = true, items = [], onSignOut, signOutKeys, align = "end", showName = false, triggerSize = "md", fullWidth = false, accounts, currentAccountId, onSwitch, onAddAccount, onManageAccounts, accountLabels, side = "auto", presentation = "menu", open: openProp, defaultOpen = false, onOpenChange, portal = true, ref, className }: UserMenuProps) {
   const id = useId();
   const menuId = `${id}-menu`;
   const triggerId = `${id}-trigger`;
@@ -221,7 +257,8 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
         const wanted = align === "start" ? rect.left : align === "center" ? rect.left + rect.width / 2 - width / 2 : rect.right - width;
         left = Math.min(Math.max(12, wanted), window.innerWidth - width - 12);
         const below = rect.bottom + 8;
-        top = below + height > window.innerHeight - 12 && rect.top - 8 - height > 12 ? rect.top - 8 - height : below;
+        const above = rect.top - 8 - height;
+        top = side === "top" ? Math.max(12, above) : below + height > window.innerHeight - 12 && above > 12 ? above : below;
         panel.style.left = `${left}px`;
         panel.style.top = `${top}px`;
       }
@@ -235,7 +272,7 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
     window.addEventListener("resize", place);
     window.addEventListener("scroll", place, true);
     return () => { window.removeEventListener("resize", place); window.removeEventListener("scroll", place, true); };
-  }, [open, sheet, inline, align]);
+  }, [open, sheet, inline, align, side]);
 
   // Outside presses close the panel. The sheet has its own scrim.
   useEffect(() => {
@@ -352,18 +389,80 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
   const row = reduced ? undefined : rowMotion;
   const menuProps = { id: menuId, role: "menu", "aria-labelledby": triggerId, tabIndex: -1, onKeyDown };
 
+  const switching = accounts !== undefined && accounts.length > 0;
+  const addLabel = accountLabels?.add ?? "Add another account";
+  const manageLabel = accountLabels?.manage ?? "Your accounts";
+  function choose(accountId: string) {
+    close(accountId === currentAccountId);
+    if (accountId !== currentAccountId) onSwitch?.(accountId);
+  }
+  /** The account lines (add, manage) as rows of the given kind. */
+  const accountActions = [
+    onAddAccount ? { label: addLabel, icon: <UserRoundPlus size={16} strokeWidth={1.75} />, run: onAddAccount } : null,
+    onManageAccounts ? { label: manageLabel, icon: <UsersRound size={16} strokeWidth={1.75} />, run: onManageAccounts } : null,
+  ].filter(action => action !== null);
+  const accountText = (account: UserMenuAccount) => <span className={styles.accountText}>
+    <span className={styles.accountName}>{account.name}</span>
+    {account.handle || account.org ? <span className={styles.accountHandle}>{[account.handle, account.org].filter(Boolean).join(" · ")}</span> : null}
+  </span>;
+
+  // presentation="list": the rows in place, ordinary buttons in the page's tab order.
+  if (presentation === "list") {
+    return <div className={[styles.inPlace, className].filter(Boolean).join(" ")}>
+      {switching ? <div role="group" aria-label="Accounts" className={styles.inPlaceGroup}>
+        {accounts.map(account => <button key={account.id} type="button" className={styles.item} data-account="" aria-current={account.id === currentAccountId || undefined} onClick={() => { if (account.id !== currentAccountId) onSwitch?.(account.id); }}>
+          <Face user={{ name: account.name, email: account.handle ?? "", avatarSrc: account.avatarSrc }} size="sm" />
+          {accountText(account)}
+          {account.id === currentAccountId ? <Check className={styles.tick} size={16} strokeWidth={2} aria-label="Current account" /> : null}
+        </button>)}
+      </div> : null}
+      <div className={styles.inPlaceGroup}>
+        {[...accountActions, ...items.map(item => ({ label: item.label, icon: item.icon, run: item.onSelect }))].map(action => <button key={action.label} type="button" className={styles.item} onClick={() => action.run?.()}>
+          <span className={styles.icon} aria-hidden="true">{action.icon}</span><span className={styles.itemLabel}>{action.label}</span>
+        </button>)}
+        <button type="button" className={styles.item} aria-busy={signingOut || undefined} onClick={() => {
+          if (pending.current) return;
+          const result = onSignOut?.();
+          if (!result || typeof result.then !== "function") return;
+          pending.current = true; setSigningOut(true);
+          const done = () => { pending.current = false; if (mounted.current) setSigningOut(false); };
+          result.then(done, done);
+        }}>
+          <span className={styles.icon} aria-hidden="true">{signingOut ? <LoaderCircle className={styles.spinner} size={16} strokeWidth={1.75} /> : <LogOut size={16} strokeWidth={1.75} />}</span>
+          <span className={styles.itemLabel}><Rise text={signingOut ? "Signing out" : "Sign out"} reduced={reduced} /></span>
+        </button>
+      </div>
+    </div>;
+  }
+
   const content = <>
-    <motion.div className={styles.header} variants={row}>
+    {switching ? null : <motion.div className={styles.header} variants={row}>
       <Face user={user} status={showStatus ? status : undefined} size="md" />
       <div className={styles.identity}>
         <div className={styles.nameRow}><span className={styles.name}>{user.name}</span>{user.plan && <span className={styles.plan}>{user.plan}</span>}</div>
         <span className={styles.email} title={user.email}>{user.email}</span>
       </div>
-    </motion.div>
+    </motion.div>}
     <div ref={listRef} className={styles.list} onFocus={onListFocus} onPointerMove={onListPointerMove} onClick={nearest.onClick} onPointerLeave={onListPointerLeave}>
       <motion.span className={styles.highlight} data-tone={highlight?.tone} aria-hidden="true" initial={false}
         animate={highlight ? { y: highlight.top, height: highlight.height, opacity: 1 } : { opacity: 0 }}
         transition={{ default: glide, opacity: { duration: reduced ? 0 : motionTokens.duration.instant } }} />
+      {switching && <div role="group" aria-label="Accounts">
+        {accounts.map(account => <motion.button key={account.id} type="button" role="menuitemradio" aria-checked={account.id === currentAccountId} tabIndex={-1} className={styles.item} data-account="" data-stop="item" data-label={account.name} variants={row}
+          onClick={() => choose(account.id)}>
+          <Face user={{ name: account.name, email: account.handle ?? "", avatarSrc: account.avatarSrc }} size="sm" />
+          {accountText(account)}
+          {account.id === currentAccountId ? <Check className={styles.tick} size={16} strokeWidth={2} aria-hidden="true" /> : null}
+        </motion.button>)}
+      </div>}
+      {accountActions.length > 0 && <>
+        <div className={styles.separator} role="separator" />
+        {accountActions.map(action => <motion.button key={action.label} type="button" role="menuitem" tabIndex={-1} className={styles.item} data-stop="item" data-label={action.label} variants={row}
+          onClick={() => { close(true); action.run(); }}>
+          <span className={styles.icon} aria-hidden="true">{action.icon}</span>
+          <span className={styles.itemLabel}>{action.label}</span>
+        </motion.button>)}
+      </>}
       {items.length > 0 && <>
         <div className={styles.separator} role="separator" />
         {items.map(item => <motion.button key={item.label} type="button" role="menuitem" tabIndex={-1} className={styles.item} data-stop="item" data-label={item.label} variants={row}
@@ -407,12 +506,12 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
     </motion.div>}
   </AnimatePresence>;
 
-  return <span ref={rootRef} className={styles.root}>
-    <button ref={setTriggerRef} id={triggerId} type="button" className={[styles.trigger, className].filter(Boolean).join(" ")} data-state={open ? "open" : "closed"} data-name={showName || undefined}
-      aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined} aria-label={`Account menu, ${user.name}, ${user.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join("")}${showStatus ? `, ${statusLabel(status)}` : ""}`}
+  return <span ref={rootRef} className={styles.root} data-full={fullWidth || undefined}>
+    <button ref={setTriggerRef} id={triggerId} type="button" className={[styles.trigger, className].filter(Boolean).join(" ")} data-state={open ? "open" : "closed"} data-name={showName || undefined} data-size={triggerSize} data-full={fullWidth || undefined}
+      aria-haspopup="menu" aria-expanded={open} aria-controls={open ? menuId : undefined} aria-label={switching ? `Accounts, signed in as ${user.name}` : `Account menu, ${user.name}, ${user.name.trim().split(/\s+/).slice(0, 2).map(part => part[0]?.toUpperCase()).join("")}${showStatus ? `, ${statusLabel(status)}` : ""}`}
       onClick={onTriggerClick} onKeyDown={onTriggerKeyDown}>
       <Face user={user} status={showStatus ? status : undefined} size="sm" />
-      {showName && <><span className={styles.triggerName}>{user.name}</span><ChevronDown className={styles.chevron} size={16} strokeWidth={1.75} aria-hidden="true" /></>}
+      {showName && <><span className={styles.triggerName}>{user.name}</span>{switching || fullWidth ? <ChevronsUpDown className={styles.chevron} data-switch="" size={16} strokeWidth={1.75} aria-hidden="true" /> : <ChevronDown className={styles.chevron} size={16} strokeWidth={1.75} aria-hidden="true" />}</>}
     </button>
     {sheet ? createPortal(bottomSheet, document.body) : inline ? panel : hydrated ? createPortal(panel, document.body) : null}
   </span>;
