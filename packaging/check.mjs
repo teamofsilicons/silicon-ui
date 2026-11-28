@@ -11,6 +11,11 @@
  *   font-size  px or rem                                                                → var(--text-*)
  *   z-index    10 and above (or -10 and below)                                          → var(--layer-*)
  *
+ * And fails any CSS file in the project (whatever `css` and `ignore` say) that makes the page itself scroll, since
+ * AppShell's page box is the one scroller (docs/rules.md, "The frame holds still"):
+ *
+ *   frame      overflow on html, body or :root, or a vh/dvh/svh/lvh height on them (min-height is fine) → leave scrolling to AppShell
+ *
  * Allowed everywhere: 0, auto, inherit and other keywords, anything inside var() (including fallbacks), and
  * font-relative or layout-relative units (em, %, ch, vw, vh, cq*). 1px and -1px are allowed in spacing: they are
  * hairline alignments against a border, not space. z-index from -9 to 9 is a local order inside a component. Mask properties are not colours (only their alpha is used). Custom property definitions (--x: …) are not
@@ -50,6 +55,7 @@ const FIX = {
   radius: "use a radius token: var(--radius-detail|control|container|overlay|full)",
   color: "use a colour token: var(--foreground), var(--text-secondary), var(--border), var(--accent) …",
   "font-size": "use a type token: var(--text-xs|sm|base|lg|xl|2xl|3xl|4xl|5xl)",
+  frame: "the page itself never scrolls: put content in AppShell's page box (it scrolls) and long sidebar lists in its nav slot (it scrolls); see docs/rules.md, \"The frame holds still\"",
   layer: "use a layer token: var(--layer-raised|sticky|overlay|dialog|popover|dropdown|toast|tooltip); -9 to 9 is fine for order inside a component",
 };
 
@@ -116,6 +122,30 @@ export function checkCss(css) {
     }
     const color = /^(?:-webkit-)?mask/.test(property) ? null : bare.match(COLOR);
     if (color) problems.push({ rule: "color", line, property, value, raw: color[0] });
+  }
+  return problems;
+}
+
+const PAGE_ROOT = /^(?:html|body|:root)(?![\w-])/;
+const VIEWPORT = /(?<![\w.-])(?:\d*\.)?\d+[dsl]?vh\b/;
+
+/** Whether a rule's selector styles the page itself: html, body or :root as the last compound of any of its parts
+ *  (`html`, `:global(body)`, `html:has(.shell)`; not `body .card`). */
+function stylesPageRoot(selector) {
+  return selector.split(",").some(part => {
+    const last = part.replace(/:global\(([^()]*)\)/g, "$1").trim().split(/\s*[\s>+~]\s*/).pop() ?? "";
+    return PAGE_ROOT.test(last);
+  });
+}
+
+/** Rules that make the window scroll or set its height: the frame AppShell owns. */
+export function checkFrame(css) {
+  const problems = [];
+  for (const { property, value, line, selector, keyframes } of declarations(css)) {
+    if (keyframes || property.startsWith("--") || !stylesPageRoot(selector)) continue;
+    const bare = withoutVars(value);
+    if (/^overflow(?:-[xy]|-block|-inline)?$/.test(property) && !/^visible$/i.test(bare)) problems.push({ rule: "frame", line, property, value, raw: bare });
+    else if (/^(?:height|block-size)$/.test(property) && VIEWPORT.test(bare)) problems.push({ rule: "frame", line, property, value, raw: bare.match(VIEWPORT)[0] });
   }
   return problems;
 }
@@ -198,16 +228,23 @@ function runCli(args) {
   }
 
   let failed = 0, legacy = 0;
+  // The frame rule reads every CSS file, the ignored ones (a globals or base file) included.
+  const frameFiles = named.length ? named.map(file => path.relative(root, path.resolve(file)).split(path.sep).join("/")) : walk(root, root).filter(file => /\.css$/.test(file));
+  let frameFailed = 0;
+  for (const file of frameFiles) {
+    if (!/\.css$/.test(file)) continue;
+    const problems = checkFrame(fs.readFileSync(path.join(root, file), "utf8"));
+    if (problems.length) { frameFailed++; console.error(report(file, problems)); }
+  }
   for (const file of files) {
     const problems = checkCss(fs.readFileSync(path.join(root, file), "utf8"));
     const over = overBaseline(problems, baseline[file]);
     legacy += problems.length - over.length;
     if (over.length) { failed++; console.error(report(file, problems.length > over.length ? problems : over, baseline[file])); }
   }
-  if (failed) {
-    console.error(`\nsilicon-ui-check: ${failed} file${failed === 1 ? " uses" : "s use"} raw values where Silicon UI has tokens.`);
-    return 1;
-  }
+  if (frameFailed) console.error(`\nsilicon-ui-check: ${frameFailed} file${frameFailed === 1 ? " makes" : "s make"} the page itself scroll; AppShell's page box is the one scroller.`);
+  if (failed) console.error(`\nsilicon-ui-check: ${failed} file${failed === 1 ? " uses" : "s use"} raw values where Silicon UI has tokens.`);
+  if (failed || frameFailed) return 1;
   console.log(`silicon-ui-check: ${files.length} files on tokens${legacy ? ` (${legacy} older raw values tolerated by the baseline; it only goes down)` : ""}.`);
   return 0;
 }
@@ -221,6 +258,10 @@ function runHook() {
   const file = path.relative(root, path.resolve(target)).split(path.sep).join("/");
   const messages = [];
 
+  if (/\.css$/.test(file)) {
+    const frame = checkFrame(fs.readFileSync(target, "utf8"));
+    if (frame.length) messages.push(report(file, frame));
+  }
   if (/\.css$/.test(file) && matches(file, config.css) && !matches(file, config.ignore)) {
     const problems = checkCss(fs.readFileSync(target, "utf8"));
     const allowed = readBaseline(path.join(root, config.baseline))[file];
