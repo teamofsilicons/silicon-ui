@@ -1,0 +1,73 @@
+{
+  "name": "user-menu",
+  "title": "User menu",
+  "status": "stable",
+  "checkedAt": "2026-11-28T01:02:24.588Z",
+  "scope": "whole component",
+  "passed": false,
+  "checks": [
+    {
+      "id": "tokens",
+      "title": "Spacing, radius, colour and type use tokens",
+      "required": true,
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "motion",
+      "title": "Motion uses --duration-*, --ease-* and motionTokens",
+      "required": true,
+      "ok": false,
+      "detail": [
+        "raw value: .8s",
+        "raw value: 2.4s"
+      ]
+    },
+    {
+      "id": "reduced-motion",
+      "title": "Respects reduced motion",
+      "required": true,
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "composition",
+      "title": "Built from Silicon UI components where they exist",
+      "required": false,
+      "ok": false,
+      "detail": [
+        "Raw <button> (5). Reviewer: is a Silicon UI component the better choice here?"
+      ]
+    },
+    {
+      "id": "registry",
+      "title": "Registered with title, description, category and status",
+      "required": true,
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "demo",
+      "title": "Has a demo (and so a Storybook story)",
+      "required": true,
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "changelog",
+      "title": "Named in CHANGELOG.md",
+      "required": true,
+      "ok": true,
+      "detail": []
+    },
+    {
+      "id": "docs",
+      "title": "Every prop has a doc comment",
+      "required": false,
+      "ok": false,
+      "detail": [
+        "Undocumented: UserMenuProps.user, UserMenuProps.defaultStatus, UserMenuProps.onStatusChange, UserMenuProps.theme, UserMenuProps.defaultTheme, UserMenuProps.onSignOut, UserMenuProps.signOutKeys, UserMenuProps.align, UserMenuProps.open, UserMenuProps.defaultOpen, UserMenuProps.onOpenChange, UserMenuProps.className"
+      ]
+    }
+  ]
+}
