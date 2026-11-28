@@ -67,8 +67,8 @@
 
 /* The shell's own Search button (with commands and no search slot): a soft row the sidebar's width, the label at the
    start in the muted ink, the shortcut's key at the end. The sidebar clips outside its box, so focus is drawn inside. */
-.search { display: flex; width: 100%; height: var(--control-height-sm); min-width: 0; align-items: center; gap: var(--space-related); padding: 0 var(--space-related); border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--surface-muted); color: var(--text-muted); cursor: text; font: var(--label); text-decoration: none; letter-spacing: var(--label-tracking); transition: background-color var(--duration-fast) var(--ease-standard); }
-.search:hover { background: var(--surface-pressed); color: var(--text-muted); }
+.search { display: flex; width: 100%; height: var(--control-height-sm); min-width: 0; align-items: center; gap: var(--space-related); padding: 0 var(--space-related); border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--surface-muted); color: var(--text-muted); cursor: text; font: var(--label); letter-spacing: var(--label-tracking); transition: background-color var(--duration-fast) var(--ease-standard); }
+.search:hover { background: var(--surface-pressed); }
 .search:focus-visible { --focus-outline-offset: -2px; }
 .search > svg { flex: none; }
 .searchLabel { min-width: 0; flex: 1; overflow: hidden; text-align: start; text-overflow: ellipsis; white-space: nowrap; }

@@ -61,7 +61,6 @@ function Frame(props: Partial<AppShellProps>) {
       <ButtonLink href="#docs" variant="soft" size="xs">Docs</ButtonLink>
     </>}
     commands={commands}
-    searchHref="#search"
     onCommand={item => {
       if (all.some(entry => entry.id === item.id)) setPage(item.id);
       props.onCommand?.(item);
@@ -95,8 +94,9 @@ export default defineDemo<AppShellProps>({
   account={place => place === "sidebar" ? <ProfileMenu /> : <ProfileList />}
   links={<ButtonLink href="https://developers.example.com" variant="soft" size="xs">Developers</ButtonLink>}
   commands={commands}            // ⌘K, and a Search row at the sidebar's head
-  searchHref="/search"           // without script, the Search row is a link here
   onCommand={item => run(item)}
+  // An app whose content people search puts a field there instead (⌘K still opens the commands):
+  // search={<form action="/" role="search"><SearchField label="Search apps" hideLabel name="q" … /></form>}
   storageKey="console.sidebar-step"
   onNavigate={({ href, event }) => {
     event.preventDefault();
