@@ -110,7 +110,7 @@ export default defineDemo<AppShellProps>({
   examples: [
     {
       title: "Icons only (rail)",
-      description: "rail lets the sidebar fold to its icons: drag the handle narrower than the first width, press the button at the brand's end, or ⌘B. The words show in a tip beside each icon. A section that can't be icons (Reports, a tree) is one icon that opens it in a flyout. brandMark is the brand's glyph for the rail's head; the account row is its photo. This one starts folded (defaultRail).",
+      description: "rail lets the sidebar fold to its icons: drag the handle narrower than the first width, or press ⌘B. The words show in a tip beside each icon. A section that can't be icons (Reports, a tree) is one icon that opens it in a flyout. brandMark is the brand's glyph for the rail's head; the account row is its photo. This one starts folded (defaultRail).",
       render: () => <div style={box}><Frame rail defaultRail brandMark={<Mark />} mainId="shell-rail-demo" /></div>,
       stage: { layout: "fill", minHeight: 660 },
     },
@@ -125,7 +125,7 @@ export default defineDemo<AppShellProps>({
   // An app whose content people search puts a field there instead (⌘K still opens the commands):
   // search={<form action="/" role="search"><SearchField label="Search apps" hideLabel name="q" … /></form>}
   storageKey="console.sidebar-step"
-  rail                           // fold to icons: drag narrower, the button, or ⌘B
+  rail                           // fold to icons: drag narrower, or ⌘B
   brandMark={<a href="/" aria-label="Home"><Logo /></a>}
   onNavigate={({ href, event }) => {
     event.preventDefault();

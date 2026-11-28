@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
-import { ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
+import { Menu, Search, X } from "lucide-react";
 import { SidebarRailContext, useRailTip, useSidebarRail } from "@/lib/sidebar-rail";
 import { BottomSheet } from "../bottom-sheet/bottom-sheet";
 import { Button } from "../button/button";
@@ -54,7 +54,7 @@ export interface AppShellProps {
    *  `{storageKey}:rail`). Without it the width resets on reload. */
   storageKey?: string;
   /** Lets the sidebar fold into a rail: its icons alone, the words in a tip beside each. Dragging the handle narrower
-   *  than the first step, the collapse button at the brand's end, or ⌘B (Ctrl B elsewhere) folds it; the same widen it
+   *  than the first step or ⌘B (Ctrl B elsewhere) folds it; the same widen it
    *  back to the last width. In the rail NavList rows are icons (a row without one shows its initials), a section that
    *  can't be icons (one that opens and closes, holds sections, or has rows without icons) is one icon that opens it in a
    *  flyout, AccountMenu is the photo, `search` is a button that widens the sidebar and goes to the field, and `links`
@@ -65,10 +65,6 @@ export interface AppShellProps {
   /** The brand's mark alone, for the rail's head: a square logo, usually the same link home. Without it the rail's head
    *  shows the start of `brand`. */
   brandMark?: ReactNode;
-  /** The collapse button's name, and the tip it shows. */
-  collapseLabel?: string;
-  /** The expand button's name in the rail. */
-  expandLabel?: string;
   /** Names the sidebar for screen readers. */
   sidebarLabel?: string;
   /** The phone menu's title and the menu button's name. */
@@ -208,11 +204,11 @@ function useScrollEdges() {
 
 type SidebarSlots = Pick<AppShellProps, "brand" | "brandMark" | "search" | "nav" | "account" | "links" | "linksLabel">;
 
-/** An icon button of the sidebar's head (collapse, expand, search in the rail), with its words in a tip in the rail. */
-function HeadButton({ label, icon, onClick, keys, className = styles.railButton }: { label: string; icon: ReactNode; onClick: () => void; keys?: string; className?: string }) {
+/** An icon button of the rail's head (Search, when the app's search is a field), with its words in a tip. */
+function HeadButton({ label, icon, onClick, keys }: { label: string; icon: ReactNode; onClick: () => void; keys?: string }) {
   const tip = useRailTip(true);
   return <>
-    <button type="button" className={className} aria-label={label} aria-keyshortcuts={keys} onClick={event => { tip.anchor.onPointerDown?.(); onClick(); event.currentTarget.blur(); }} {...tip.anchor}>{icon}</button>
+    <button type="button" className={styles.railButton} aria-label={label} aria-keyshortcuts={keys} onClick={event => { tip.anchor.onPointerDown?.(); onClick(); event.currentTarget.blur(); }} {...tip.anchor}>{icon}</button>
     <span {...tip.tip} className={styles.tip}>{label}</span>
   </>;
 }
@@ -351,7 +347,7 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls, railed, onR
  */
 export function AppShell({
   brand, brandMark, search, nav, account, links, children, onNavigate, steps = DEFAULT_STEPS, defaultStep, storageKey,
-  rail: railable = false, defaultRail = false, collapseLabel = "Collapse sidebar", expandLabel = "Expand sidebar",
+  rail: railable = false, defaultRail = false,
   sidebarLabel = "Sidebar", menuLabel = "Menu", linksLabel = "Other sites", skipLabel = "Skip to content", mainId = "main",
   commands, onCommand, commandsOpen, onCommandsOpenChange, commandsLabel = "Search pages and actions", commandsPlaceholder = "Search pages and actions",
   searchLabel = "Search", className,
@@ -474,14 +470,6 @@ export function AppShell({
         )}
         {/* A handle does nothing without script, so it appears once script runs. */}
         {scripted && !narrow && (steps.length > 1 || railable) ? <SidebarResize steps={steps} step={step} defaultStep={first} onStep={setStep} controls={sidebarId} railed={railed} onRail={railable ? setRail : undefined} /> : null}
-        {/* Folding and unfolding: a round button on the seam between the sidebar and the page, always there, beside the
-            edge you drag. A handle does nothing without script, so this appears once script runs too. */}
-        {scripted && !narrow && railable ? (
-          <HeadButton
-            label={railed ? expandLabel : collapseLabel} keys={apple ? "Meta+B" : "Control+B"} onClick={() => setRail(!railed)} className={styles.seamToggle}
-            icon={railed ? <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" /> : <ChevronLeft size={14} strokeWidth={2.2} aria-hidden="true" />}
-          />
-        ) : null}
         <main id={mainId} className={styles.main} tabIndex={-1}>{children}</main>
       </div>
       {/* The phone menu without script: a native popover, BottomSheet's place and corners. */}
