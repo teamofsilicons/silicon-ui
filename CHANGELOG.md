@@ -2,12 +2,13 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
-## Unreleased
+## 2026-11-28, 0.7.2
 
 ### Added
 
 - **[Page bar](https://ui.teamofsilicons.com/page-bar) (experimental, Anil).** The bar at the top of a page that Silicon Accounts and the Apps store each keep a copy of (designed 2026-11-07): on a nested page a link back to the parent, the page's title as its h1 on the line below (the `--h1` role), and the page's actions at the title's end. It is pinned to the top of what scrolls, AppShell's page box or the window, clear of AppShell's phone top bar (`--top-height`), on `--surface` with a line under it. `titleId` names a region by the title. A page in the sidebar passes no `parent`, so its bar is one line shorter. It is a component, not a block, and not [Page header](https://ui.teamofsilicons.com/page-header), the project header block that condenses as it scrolls. To use it, opt in with `siliconUi({ allowExperimental: ["page-bar"] })`.
 - **[Breadcrumb](https://ui.teamofsilicons.com/breadcrumb) `includesCurrent` (experimental).** `includesCurrent={false}` leaves the current page out: every item links back up and none is marked current, so `items` can be a lone parent link. Page bar uses it; it replaces the `.bar li:last-child { display: none }` both apps use to hide the current crumb. To use it, opt in with `siliconUi({ allowExperimental: ["breadcrumb"] })`.
+- A new component and a new opt-in Breadcrumb option; nothing else changed: a patch release on npm (**0.7.2**). Apps on `^0.7.0` get it with their next install.
 
 ## 2026-11-28, 0.7.1
 
