@@ -25,9 +25,12 @@ export interface AppShellNavigation {
 export interface AppShellProps {
   /** The product's wordmark, usually a link home. At the sidebar's head from 900px, in the top bar under 900px. */
   brand: ReactNode;
-  /** Under the brand, above the navigation: a search field or a button that opens search. With `commands` and no
-   *  `search`, the shell draws its own Search button, which opens the command palette (⌘K or Ctrl K). */
+  /** Under the brand, above the navigation: your own search control, in place of the shell's. Without it, the shell
+   *  draws one Search row when there are `commands` or a `searchHref`: it opens the command palette (⌘K or Ctrl K). */
   search?: ReactNode;
+  /** The app's search page. Before script runs (or with no `commands`) the Search row is a link to it, so search
+   *  works without script; once script runs, with `commands`, the row opens the palette instead. */
+  searchHref?: string;
   /** The sidebar's destinations, usually a NavList (size "md"). */
   nav: ReactNode;
   /** At the sidebar's foot: the signed-in account (a UserMenu or a profile switcher, a link to settings) or a sign-in
@@ -72,7 +75,7 @@ export interface AppShellProps {
   commandsLabel?: string;
   /** The palette's field placeholder. */
   commandsPlaceholder?: string;
-  /** The shell's own Search button's words. */
+  /** The shell's own Search row's words. */
   searchLabel?: string;
   /** Placement only, on the shell's root. */
   className?: string;
@@ -171,14 +174,20 @@ const detectApple = () => {
   return /mac|iphone|ipad|ipod/i.test(nav.userAgentData?.platform ?? nav.platform ?? "");
 };
 
-/** The shell's own Search button: a soft, full-width row with the label at the start and the shortcut at the end. A plain
- *  button, because Button centres its label and has no way to spread it across the row. */
-function SearchButton({ label, apple }: { label: string; apple: boolean }) {
+/**
+ * The shell's own Search row: soft and full width, the label at the start and the shortcut at the end. One control
+ * that works both ways: a link to `href` until script runs (or when there is no palette), then a button that opens the
+ * palette. Plain elements, because Button centres its label and has no way to spread it across the row.
+ */
+function SearchButton({ label, apple, href, palette }: { label: string; apple: boolean; href?: string; palette: boolean }) {
   const shell = useAppShell();
+  const scripted = useScripted();
+  const icon = <Search size={16} strokeWidth={2.1} aria-hidden="true" />;
+  const text = <span className={styles.searchLabel}>{label}</span>;
+  if (href && !(scripted && palette)) return <a href={href} className={styles.search}>{icon}{text}</a>;
   return (
     <button type="button" className={styles.search} onClick={shell.openCommands} aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}>
-      <Search size={16} strokeWidth={2.1} aria-hidden="true" />
-      <span className={styles.searchLabel}>{label}</span>
+      {icon}{text}
       <kbd className={styles.keys} aria-hidden="true">{apple ? "⌘K" : "Ctrl K"}</kbd>
     </button>
   );
@@ -253,7 +262,7 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: 
  * (drag, detents, focus return). With `commands`, ⌘K opens a command palette and a Search button heads the sidebar. `--top-height` is what sticky things in the page stay clear of (PageBar reads it).
  */
 export function AppShell({
-  brand, search, nav, account, links, children, onNavigate, steps = DEFAULT_STEPS, defaultStep, storageKey,
+  brand, search, searchHref, nav, account, links, children, onNavigate, steps = DEFAULT_STEPS, defaultStep, storageKey,
   sidebarLabel = "Sidebar", menuLabel = "Menu", linksLabel = "Other sites", skipLabel = "Skip to content", mainId = "main",
   commands, onCommand, commandsOpen, onCommandsOpenChange, commandsLabel = "Search pages and actions", commandsPlaceholder = "Search pages and actions",
   searchLabel = "Search", className,
@@ -309,7 +318,7 @@ export function AppShell({
 
   const sidebarContext = useMemo(() => ({ place: "sidebar" as const, closeMenu, openCommands }), [closeMenu, openCommands]);
   const menuContext = useMemo(() => ({ place: "menu" as const, closeMenu, openCommands }), [closeMenu, openCommands]);
-  const slots = { brand, search: search ?? (hasCommands ? <SearchButton label={searchLabel} apple={apple} /> : undefined), nav, account, links, linksLabel };
+  const slots = { brand, search: search ?? (hasCommands || searchHref ? <SearchButton label={searchLabel} apple={apple} href={searchHref} palette={hasCommands} /> : undefined), nav, account, links, linksLabel };
   const menuBody = (
     <ShellContext.Provider value={menuContext}>
       <div onClick={linkClick("menu", onNavigate, closeMenu)}><Sidebar place="menu" {...slots} /></div>
