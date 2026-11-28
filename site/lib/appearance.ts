@@ -2,7 +2,8 @@
 
 import { useCallback, useSyncExternalStore } from "react";
 
-export const accents = ["neutral", "violet", "blue", "green", "amber", "orange", "coral", "rose"] as const;
+/** "tos" is foundation.css's own default (TOS blue): no accent rule matches it. */
+export const accents = ["tos", "neutral", "violet", "blue", "green", "amber", "orange", "coral", "rose"] as const;
 
 const key = "site-appearance";
 const listeners = new Set<() => void>();
@@ -27,7 +28,7 @@ const subscribe = (listener: () => void) => { listeners.add(listener); return ()
 /** The site's theme, accent and corner shape, stored as data attributes on <html> (which foundation.css reads) and remembered per browser. */
 export function useAppearance() {
   const theme = useSyncExternalStore(subscribe, () => read("theme", "light"), () => "light");
-  const accent = useSyncExternalStore(subscribe, () => read("accent", "neutral"), () => "neutral");
+  const accent = useSyncExternalStore(subscribe, () => read("accent", "tos"), () => "tos");
   const setTheme = useCallback((value: string) => write("theme", value), []);
   const corners = useSyncExternalStore(subscribe, () => read("corners", "squircle"), () => "squircle");
   const setAccent = useCallback((value: string) => write("accent", value), []);

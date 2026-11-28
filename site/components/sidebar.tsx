@@ -113,7 +113,7 @@ export function Sidebar({ nav }: { nav: NavCategory[] }) {
         <ThemeSwitch theme={theme as Theme} onThemeChange={next => setTheme(next)} iconOnly />
         <a className="sidebar-github" href="https://github.com/teamofsilicons/silicon-ui" target="_blank" rel="noreferrer" aria-label="Silicon UI on GitHub"><GithubMark /></a>
         <div className="accent-select quiet-label">
-          <Select label="Accent" value={accent} onValueChange={setAccent} options={accents.map(name => ({ value: name, label: name[0]!.toUpperCase() + name.slice(1) }))} />
+          <Select label="Accent" value={accent} onValueChange={setAccent} options={accents.map(name => ({ value: name, label: name === "tos" ? "TOS blue" : name[0]!.toUpperCase() + name.slice(1) }))} />
         </div>
       </div>
     </aside>
