@@ -87,9 +87,12 @@
   --silicon-gradient-line: linear-gradient(100deg, oklch(83% .06 300), oklch(86% .06 65));
   /* Text-safe stops for gradient text and small marks (>4.5:1 on the surface). */
   --silicon-gradient-ink: linear-gradient(100deg, oklch(47% .1 300), oklch(50% .09 55));
-  /* Space, by role: hair 2 · tight 4 · related 8 · group 12 · inset 16 · comfort 20 · section 24 · block 32 · page 48 · stage 64 · screen 80. */
-  --space-hair: 2px; --space-tight: 4px; --space-related: 8px; --space-group: 12px; --space-inset: 16px; --space-comfort: 20px;
-  --space-section: 24px; --space-block: 32px; --space-page: 48px; --space-stage: 64px; --space-screen: 80px;
+  /* Space, by role: hair 2 · tight 4 · related 8 · group 12 · inset 16 · comfort 16 · section 16 · block 24 · page 32 · stage 64 · screen 80.
+     Compact by default, as every TOS app is (Anil, 2026-11-28): comfort, section, block and page are one step down from
+     the roomier scale (20 · 24 · 32 · 48), which data-density="comfortable" brings back. The small steps (2 to 16) stay,
+     so components keep their insides; sections, pages and panels close up. */
+  --space-hair: 2px; --space-tight: 4px; --space-related: 8px; --space-group: 12px; --space-inset: 16px; --space-comfort: 16px;
+  --space-section: 16px; --space-block: 24px; --space-page: 32px; --space-stage: 64px; --space-screen: 80px;
   /* Radius, by role: detail for small marks and swatches, control for buttons and fields, container for cards and menus,
      overlay for dialogs and sheets, full for pills and dots. Every corner in every component reads one of these.
      These are the round values (2 / 6 / 8 / 12). Squircle corners use larger radii, set with the corner rule below, so
@@ -97,8 +100,10 @@
   --radius-detail: 2px; --radius-control: 6px; --radius-container: 8px; --radius-overlay: 12px; --radius-full: 999px;
   /* Corner shape. Squircle by default; see the corner rule after the dark theme. */
   --corner-shape: squircle;
-  /* xs is for dense UI (tree rows, toolbars); 24px is the smallest target WCAG 2.5.8 allows, so the scale stops there. */
-  --control-height-xs: 1.5rem; --control-height-sm: 2.25rem; --control-height-md: 2.75rem; --control-height-lg: 3.125rem;
+  /* xs is for dense UI (tree rows, toolbars); 24px is the smallest target WCAG 2.5.8 allows, so the scale stops there.
+     Compact by default: sm 32 · md 36 · lg 40 (data-density="comfortable": 36 · 44 · 50). sm is also a list or menu
+     option's row. */
+  --control-height-xs: 1.5rem; --control-height-sm: 2rem; --control-height-md: 2.25rem; --control-height-lg: 2.5rem;
   /* One face for every Silicon product: Allo (Josh Puckett, SIL OFL 1.1, the allo-font package), variable in weight,
      optical size (automatic: text sizes get text shapes, titles get display shapes) and roundness. */
   --font-display: var(--font-allo, "Allo"), sans-serif;
@@ -208,8 +213,10 @@
 :root[data-corners="round"], [data-corners="round"] { --corner-shape: round; }
 :root[data-corners="squircle"], [data-corners="squircle"] { --corner-shape: squircle; }
 
-/* The comfortable headings: one step up from the compact set in :root. */
+/* Comfortable: one step up from the compact default in :root, for controls, the larger spaces and the headings. */
 :root[data-density="comfortable"], [data-density="comfortable"] {
+  --control-height-sm: 2.25rem; --control-height-md: 2.75rem; --control-height-lg: 3.125rem;
+  --space-comfort: 20px; --space-section: 24px; --space-block: 32px; --space-page: 48px;
   --display: var(--weight-title) var(--text-3xl)/var(--leading-display) var(--font-display);
   --h1: var(--weight-title) var(--text-2xl)/var(--leading-display) var(--font-display);
   --h2: var(--weight-title) var(--text-xl)/var(--leading-body) var(--font-display);

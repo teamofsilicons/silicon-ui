@@ -2,6 +2,14 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28
+
+### Changed
+
+- **Compact is the default (Anil).** Every TOS app is compact, so Silicon UI is too: controls one step shorter, sm 32 (was 36), md 36 (was 44), lg 40 (was 50), and the larger spaces one step down, `--space-comfort` 16 (20), `--space-section` 16 (24), `--space-block` 24 (32), `--space-page` 32 (48). Text stays at its size, and the small spaces (2 to 16) stay, so components keep their insides. `data-density="comfortable"` on `<html>` or any element brings the roomier scale back, with the larger headings it already gave.
+- **List and menu rows follow the scale.** The option rows of [Select](https://ui.teamofsilicons.com/select), [Combobox](https://ui.teamofsilicons.com/combobox), [Multi-select](https://ui.teamofsilicons.com/multi-select), [Time picker](https://ui.teamofsilicons.com/time-picker), [Money input](https://ui.teamofsilicons.com/money-input) and [Phone input](https://ui.teamofsilicons.com/phone-input), and the items of [Dropdown menu](https://ui.teamofsilicons.com/dropdown-menu) and [Context menu](https://ui.teamofsilicons.com/context-menu), are `--control-height-sm` high (32 compact, 36 comfortable) instead of a fixed 34, 36 or 38 px, so every list has one row height at either scale.
+- This changes how every screen looks: a minor release on npm. Silicon Accounts and the Apps store already set the compact scale in their own `tokens.css`, so their controls and spaces don't change; their menus' rows go from 36 to 32 px. Their compact block can be deleted after the upgrade.
+
 ## 2026-11-18
 
 ### Changed
