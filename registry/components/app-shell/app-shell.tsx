@@ -375,6 +375,27 @@ export function AppShell({
   const storedRail = useSyncExternalStore(subscribeStep, () => readRail(storageKey), () => null);
   const [railMemory, setRailMemory] = useState(defaultRail);
   const railed = railable && !(scripted && narrow) && (storedRail ?? railMemory);
+  // Folding animates the sidebar's width while its rows stay drawn at the open width, so the moving edge clips the
+  // words away over icons that never move; only once the width has settled are the rows drawn as the rail's (a tree
+  // becomes its flyout icon). Unfolding draws the open rows at once and the widening edge uncovers them.
+  const body = useRef<HTMLDivElement>(null);
+  const [settled, setSettled] = useState(false);
+  const drawnRail = railed && settled;
+  useEffect(() => {
+    const node = body.current;
+    let cancelled = false;
+    // While the width moves, the aside's edge fades the words it is passing over (data-moving).
+    node?.setAttribute("data-moving", "");
+    requestAnimationFrame(() => {
+      const moving = node?.getAnimations?.().filter(animation => (animation as CSSTransition).transitionProperty === "grid-template-columns") ?? [];
+      void Promise.all(moving.map(animation => animation.finished.catch(() => undefined))).then(() => {
+        if (cancelled) return;
+        node?.removeAttribute("data-moving");
+        setSettled(railed);
+      });
+    });
+    return () => { cancelled = true; };
+  }, [railed]);
   const setRail = useCallback((next: boolean) => {
     setRailMemory(next);
     if (storageKey) writeStored(storageKey, next);
@@ -458,14 +479,14 @@ export function AppShell({
           <Button variant="ghost" size="sm" popoverTarget={popoverId} aria-label={menuLabel}>{menuIcon}</Button>
         )}
       </header>
-      <div className={styles.body} data-rail={railed || undefined} style={{ "--sidebar-width": railed ? "var(--app-shell-rail)" : `${steps[step]}px` } as CSSProperties}>
+      <div ref={body} className={styles.body} data-rail={railed || undefined} style={{ "--sidebar-width": railed ? "var(--app-shell-rail)" : `${steps[step]}px`, "--sidebar-open": `${steps[step]}px` } as CSSProperties}>
         {/* With script, a phone never draws the sidebar beside the page (it is hidden there anyway). */}
         {scripted && narrow ? null : (
           <ShellContext.Provider value={sidebarContext}>
             <aside id={sidebarId} className={styles.aside} aria-label={sidebarLabel} onClick={linkClick("sidebar", onNavigate, closeMenu)}>
               {/* In the rail the shell's own Search button is an icon; an app's search field has no room, so a button widens
                   the sidebar and goes to it. */}
-              <Sidebar place="sidebar" {...slots} rail={railed} railSearch={search ? <HeadButton label={searchLabel} onClick={searchFromRail} icon={<Search size={16} strokeWidth={2.1} aria-hidden="true" />} /> : ownSearch} />
+              <Sidebar place="sidebar" {...slots} rail={drawnRail} railSearch={search ? <HeadButton label={searchLabel} onClick={searchFromRail} icon={<Search size={16} strokeWidth={2.1} aria-hidden="true" />} /> : ownSearch} />
             </aside>
           </ShellContext.Provider>
         )}

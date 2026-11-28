@@ -62,7 +62,7 @@
      the canvas around them, never moves or rubber-bands the window. Each scroller keeps its own scroll. */
   :global(html):has(.shell), :global(body):has(.shell) { overscroll-behavior: none; }
   .top { display: none; }
-  .body { display: grid; min-height: 0; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--space-related); padding: var(--space-related); transition: grid-template-columns var(--duration-standard) var(--ease-standard); }
+  .body { display: grid; min-height: 0; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--space-related); padding: var(--space-related); transition: grid-template-columns var(--duration-considered) var(--ease-standard); }
   /* The sidebar sits on --canvas (--neutral-2 in light), which is --surface-muted's own grey, so in light its soft
      fills (the Search row, NavList's hover and current row) take the next two steps, as Accounts and the Apps store
      set them: --neutral-3 and --neutral-4. Dark's fills already stand off its canvas, so they are left as they are. */
@@ -76,6 +76,13 @@
      Its rows run to the sidebar's edges, so a scrollbar would have to cover them or take their room (the gap beside it is
      the resize handle's); instead an edge fades while there is more of the list past it. */
   .sidebar[data-place="sidebar"] { height: 100%; }
+  /* Folding and unfolding: the open rows keep the open width while the aside's edge moves over them, so the words are
+     clipped away (or uncovered) and nothing reflows; the rail's rows replace them once the width has settled. */
+  .aside { overflow-x: hidden; }
+  /* While it moves, the edge fades the words it passes over instead of cutting them; never over the icons' column. */
+  .body[data-moving] .aside { mask-image: linear-gradient(to right, black max(var(--app-shell-rail), calc(100% - var(--space-block))), transparent); }
+  .body[data-moving] .aside:dir(rtl) { mask-image: linear-gradient(to left, black max(var(--app-shell-rail), calc(100% - var(--space-block))), transparent); }
+  .sidebar[data-place="sidebar"]:not([data-rail]) { width: var(--sidebar-open); min-width: var(--sidebar-open); }
   .sidebar[data-place="sidebar"] .navScroll { --fade: var(--space-block); flex: 1 1 0; min-height: calc(var(--control-height-sm) * 4); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; mask-image: linear-gradient(to bottom, var(--fade-top, black), black var(--fade), black calc(100% - var(--fade)), var(--fade-bottom, black)); }
   .sidebar[data-place="sidebar"] .navScroll::-webkit-scrollbar { display: none; }
   .sidebar[data-place="sidebar"] .navScroll[data-more-above] { --fade-top: transparent; }
