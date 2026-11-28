@@ -52,3 +52,6 @@
   .navButton, .todayButton, .day, .day::before, .dayNumber, .highlightFill { transition: none; }
   .navButton:active, .todayButton:active, .day:active::before, .monthBody:has(.day.selected:active) .highlightFill, .day:active .dayNumber { scale: none; }
 }
+
+/* The month slides inside a clipping viewport, so the keyboard ring is drawn inside. */
+.day:focus-visible { --focus-outline-offset: -2px; }

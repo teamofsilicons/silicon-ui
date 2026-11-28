@@ -50,3 +50,7 @@
   .shell, .clear, .optionIcon { transition: none; }
   .shell:not([data-expanded]):has(> .trigger:active) { transform: none; }
 }
+
+/* The .trigger fills the .shell, which clips, so its ring would be cut away: the .shell draws the keyboard ring on its own edge. */
+.trigger:focus-visible { --focus-outline: transparent; }
+.shell:has(.trigger:focus-visible) { outline: var(--focus-outline-width, 2px) solid var(--focus-outline, color-mix(in oklab, var(--accent-strong) 72%, transparent)); outline-offset: var(--focus-outline-offset, 2px); }

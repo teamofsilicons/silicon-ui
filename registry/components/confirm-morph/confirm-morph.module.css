@@ -144,3 +144,7 @@
   .surface::after { border-color: var(--border-strong); }
   .confirm { background: color-mix(in oklab, var(--danger) 22%, transparent); }
 }
+
+/* The .trigger fills the .surface, which clips, so its ring would be cut away: the .surface draws the keyboard ring on its own edge. */
+.trigger:focus-visible { --focus-outline: transparent; }
+.surface:has(.trigger:focus-visible) { outline: var(--focus-outline-width, 2px) solid var(--focus-outline, color-mix(in oklab, var(--accent-strong) 72%, transparent)); outline-offset: var(--focus-outline-offset, 2px); }

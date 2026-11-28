@@ -97,3 +97,7 @@
   .shape, .shape::after, .check, .slot, .control { transition-duration: 0ms; }
 }
 @media (prefers-contrast: more) { .shape::after { border-color: var(--border-strong); } }
+
+/* The .trigger fills the .shape, which clips, so its ring would be cut away: the .shape draws the keyboard ring on its own edge. */
+.trigger:focus-visible { --focus-outline: transparent; }
+.shape:has(.trigger:focus-visible) { outline: var(--focus-outline-width, 2px) solid var(--focus-outline, color-mix(in oklab, var(--accent-strong) 72%, transparent)); outline-offset: var(--focus-outline-offset, 2px); }

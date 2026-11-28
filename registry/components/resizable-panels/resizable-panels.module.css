@@ -38,3 +38,6 @@
 @media (prefers-reduced-motion: reduce) {
   .handle, .grip, .restore { transition: none; }
 }
+
+/* The handle is a 1px line the group clips; its grip (or the restore button) shows keyboard focus, not a ring. */
+.handle:focus-visible { --focus-outline: transparent; }

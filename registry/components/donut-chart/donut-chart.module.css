@@ -46,3 +46,6 @@
 
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .segment, .track, .row, .dot, .rowLabel, .rowValue, .rowShare { transition: none; } }
+
+/* The legend's rows clip to their item, so the keyboard ring is drawn inside. */
+.row:focus-visible { --focus-outline-offset: -2px; }

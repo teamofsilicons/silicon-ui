@@ -70,3 +70,6 @@
   .icon, .contact, .contactArrow, .category, .clear { transition: none; }
   .contact:active, .clear:active { transform: none; }
 }
+
+/* Each question clips as it opens, so the keyboard ring is drawn inside. */
+.trigger:focus-visible { --focus-outline-offset: -2px; }
