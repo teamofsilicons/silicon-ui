@@ -2,6 +2,13 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28
+
+### Added
+
+- **[App shell](https://ui.teamofsilicons.com/app-shell) (experimental, Anil).** The frame Silicon Accounts and the Apps store each keep a copy of. From 900px a full-height sidebar (brand and search at its head, the navigation, then the account and other sites at its foot) beside a page box that is the only thing that scrolls; its width steps between `steps` (default 200, 248 and 296px) with a handle on the page box's edge (drag, arrow keys, Home and End, double-click for the default) and is remembered under `storageKey`. Under 900px a 56px top bar with the brand and a menu button that opens the same sidebar in a [Bottom sheet](https://ui.teamofsilicons.com/bottom-sheet), or a native popover before script runs. With `commands`, ⌘K (Ctrl K elsewhere) opens a [Command palette](https://ui.teamofsilicons.com/command-palette) in a headerless dialog and a Search row heads the sidebar. Search is a separate slot: an app whose content people search (the Apps store) puts a [Search field](https://ui.teamofsilicons.com/search-field) in `search`, which takes the Search row's place while ⌘K still opens the commands. `account` can be a function of the place, so the phone menu lists the account's rows in place instead of opening a second sheet. A skip link, `onNavigate` for an app's own routing and guards, and `useAppShell()` for slots (`place`, `closeMenu`, `openCommands`). To use it, opt in with `siliconUi({ allowExperimental: ["app-shell"] })`.
+- **Frame tokens.** `--canvas` (the grey around the page box; `--background` in dark) and `--page-line` (the page box's hairline, #e5e7eb in light; `--border` in dark).
+
 ## 2026-11-18
 
 ### Changed
