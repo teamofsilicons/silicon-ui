@@ -39,9 +39,11 @@
   .shell { --top-height: 0px; height: var(--app-shell-height, 100vh); height: var(--app-shell-height, 100dvh); min-height: 0; overflow: hidden; background: var(--canvas); }
   .top { display: none; }
   .body { display: grid; min-height: 0; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--space-related); padding: var(--space-related); transition: grid-template-columns var(--duration-standard) var(--ease-standard); }
-  /* The sidebar sits on --canvas, which can be --surface-muted's own grey, so its soft fills (a soft search button,
-     NavList's hover) step from the canvas instead. */
-  .aside { --surface-muted: color-mix(in oklab, var(--canvas), var(--foreground) 6%); --surface-pressed: color-mix(in oklab, var(--canvas), var(--foreground) 11%); display: block; min-height: 0; overflow-y: auto; }
+  /* The sidebar sits on --canvas (--neutral-2 in light), which is --surface-muted's own grey, so in light its soft
+     fills (the Search row, NavList's hover and current row) take the next two steps, as Accounts and the Apps store
+     set them: --neutral-3 and --neutral-4. Dark's fills already stand off its canvas, so they are left as they are. */
+  .aside { --surface-muted: var(--neutral-3); --surface-pressed: var(--neutral-4); display: block; min-height: 0; overflow-y: auto; }
+  :global(:root[data-theme="dark"]) .aside { --surface-muted: inherit; --surface-pressed: inherit; }
   /* The page box: a surface with the container corner and the page's hairline, the one scroller. Inside it nothing sits
      under a top bar, so --top-height is 0 and --scroll-view is the box's visible height. */
   .main { --top-height: 0px; --scroll-view: calc(var(--app-shell-height, 100dvh) - (var(--space-related) * 2) - 2px); min-height: 0; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: var(--space-section); border: 1px solid var(--page-line); border-radius: var(--radius-container); corner-shape: var(--corner-shape); }

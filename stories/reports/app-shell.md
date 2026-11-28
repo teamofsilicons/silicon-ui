@@ -1,6 +1,6 @@
 # Consistency report: App shell
 
-Passed · status experimental · whole component · 2026-11-27
+Passed · status experimental · whole component · 2026-11-28
 
 - ✓ Spacing, radius, colour and type use tokens
 - ✓ Motion uses --duration-*, --ease-* and motionTokens
