@@ -21,8 +21,8 @@ function ScrollFrame(props: SiteHeaderProps) {
   return <div ref={ref} style={frame}>
     <SiteHeader {...props} scrollContainer={ref} />
     <div style={hero}>
-      <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)", fontWeight: 500 }}>Scroll this page</h2>
-      <p style={{ margin: 0, color: "var(--text-secondary)", fontSize: "var(--text-sm)" }}>The header picks up a surface once the page moves under it.</p>
+      <h2 style={{ margin: 0, fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)", fontWeight: "var(--weight-medium)", letterSpacing: "var(--tracking-display)", lineHeight: "var(--leading-display)" }}>Scroll this page</h2>
+      <p style={{ margin: 0, color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>The header picks up a surface once the page moves under it.</p>
     </div>
     <div style={rows} aria-hidden="true">
       {Array.from({ length: 9 }, (_, index) => <div key={index} style={{ height: 120, borderRadius: "var(--radius-control)", background: "var(--surface-muted)" }} />)}

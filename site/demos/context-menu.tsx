@@ -8,8 +8,8 @@ function FileCard({ name, meta, pinned }: { name: string; meta: string; pinned?:
   return <div style={{ display: "flex", gap: 12, alignItems: "center", width: "min(100%, 360px)", padding: 16, border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--surface)", cursor: "context-menu" }}>
     <span style={{ display: "grid", placeItems: "center", width: 40, height: 40, flex: "none", borderRadius: "var(--radius-detail)", background: "var(--surface-muted)", color: "var(--text-secondary)" }}><FileSpreadsheet size={20} aria-hidden="true" /></span>
     <span style={{ display: "grid", minWidth: 0, flex: 1 }}>
-      <strong style={{ fontWeight: 500, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</strong>
-      <span style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>{meta}</span>
+      <strong style={{ fontWeight: "var(--weight-medium)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{name}</strong>
+      <span style={{ color: "var(--text-muted)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>{meta}</span>
     </span>
     {pinned && <Pin size={15} aria-label="Pinned" style={{ color: "var(--text-muted)", flex: "none" }} />}
   </div>;
@@ -31,7 +31,7 @@ export default defineDemo<ContextMenuProps>({
       <ContextMenu {...props} items={items}>
         <FileCard name="Q3 invoice run.csv" meta="312 rows · Updated 2 hours ago by the finance silicon" pinned={pinned} />
       </ContextMenu>
-      <span style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>Right-click or click the card. From the keyboard, focus it and press Shift F10.</span>
+      <span style={{ color: "var(--text-muted)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>Right-click or click the card. From the keyboard, focus it and press Shift F10.</span>
     </div>;
   },
   usage: `<ContextMenu

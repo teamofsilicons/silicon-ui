@@ -150,10 +150,36 @@ function linkClick(place: AppShellNavigation["place"], onNavigate: AppShellProps
   };
 }
 
+/**
+ * Marks whether a scroller has more above or below what shows (`data-more-above`, `data-more-below`), so CSS can fade
+ * that edge. Measured on scroll and whenever the scroller or its content changes size (a filter, a section opening).
+ */
+function useScrollEdges() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node) return;
+    const measure = () => {
+      const above = node.scrollTop > 1;
+      const below = node.scrollTop + node.clientHeight < node.scrollHeight - 1;
+      node.toggleAttribute("data-more-above", above);
+      node.toggleAttribute("data-more-below", below);
+    };
+    measure();
+    node.addEventListener("scroll", measure, { passive: true });
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(measure);
+    observer?.observe(node);
+    if (node.firstElementChild) observer?.observe(node.firstElementChild);
+    return () => { node.removeEventListener("scroll", measure); observer?.disconnect(); };
+  }, []);
+  return ref;
+}
+
 function Sidebar({ place, brand, search, nav, account, links, linksLabel }: { place: AppShellPlace } & Pick<AppShellProps, "brand" | "search" | "nav" | "account" | "links" | "linksLabel">) {
   const drawnAccount = typeof account === "function" ? account(place) : account;
+  const scroller = useScrollEdges();
   return (
-    <div className={styles.sidebar}>
+    <div className={styles.sidebar} data-place={place}>
       {/* The phone menu has the top bar's brand above it, so only the sidebar beside the page carries one. */}
       {(place === "sidebar" && brand) || search ? (
         <div className={styles.head}>
@@ -161,9 +187,14 @@ function Sidebar({ place, brand, search, nav, account, links, linksLabel }: { pl
           {search}
         </div>
       ) : null}
-      {nav}
-      {drawnAccount ? <div className={styles.account}>{drawnAccount}</div> : null}
-      {links ? <nav className={styles.links} aria-label={linksLabel}>{links}</nav> : null}
+      {/* Beside the page only the navigation scrolls, so the head and foot stay in place however long it is. */}
+      <div ref={scroller} className={styles.navScroll}><div>{nav}</div></div>
+      {drawnAccount || links ? (
+        <div className={styles.foot}>
+          {drawnAccount ? <div className={styles.account}>{drawnAccount}</div> : null}
+          {links ? <nav className={styles.links} aria-label={linksLabel}>{links}</nav> : null}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -247,8 +278,9 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: 
 
 /**
  * An app's frame. From 900px: a full-height sidebar inset 8px from the window (the brand and search at its head, the
- * navigation, then the account and other sites at its foot) beside the page box, a surface with a hairline that is the
- * only thing that scrolls; its width steps between `steps` with a handle on the page box's edge. Under 900px: a 56px
+ * navigation, then the account and other sites at its foot; only the navigation scrolls, its edges fading while more
+ * is past them) beside the page box, a surface with a hairline that scrolls the page; the window itself never scrolls;
+ * the sidebar's width steps between `steps` with a handle on the page box's edge. Under 900px: a 56px
  * top bar with the brand and a menu button that opens the same sidebar in a sheet from the bottom, over a full-bleed page.
  *
  * Server-rendered pages work without script: the phone menu is a native popover until script runs, then a BottomSheet

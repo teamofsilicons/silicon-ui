@@ -25,17 +25,17 @@ function Screen({ theme }: { theme: Theme }) {
   const c = palettes[theme];
   return <div style={{ position: "absolute", inset: 0, display: "grid", alignContent: "start", gap: 14, padding: 18, background: c.bg, color: c.fg, colorScheme: theme }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
-      <strong style={{ fontFamily: "var(--font-display)", fontSize: 15, fontWeight: 600 }}>Usage this week</strong>
-      <span style={{ color: c.secondary, fontSize: 12 }}>Oct 4 – Oct 10</span>
+      <strong style={{ font: "var(--h3)", letterSpacing: "var(--h3-tracking)", fontWeight: "var(--weight-title)" }}>Usage this week</strong>
+      <span style={{ color: c.secondary, font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>Oct 4 – Oct 10</span>
     </div>
     <div style={{ display: "grid", gap: 10, padding: 14, border: `1px solid ${c.border}`, borderRadius: "var(--radius-control)", background: c.surface }}>
-      {usage.map(row => <div key={row.name} style={{ display: "grid", gridTemplateColumns: "112px 1fr 44px", alignItems: "center", gap: 10, fontSize: 12 }}>
+      {usage.map(row => <div key={row.name} style={{ display: "grid", gridTemplateColumns: "112px 1fr 44px", alignItems: "center", gap: 10, font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>
         <span style={{ color: c.secondary, whiteSpace: "nowrap" }}>{row.name}</span>
         <span style={{ height: 6, borderRadius: "var(--radius-detail)", background: c.muted }}><span style={{ display: "block", width: `${row.share * 100}%`, height: "100%", borderRadius: "var(--radius-detail)", background: c.bar }} /></span>
         <span style={{ textAlign: "right", fontVariantNumeric: "tabular-nums" }}>{row.tickets.toLocaleString("en-US")}</span>
       </div>)}
     </div>
-    <span style={{ color: c.secondary, fontSize: 12 }}>1,932 tickets handled · 94% resolved without a human</span>
+    <span style={{ color: c.secondary, font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>1,932 tickets handled · 94% resolved without a human</span>
   </div>;
 }
 
@@ -91,7 +91,7 @@ function ThemeScene({ props }: { props: ThemeSwitchProps }) {
 
   return <div style={{ display: "grid", gap: 12, width: "min(100%, 440px)" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
-      <span style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>Window theme: {theme}</span>
+      <span style={{ color: "var(--text-muted)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>Window theme: {theme}</span>
       <ThemeSwitch {...props} theme={theme} onThemeChange={change} />
     </div>
     <div ref={scene} style={{ position: "relative", height: 210, overflow: "hidden", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", boxShadow: "0 1px 2px oklch(0% 0 0 / .06)" }}>
@@ -104,7 +104,7 @@ function ThemeScene({ props }: { props: ThemeSwitchProps }) {
 function IconOnlyBar({ variant }: { variant: ThemeSwitchVariant }) {
   const [theme, setTheme] = useState<Theme>("light");
   return <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12, width: "min(100%, 360px)", padding: "6px 6px 6px 16px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--surface)" }}>
-    <strong style={{ fontFamily: "var(--font-display)", fontWeight: 600 }}>Team of Silicons</strong>
+    <strong style={{ fontFamily: "var(--font-display)", fontWeight: "var(--weight-title)" }}>Team of Silicons</strong>
     <ThemeSwitch theme={theme} variant={variant} iconOnly onThemeChange={setTheme} />
   </div>;
 }

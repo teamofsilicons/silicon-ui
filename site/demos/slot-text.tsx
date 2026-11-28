@@ -5,7 +5,7 @@ import SegmentedControl from "@/registry/components/segmented-control/segmented-
 import { SlotText, type SlotTextProps } from "@/registry/components/slot-text/slot-text";
 import { defineDemo } from "../lib/demo";
 
-const display = { fontFamily: "var(--font-display)", fontSize: "var(--text-4xl)", fontWeight: 600, letterSpacing: "-.02em", fontVariantNumeric: "tabular-nums" } as const;
+const display = { fontFamily: "var(--font-display)", fontSize: "var(--text-4xl)", fontWeight: "var(--weight-title)", letterSpacing: "var(--tracking-display)", fontVariantNumeric: "tabular-nums" } as const;
 
 const plans = { monthly: { starter: 49, team: 199 }, yearly: { starter: 39, team: 159 } };
 const usd = (value: number) => `$${value.toLocaleString("en-US")}`;
@@ -16,9 +16,9 @@ function PricingExample() {
     <SegmentedControl label="Billing" value={billing} onValueChange={value => setBilling(value as "monthly" | "yearly")} options={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }]} />
     <div style={{ display: "flex", gap: 32 }}>
       {(["starter", "team"] as const).map(plan => <div key={plan} style={{ display: "grid", gap: 2, textAlign: "center" }}>
-        <span style={{ color: "var(--text-secondary)", fontSize: "var(--text-sm)", textTransform: "capitalize" }}>{plan}</span>
+        <span style={{ color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)", textTransform: "capitalize" }}>{plan}</span>
         <span style={{ ...display, fontSize: "var(--text-3xl)" }}><SlotText value={plans[billing][plan]} format={usd} /></span>
-        <span style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>per silicon / month</span>
+        <span style={{ color: "var(--text-muted)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>per silicon / month</span>
       </div>)}
     </div>
   </div>;
@@ -40,7 +40,7 @@ export default defineDemo<SlotTextProps>({
     const [tickets, setTickets] = useState(12480);
     return <div style={{ display: "grid", gap: 16, justifyItems: "center" }}>
       <span style={display}><SlotText {...props} value={tickets} /></span>
-      <span style={{ color: "var(--text-secondary)", fontSize: "var(--text-sm)" }}>tickets resolved by silicons this month</span>
+      <span style={{ color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>tickets resolved by silicons this month</span>
       <div style={{ display: "flex", gap: 8 }}>
         <Button size="sm" variant="secondary" onClick={() => setTickets(value => value + 1 + Math.floor(Math.random() * 40))}>Add a few</Button>
         <Button size="sm" variant="secondary" onClick={() => setTickets(value => Math.max(0, value - 3000 - Math.floor(Math.random() * 2000)))}>Drop</Button>

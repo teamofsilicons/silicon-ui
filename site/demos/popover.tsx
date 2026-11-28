@@ -12,8 +12,8 @@ export default defineDemo({
     <PopoverContent style={{ width: 300 }}>
       <div style={{ display: "grid", gap: 14 }}>
         <div style={{ display: "grid", gap: 2 }}>
-          <strong style={{ fontSize: 14, fontWeight: 600 }}>Refund limit</strong>
-          <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>Refunds above this wait for a manager.</span>
+          <strong style={{ font: "var(--label)", letterSpacing: "var(--label-tracking)", fontWeight: "var(--weight-title)" }}>Refund limit</strong>
+          <span style={{ font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>Refunds above this wait for a manager.</span>
         </div>
         <Input label="Amount (USD)" type="number" defaultValue={500} />
         <div style={{ display: "flex", gap: 8, justifyContent: "flex-end" }}>

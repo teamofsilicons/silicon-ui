@@ -1,7 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useId, useLayoutEffect, useMemo, useRef, useState } from "react";
-import type { MouseEvent, ReactNode, Ref } from "react";
+import type { CSSProperties, MouseEvent, ReactNode, Ref } from "react";
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover";
 import { MenuHighlight } from "@/lib/menu-highlight";
 import { SiliconLink } from "@/lib/silicon-provider";
@@ -55,7 +55,9 @@ export function NavList({ label, children, className, ref, onNavigate }: NavList
 
   // The active marker follows the item with aria-current. It glides only when the page changes, never on first paint.
   const measureActive = useCallback(() => {
-    const item = root.current?.querySelector<HTMLElement>(`${ITEM}[aria-current="page"]`);
+    const found = root.current?.querySelector<HTMLElement>(`${ITEM}[aria-current="page"]`);
+    // A current page inside a closed section has no box: no marker until it shows again.
+    const item = found && found.offsetParent ? found : null;
     setActive(current => {
       if (!item) return null;
       const next = boxOf(item);
@@ -68,7 +70,8 @@ export function NavList({ label, children, className, ref, onNavigate }: NavList
     if (!node || typeof ResizeObserver === "undefined") return;
     // A resize (a late font, a collapsing section) moves the marker at once; only a page change glides.
     const observer = new ResizeObserver(() => {
-      const item = node.querySelector<HTMLElement>(`${ITEM}[aria-current="page"]`);
+      const found = node.querySelector<HTMLElement>(`${ITEM}[aria-current="page"]`);
+      const item = found && found.offsetParent ? found : null;
       setActive(current => {
         if (!item) return null;
         const next = boxOf(item);
@@ -95,17 +98,63 @@ export function NavList({ label, children, className, ref, onNavigate }: NavList
 export interface NavSectionProps {
   /** The section's heading, such as "Workspace". */
   label: string;
-  /** The section's NavItem rows. */
+  /** The section's NavItem rows, or NavSections nested in it (an index: Components › Actions › Buttons). */
   children: ReactNode;
+  /** A 16px icon before the heading. */
+  icon?: ReactNode;
+  /** Content at the heading's end, such as how many rows it holds. */
+  trailing?: ReactNode;
+  /**
+   * Makes the heading a row that opens and closes the section, with a chevron before it. A section holding the current
+   * page keeps its heading lit while closed. Rows in a collapsible section are indented under its heading.
+   */
+  collapsible?: boolean;
+  /** Whether a collapsible section starts open. Defaults to true. */
+  defaultOpen?: boolean;
+  /** Whether a collapsible section is open, to control it (with `onOpenChange`), such as opening every section while a search filters the rows. */
+  open?: boolean;
+  /** Called when a collapsible section's heading opens or closes it. */
+  onOpenChange?: (open: boolean) => void;
 }
 
-/** A labelled group of NavItem rows inside a NavList. */
-export function NavSection({ label, children }: NavSectionProps) {
+/** How many collapsible sections a row sits in: its label steps in that many times. */
+const DepthContext = createContext(0);
+
+/** The disclosure chevron: points right while closed, down while open (CSS turns it). */
+function Chevron() {
+  return <svg className={styles.chevron} width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d="M4.5 3 7.5 6l-3 3" /></svg>;
+}
+
+/**
+ * A labelled group of NavItem rows inside a NavList. Sections nest, and a `collapsible` one opens and closes from its
+ * heading, so a long catalogue reads as an index (a category, its groups, their pages).
+ */
+export function NavSection({ label, children, icon, trailing, collapsible = false, defaultOpen = true, open, onOpenChange }: NavSectionProps) {
   const id = useId();
+  const listId = `${id}-rows`;
+  const nav = useContext(NavContext);
+  const [ownOpen, setOwnOpen] = useState(defaultOpen);
+  const isOpen = !collapsible || (open ?? ownOpen);
+  // Opening or closing moves the rows below, so the current page's marker follows at once.
+  useLayoutEffect(() => { nav?.activeChanged(); }, [isOpen, nav]);
+  const toggle = () => { const next = !isOpen; setOwnOpen(next); onOpenChange?.(next); };
+  const depth = useContext(DepthContext);
+  const inner = collapsible ? depth + 1 : depth;
+
+  const heading = <>
+    {collapsible ? <Chevron /> : null}
+    {icon ? <span className={styles.icon} aria-hidden="true">{icon}</span> : null}
+    <span className={styles.sectionText}>{label}</span>
+    {trailing !== undefined && trailing !== null ? <span className={styles.trailing}>{trailing}</span> : null}
+  </>;
   return (
-    <li className={styles.section}>
-      <div id={id} className={styles.sectionLabel}>{label}</div>
-      <ul className={styles.items} aria-labelledby={id}>{children}</ul>
+    <li className={styles.section} data-collapsible={collapsible || undefined} data-open={collapsible ? String(isOpen) : undefined} style={{ "--nav-depth": depth } as CSSProperties}>
+      {collapsible
+        ? <button type="button" id={id} className={styles.sectionToggle} data-nav-item="" aria-expanded={isOpen} aria-controls={listId} onClick={toggle}>{heading}</button>
+        : <div id={id} className={styles.sectionLabel}>{heading}</div>}
+      <ul id={listId} className={styles.items} aria-labelledby={id} hidden={!isOpen} style={{ "--nav-depth": inner } as CSSProperties}>
+        <DepthContext.Provider value={inner}>{children}</DepthContext.Provider>
+      </ul>
     </li>
   );
 }

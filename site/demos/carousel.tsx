@@ -20,8 +20,8 @@ function Venue({ id, title, detail }: (typeof venues)[number]) {
       <SiliconImage src={image.src} alt={image.alt} fill sizes="340px" loading="eager" draggable={false} style={{ objectFit: "cover" }} />
     </div>
     <figcaption style={{ display: "grid", gap: 2, padding: "12px 14px 14px" }}>
-      <strong style={{ fontSize: 15, fontWeight: 500 }}>{title}</strong>
-      <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>{detail}</span>
+      <strong style={{ font: "var(--h3)", letterSpacing: "var(--h3-tracking)" }}>{title}</strong>
+      <span style={{ font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>{detail}</span>
     </figcaption>
   </figure>;
 }

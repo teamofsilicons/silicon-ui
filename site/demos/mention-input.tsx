@@ -31,7 +31,7 @@ function Composer() {
   const [value, setValue] = useState(empty);
   const [posted, setPosted] = useState<string[]>([]);
   return <div style={{ ...field, display: "grid", gap: 12 }}>
-    {posted.length > 0 && <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6, fontSize: 13, color: "var(--text-secondary)" }}>
+    {posted.length > 0 && <ol style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6, font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>
       {posted.map((line, index) => <li key={index}><code>{line}</code></li>)}
     </ol>}
     <MentionInput aria-label="Message #operations" placeholder="Message #operations" people={people} channels={channels} value={value} onChange={setValue} submitOnEnter

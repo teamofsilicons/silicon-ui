@@ -23,7 +23,7 @@ export default defineDemo<BottomSheetProps>({
       title: "Three detents",
       description: "The sheet rests at a peek, a half, and full height. Drag the handle or flick between them.",
       render: () => <BottomSheet title="Ticket #4821" description="Refund for duplicate charge" detents={[.3, .6, .92]} trigger={<Button variant="secondary">Open ticket</Button>}>
-        <div style={{ display: "grid", gap: 12, fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.5 }}>
+        <div style={{ display: "grid", gap: 12, font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)", lineHeight: "var(--leading-read)" }}>
           <p style={{ margin: 0 }}>Acme Retail was charged $249.00 twice on March 3. The support silicon matched both charges in Stripe and refunded one.</p>
           <p style={{ margin: 0 }}>Status: waiting for the customer to confirm. Assigned to Jordan Reyes.</p>
         </div>

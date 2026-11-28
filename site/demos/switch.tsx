@@ -1,7 +1,7 @@
 import { Switch, type SwitchProps } from "@/registry/components/switch/switch";
 import { defineDemo } from "../lib/demo";
 
-const row = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, fontSize: 14 } as const;
+const row = { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, font: "var(--small)", letterSpacing: "var(--small-tracking)" } as const;
 
 export default defineDemo<SwitchProps>({
   component: Switch,

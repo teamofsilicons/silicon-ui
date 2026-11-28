@@ -5,7 +5,7 @@ import { TextMorph, type TextMorphProps } from "@/registry/components/text-morph
 import { defineDemo } from "../lib/demo";
 
 const steps = ["Deploy", "Deploying", "Deployed"];
-const display = { fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)", fontWeight: 600, letterSpacing: "-.02em" } as const;
+const display = { fontFamily: "var(--font-display)", fontSize: "var(--text-3xl)", fontWeight: "var(--weight-title)", letterSpacing: "var(--tracking-display)" } as const;
 
 function FollowExample() {
   const [following, setFollowing] = useState(false);
@@ -17,9 +17,9 @@ function FollowExample() {
 function StatusExample() {
   const [index, setIndex] = useState(0);
   const states = ["Draft", "In review", "Approved", "Paid"];
-  return <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "var(--text-sm)" }}>
+  return <div style={{ display: "flex", alignItems: "center", gap: 10, font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>
     <span style={{ color: "var(--text-secondary)" }}>Invoice INV-2041</span>
-    <span style={{ padding: "2px 10px", borderRadius: "var(--radius-full)", background: "var(--surface-muted)", fontWeight: 500 }}><TextMorph>{states[index]!}</TextMorph></span>
+    <span style={{ padding: "2px 10px", borderRadius: "var(--radius-full)", background: "var(--surface-muted)", fontWeight: "var(--weight-medium)" }}><TextMorph>{states[index]!}</TextMorph></span>
     <Button size="sm" variant="ghost" onClick={() => setIndex(value => (value + 1) % states.length)}>Advance</Button>
   </div>;
 }

@@ -11,7 +11,7 @@ function FilteredList() {
   const shown = tickets.filter(ticket => ticket.toLowerCase().includes(query.trim().toLowerCase()));
   return <div style={{ ...field, display: "grid", gap: 12 }}>
     <SearchField label="Search tickets" placeholder="Search by title" value={query} onValueChange={setQuery} />
-    <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6, fontSize: 14, color: "var(--text-secondary)" }}>
+    <ul style={{ margin: 0, padding: 0, listStyle: "none", display: "grid", gap: 6, font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>
       {shown.length ? shown.map(ticket => <li key={ticket}>{ticket}</li>) : <li style={{ color: "var(--text-muted)" }}>No tickets match.</li>}
     </ul>
   </div>;

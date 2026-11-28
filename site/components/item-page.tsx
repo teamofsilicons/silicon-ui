@@ -5,7 +5,6 @@ import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, u
 import { Code2, Eye, Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 import { Badge } from "@/registry/components/badge/badge";
-import { Breadcrumb } from "@/registry/components/breadcrumb/breadcrumb";
 import { Button } from "@/registry/components/button/button";
 import { Card } from "@/registry/components/card/card";
 import { CodeBlock } from "@/registry/components/code-block/code-block";
@@ -19,6 +18,7 @@ import { demos } from "../generated/demos";
 import { Controls, type ControlValues, parseDefault } from "./controls";
 import { CopyCommand } from "./copy-command";
 import { OnThisPage, type TocEntry } from "./on-this-page";
+import { PageBar } from "./page-bar";
 
 type AnyProps = Record<string, unknown>;
 type LoadedDemo = Demo<AnyProps>;
@@ -192,10 +192,10 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
     <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="sm" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
   </div>;
 
-  return <div className="page">
-    <main className="content">
-      <div className="breadcrumb"><Breadcrumb items={[{ label: item.kind === "block" ? "Blocks" : "Components" }, { label: item.category }, ...(item.group ? [{ label: item.group }] : [])]} /></div>
-      <h1 className="title">{item.title}</h1>
+  return <>
+    <PageBar title={item.title} trail={[item.kind === "block" ? "Blocks" : "Components", item.category, ...(item.group ? [item.group] : [])]} />
+    <div className="page">
+    <article className="content">
       <p className="lede">{item.description}</p>
       <div className="title-row">
         <CopyCommand command={install} />
@@ -299,7 +299,8 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
         <h2>Related</h2>
         <div className="related-grid">{related.map(entry => <Link key={entry.name} href={`/${entry.name}`} className="related-link"><Card title={entry.title} description={entry.description} /></Link>)}</div>
       </section>}
-    </main>
+    </article>
     <OnThisPage entries={toc} />
-  </div>;
+    </div>
+  </>;
 }

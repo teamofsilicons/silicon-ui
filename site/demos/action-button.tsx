@@ -9,7 +9,7 @@ function FailureExample() {
   const [error, setError] = useState<string | null>(null);
   return <div style={{ display: "grid", gap: 10, justifyItems: "center" }}>
     <ActionButton label="Sync invoices" pendingLabel="Syncing" successLabel="Synced" onAction={async () => { setError(null); await wait(1200); throw new Error("The ledger did not respond. Try again in a minute."); }} onActionError={reason => setError(reason instanceof Error ? reason.message : "Sync failed.")} />
-    <p role="alert" style={{ margin: 0, minHeight: 20, color: "var(--danger)", fontSize: "var(--text-sm)" }}>{error}</p>
+    <p role="alert" style={{ margin: 0, minHeight: 20, color: "var(--danger)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>{error}</p>
   </div>;
 }
 

@@ -3,7 +3,7 @@ import { Clock3, Star, UserRound } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/components/tabs/tabs";
 import { defineDemo } from "../lib/demo";
 
-const panel = { padding: "16px 4px", color: "var(--text-secondary)", fontSize: 14 } as const;
+const panel = { padding: "16px 4px", color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" } as const;
 
 export default defineDemo({
   Preview: () => <Tabs defaultValue="overview" style={{ width: "min(100%, 420px)" }}>

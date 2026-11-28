@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { Component, useEffect, useState, type ComponentType, type ReactNode } from "react";
 
+import { PageBar } from "../../components/page-bar";
 import type { Demo } from "../../lib/demo";
 import { demos } from "../../generated/demos";
 
@@ -37,9 +38,10 @@ export default function Check() {
   }, []);
   const onError = (name: string, message: string) => setErrors(list => ({ ...list, [name]: list[name] ? list[name] : message }));
 
-  return <div className="page" style={{ gridTemplateColumns: "1fr" }}>
-    <main className="content" style={{ maxWidth: "none" }}>
-      <h1 className="title">Demo check</h1>
+  return <>
+    <PageBar title="Demo check" />
+    <div className="page" style={{ maxWidth: "none" }}>
+    <article className="content">
       <p className="lede" data-check-summary>{loaded.length} demos loaded, {Object.keys(errors).length} with errors.</p>
       {Object.entries(errors).length > 0 && <ul data-check-errors>{Object.entries(errors).map(([name, message]) => <li key={name}><Link href={`/${name}`}>{name}</Link>: <code>{message}</code></li>)}</ul>}
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(420px, 1fr))", gap: 16 }}>
@@ -49,6 +51,7 @@ export default function Check() {
           {demo.examples?.map(example => <Catch key={example.title} name={`${name} › ${example.title}`} onError={onError}><ExampleView render={example.render} /></Catch>)}
         </section>)}
       </div>
-    </main>
-  </div>;
+    </article>
+    </div>
+  </>;
 }

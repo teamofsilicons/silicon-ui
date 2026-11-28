@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BarChart3, Bell, CreditCard, FileText, Home, Search, Settings, Users } from "lucide-react";
+import { BarChart3, Bell, Component, CreditCard, FileText, Home, Search, Settings, Users } from "lucide-react";
 
 import { NavItem, NavList, NavSection, type NavListProps } from "@/registry/components/nav-list/nav-list";
 import { defineDemo } from "../lib/demo";
@@ -36,7 +36,36 @@ function IntentExample() {
       <NavItem href="#billing" icon={<CreditCard />} onIntent={() => note("intent: prefetch billing")}>Billing</NavItem>
       <NavItem icon={<Search />} onSelect={() => {}}>Search</NavItem>
     </NavList>
-    <div aria-live="polite" style={{ minHeight: "5lh", color: "var(--text-secondary)", fontSize: "var(--text-xs)", fontFamily: "ui-monospace, monospace" }}>{log.map((line, index) => <div key={index}>{line}</div>)}</div>
+    <div aria-live="polite" style={{ minHeight: "5lh", color: "var(--text-secondary)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)", fontFamily: "var(--font-mono)" }}>{log.map((line, index) => <div key={index}>{line}</div>)}</div>
+  </div>;
+}
+
+/** A catalogue as an index: a section with a count, its categories and their groups collapsible, the current page inside. */
+function IndexExample() {
+  const [page, setPage] = useState("button");
+  const row = (id: string, label: string) => <NavItem key={id} active={page === id} onSelect={() => setPage(id)}>{label}</NavItem>;
+  return <div style={{ width: 240 }}>
+    <NavList label="Components">
+      <NavSection label="Components" icon={<Component />} trailing="9">
+        <NavSection label="Actions" trailing="5" collapsible>
+          <NavSection label="Buttons" trailing="3" collapsible>
+            {row("button", "Button")}
+            {row("action-button", "Action button")}
+            {row("split-button", "Split button")}
+          </NavSection>
+          <NavSection label="Menus" trailing="2" collapsible defaultOpen={false}>
+            {row("dropdown-menu", "Dropdown menu")}
+            {row("context-menu", "Context menu")}
+          </NavSection>
+        </NavSection>
+        <NavSection label="Feedback" trailing="4" collapsible defaultOpen={false}>
+          {row("alert", "Alert")}
+          {row("toast", "Toast")}
+          {row("progress", "Progress")}
+          {row("skeleton", "Skeleton")}
+        </NavSection>
+      </NavSection>
+    </NavList>
   </div>;
 }
 
@@ -53,6 +82,11 @@ export default defineDemo<NavListProps>({
           <NavItem href="#notifications" icon={<Bell />} trailing="3">Notifications</NavItem>
         </NavList>
       </div>,
+    },
+    {
+      title: "An index",
+      description: "Sections nest, and a collapsible one opens and closes from its heading, with trailing for a count. Rows step in under each collapsible heading; a closed section that holds the current page keeps its heading lit. Pass open to control them, such as opening every section while a search filters the rows.",
+      render: () => <IndexExample />,
     },
     {
       title: "Prefetch on intent, close on navigate",

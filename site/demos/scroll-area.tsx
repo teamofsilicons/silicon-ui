@@ -25,8 +25,8 @@ export default defineDemo<ScrollAreaProps>({
   Preview: ({ props }) => <div style={{ width: "min(100%, 380px)", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--surface)", overflow: "hidden" }}>
     <ScrollArea {...props} maxHeight={280}>
       {activity.map(([who, what], index) => <div key={index} style={row}>
-        <strong style={{ fontSize: 13, fontWeight: 500 }}>{who}</strong>
-        <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>{what}</span>
+        <strong style={{ font: "var(--label)", letterSpacing: "var(--label-tracking)" }}>{who}</strong>
+        <span style={{ font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>{what}</span>
       </div>)}
     </ScrollArea>
   </div>,
@@ -37,9 +37,9 @@ export default defineDemo<ScrollAreaProps>({
       render: () => <ScrollArea orientation="horizontal" snap="x mandatory" label="Departments" style={{ width: "min(100%, 520px)" }}>
         <div style={{ display: "flex", gap: 12, padding: "4px 2px 14px" }}>
           {deployments.map(item => <div key={item.team} style={{ flex: "0 0 160px", scrollSnapAlign: "start", padding: 16, border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--surface)" }}>
-            <div style={{ fontSize: 13, color: "var(--text-secondary)" }}>{item.team}</div>
-            <div style={{ fontSize: 22, fontWeight: 600, marginTop: 4 }}>{item.tickets.toLocaleString("en-US")}</div>
-            <div style={{ fontSize: 12, color: "var(--text-muted)" }}>tasks this week</div>
+            <div style={{ font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>{item.team}</div>
+            <div style={{ font: "var(--h1)", letterSpacing: "var(--h1-tracking)", marginTop: 4 }}>{item.tickets.toLocaleString("en-US")}</div>
+            <div style={{ font: "var(--hint)", letterSpacing: "var(--hint-tracking)", color: "var(--text-muted)" }}>tasks this week</div>
           </div>)}
         </div>
       </ScrollArea>,

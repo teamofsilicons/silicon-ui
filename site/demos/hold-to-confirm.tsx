@@ -20,7 +20,7 @@ function HintExample() {
   const [holding, setHolding] = useState(false);
   return <div style={{ display: "grid", gap: 10, justifyItems: "center" }}>
     <HoldToConfirm label="Hold to roll back deploy" confirmedLabel="Rolled back" icon={<RotateCcw strokeWidth={1.75} />} tone="neutral" duration={2000} confirmed={confirmed} onConfirm={() => setConfirmed(true)} onHoldChange={setHolding} />
-    <span aria-live="polite" style={{ minHeight: 20, color: "var(--text-secondary)", fontSize: "var(--text-sm)" }}>{confirmed ? "Production is back on v2.3." : holding ? "Keep holding…" : "Restores v2.3 for every region."}</span>
+    <span aria-live="polite" style={{ minHeight: 20, color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>{confirmed ? "Production is back on v2.3." : holding ? "Keep holding…" : "Restores v2.3 for every region."}</span>
   </div>;
 }
 

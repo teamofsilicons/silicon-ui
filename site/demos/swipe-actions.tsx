@@ -20,10 +20,10 @@ function Row({ ticket, unread }: { ticket: Ticket; unread: boolean }) {
     <img src={ticket.from.src} alt="" width={36} height={36} style={{ borderRadius: "50%", flex: "none", objectFit: "cover" }} />
     <div style={{ minWidth: 0, flex: 1 }}>
       <div style={{ display: "flex", gap: 8, alignItems: "baseline" }}>
-        <strong style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: unread ? 600 : 500 }}>{ticket.subject}</strong>
-        <span style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)", flex: "none" }}>{ticket.time}</span>
+        <strong style={{ flex: 1, minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontWeight: unread ? "var(--weight-title)" : "var(--weight-medium)" }}>{ticket.subject}</strong>
+        <span style={{ color: "var(--text-muted)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)", flex: "none" }}>{ticket.time}</span>
       </div>
-      <div style={{ color: "var(--text-secondary)", fontSize: "var(--text-sm)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ticket.from.name} · {ticket.preview}</div>
+      <div style={{ color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{ticket.from.name} · {ticket.preview}</div>
     </div>
   </div>;
 }
@@ -46,7 +46,7 @@ export default defineDemo<SwipeActionsProps>({
           <Row ticket={ticket} unread={!read.includes(ticket.id)} />
         </SwipeActionsRow>)}
       </SwipeActions>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", color: "var(--text-muted)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)" }}>
         <span>{tickets.length ? "Swipe a row, or use its More actions menu." : "Inbox zero."}</span>
         {tickets.length < inbox.length && <button type="button" onClick={() => setTickets(inbox)} style={{ border: 0, background: "none", padding: 0, color: "var(--foreground)", font: "inherit", textDecoration: "underline", cursor: "pointer" }}>Restore all</button>}
       </div>

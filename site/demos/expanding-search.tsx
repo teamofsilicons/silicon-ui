@@ -26,7 +26,7 @@ export default defineDemo<ExpandingSearchProps>({
   stage: { minHeight: 480 },
   Preview: ({ props }) => <div style={{ width: "min(100%, 560px)", minHeight: 400 }}>
     <div style={bar}>
-      <strong style={{ fontSize: 15, whiteSpace: "nowrap" }}>Northwind</strong>
+      <strong style={{ font: "var(--h3)", letterSpacing: "var(--h3-tracking)", fontWeight: "var(--weight-title)", whiteSpace: "nowrap" }}>Northwind</strong>
       <div style={{ flex: 1, minWidth: 0 }}><ExpandingSearch {...props} /></div>
     </div>
   </div>,
