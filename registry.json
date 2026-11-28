@@ -2022,6 +2022,9 @@
           "Breadcrumb": {
             "maxItems": [
               "*"
+            ],
+            "includesCurrent": [
+              "*"
             ]
           }
         }
@@ -2123,6 +2126,44 @@
           "navigation",
           "sidebar",
           "command"
+        ],
+        "status": "experimental"
+      }
+    },
+    {
+      "name": "page-bar",
+      "type": "registry:ui",
+      "title": "Page bar",
+      "description": "The bar at the top of a page: a link to its parent, the title and the page's actions, pinned as it scrolls.",
+      "categories": [
+        "disclosure"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.teamofsilicons.com/r/silicon-motion-tokens.json",
+        "https://ui.teamofsilicons.com/r/breadcrumb.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/page-bar/page-bar.tsx",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/page-bar/page-bar.tsx"
+        },
+        {
+          "path": "registry/components/page-bar/page-bar.module.css",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/page-bar/page-bar.module.css"
+        }
+      ],
+      "docs": "Docs and live preview: https://ui.teamofsilicons.com/page-bar",
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "docs": "https://ui.teamofsilicons.com/page-bar",
+        "markdown": "https://ui.teamofsilicons.com/page-bar.md",
+        "tags": [
+          "layout",
+          "navigation"
         ],
         "status": "experimental"
       }

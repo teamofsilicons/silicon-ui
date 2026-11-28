@@ -31,6 +31,11 @@ export default defineDemo<BreadcrumbProps>({
         { label: "Releases", href: "#releases" }, { label: "Release checklist" },
       ]} />,
     },
+    {
+      title: "Without the current page (experimental)",
+      description: "includesCurrent={false}: every crumb links back up and none is the current page. For a page bar whose title already names the page, the parent alone.",
+      render: () => <Breadcrumb includesCurrent={false} ariaLabel="Parent page" items={[{ label: "Security", href: "#security" }]} />,
+    },
   ],
   usage: `const [depth, setDepth] = useState(3);
 const path = ["Workspace", "Finance", "Invoices", "Q3 2026"];
