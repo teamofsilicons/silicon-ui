@@ -240,3 +240,6 @@
   .content { padding-inline: var(--space-group); }
   .stack { max-width: 84%; }
 }
+
+/* The thread scrolls and reactions sit in a clip, so the keyboard ring is drawn inside. */
+.reaction:focus-visible, .image:focus-visible { --focus-outline-offset: -2px; }

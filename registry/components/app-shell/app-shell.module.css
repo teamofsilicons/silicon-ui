@@ -49,6 +49,9 @@
      set them: --neutral-3 and --neutral-4. Dark's fills already stand off its canvas, so they are left as they are. */
   /* The aside itself scrolls only when the window is too short for the head, a few nav rows and the foot together. */
   .aside { --surface-muted: var(--neutral-3); --surface-pressed: var(--neutral-4); display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  /* The sidebar clips at its edges (a short window scrolls it whole), so everything in it, an app's own slots included,
+     draws its keyboard ring inside. */
+  .aside :focus-visible { --focus-outline-offset: -2px; }
   .aside::-webkit-scrollbar { display: none; }
   /* The sidebar fills the aside's height: the head and foot keep their size and the navigation between them scrolls.
      Its rows run to the sidebar's edges, so a scrollbar would have to cover them or take their room (the gap beside it is

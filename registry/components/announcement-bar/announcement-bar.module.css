@@ -58,3 +58,6 @@
 @media (prefers-reduced-motion: reduce) {
   .icon, .ring, .cta svg { transition: none; }
 }
+
+/* The bar's message slides inside a clipping viewport, so the keyboard ring is drawn inside. */
+.cta:focus-visible { --focus-outline-offset: -2px; }

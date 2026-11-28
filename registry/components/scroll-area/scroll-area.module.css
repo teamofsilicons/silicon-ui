@@ -77,3 +77,6 @@
 @media (prefers-reduced-motion: reduce) {
   .track, .thumb::after { transition: none; }
 }
+
+/* The area clips its scrolling viewport, so the keyboard ring is drawn inside. */
+.viewport:focus-visible { --focus-outline-offset: -2px; }

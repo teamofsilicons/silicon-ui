@@ -85,3 +85,6 @@
   .segment:active .content, .iconOnly:active .content { transform: none; }
   .menu, .menu[data-state="closed"] { transform: none; transition: opacity var(--duration-instant) linear; }
 }
+
+/* The group clips its segments to its corners, so the keyboard ring is drawn inside. */
+.segment:focus-visible { --focus-outline-offset: -2px; }

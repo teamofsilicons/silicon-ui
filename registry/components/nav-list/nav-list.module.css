@@ -34,6 +34,8 @@
 .item { position: relative; display: flex; box-sizing: border-box; width: 100%; min-height: 2rem; align-items: center; gap: var(--space-related); margin: 0; padding-block: 0; padding-inline-end: var(--space-related); border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--text-secondary); font: inherit; font-size: var(--text-sm); line-height: var(--leading-body); text-align: left; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--duration-fast) var(--ease-standard); }
 .item:hover, .item:focus-visible, .item[aria-current="page"] { color: var(--foreground); }
 .item[aria-current="page"] { font-weight: var(--weight-medium); }
+/* A sidebar clips outside its box (App shell's navigation scrolls), so the keyboard ring is drawn inside the row, on its corner. */
+.item:focus-visible { --focus-outline-offset: -2px; }
 .item[aria-disabled="true"] { color: var(--text-muted); cursor: not-allowed; }
 .icon { display: inline-flex; flex: none; color: var(--text-secondary); }
 .icon svg { width: 16px; height: 16px; }

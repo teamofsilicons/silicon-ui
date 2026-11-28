@@ -2,6 +2,16 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28
+
+### Fixed
+
+- **Keyboard rings are seen whole (inset focus rings).** A ring is drawn 2px outside its element, so inside anything that clips (a scroller, a rounded clip, a fade mask) it was cut off, in about half the cases entirely. Elements that fill a clipping box now draw it inside, on their corner: [Nav list](https://ui.teamofsilicons.com/nav-list) rows, everything in [App shell](https://ui.teamofsilicons.com/app-shell)'s sidebar (an app's own slots too), [Code block](https://ui.teamofsilicons.com/code-block)'s code and expand button, [Button group](https://ui.teamofsilicons.com/button-group) segments, [Comment thread](https://ui.teamofsilicons.com/comment-thread) actions and reactions, [Chat thread](https://ui.teamofsilicons.com/chat-thread) reactions and images, [Donut chart](https://ui.teamofsilicons.com/donut-chart) legend rows, [Sortable data table](https://ui.teamofsilicons.com/sortable-data-table) sort buttons, [Timeline](https://ui.teamofsilicons.com/timeline) rows, [Calendar](https://ui.teamofsilicons.com/calendar) days, [Announcement bar](https://ui.teamofsilicons.com/announcement-bar)'s link, [Scroll area](https://ui.teamofsilicons.com/scroll-area), and the [FAQ section](https://ui.teamofsilicons.com/faq-section), [Changelog feed](https://ui.teamofsilicons.com/changelog-feed), [Blog grid](https://ui.teamofsilicons.com/blog-grid), [Comparison table](https://ui.teamofsilicons.com/comparison-table) and [Page header](https://ui.teamofsilicons.com/page-header) blocks. Triggers that fill a control's clipped shape hand the ring to the shape, so it draws around the control: [Phone input](https://ui.teamofsilicons.com/phone-input)'s country, [Morph select](https://ui.teamofsilicons.com/morph-select), [Confirm morph](https://ui.teamofsilicons.com/confirm-morph), [Expanding search](https://ui.teamofsilicons.com/expanding-search), [Expandable card](https://ui.teamofsilicons.com/expandable-card) and Changelog feed's Subscribe. [Resizable panels](https://ui.teamofsilicons.com/resizable-panels)' 1px handle shows focus with its grip only.
+
+### Added
+
+- **`npm run audit:focus`.** Opens every page of the docs site, focuses each element as the keyboard would, and lists every ring a clipping box cuts off (a ring that is only scrolled out of view doesn't count). It passes on all 136 pages. The rule is in [rules.md](docs/rules.md), Accessibility.
+
 ## 2026-11-28, 0.7.4
 
 ### Added
