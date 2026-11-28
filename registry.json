@@ -3821,6 +3821,46 @@
       }
     },
     {
+      "name": "account-menu",
+      "type": "registry:ui",
+      "title": "Account menu",
+      "description": "A sidebar's account row and its menu on the browser's own popover: works before script runs and in server-rendered pages.",
+      "categories": [
+        "actions"
+      ],
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://ui.teamofsilicons.com/r/silicon-motion-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/account-menu/account-menu.tsx",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/account-menu/account-menu.tsx"
+        },
+        {
+          "path": "registry/components/account-menu/account-menu.module.css",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/account-menu/account-menu.module.css"
+        }
+      ],
+      "docs": "Docs and live preview: https://ui.teamofsilicons.com/account-menu",
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "docs": "https://ui.teamofsilicons.com/account-menu",
+        "markdown": "https://ui.teamofsilicons.com/account-menu.md",
+        "tags": [
+          "navigation",
+          "sidebar",
+          "product"
+        ],
+        "status": "experimental"
+      }
+    },
+    {
       "name": "stepper",
       "type": "registry:ui",
       "title": "Stepper",

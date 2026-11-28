@@ -1,0 +1,54 @@
+/* The row, as Silicon Accounts draws it at a sidebar's foot: the container's width, a small control's height (the
+   sidebar's Search row), the nav rows' corner; the photo a rounded square whose corner is the row's less its inset, the
+   name taking the room, up-down chevrons at the end. */
+.row { display: flex; width: 100%; min-width: 0; height: var(--control-height-sm); align-items: center; gap: var(--space-related); margin: 0; padding: 0 var(--space-related) 0 var(--space-tight); border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--foreground); font: inherit; font-family: var(--font-body); letter-spacing: var(--tracking-body); text-align: start; cursor: pointer; anchor-name: var(--account-menu-anchor); -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) { .row:hover { background: var(--surface-muted); } }
+.row:has(+ .menu:popover-open) { background: var(--surface-muted); }
+/* A sidebar clips outside its box, so the keyboard ring is drawn inside the row. */
+.row:focus-visible { --focus-outline-offset: -2px; }
+.name { min-width: 0; flex: 1; overflow: hidden; font: var(--label); letter-spacing: var(--label-tracking); text-overflow: ellipsis; white-space: nowrap; }
+.chevrons { flex: none; color: var(--text-muted); transition: color var(--duration-fast) var(--ease-standard); }
+.row:hover .chevrons, .row:has(+ .menu:popover-open) .chevrons { color: var(--foreground); }
+
+/* A photo: 24px in a row (the row's height less its inset), 32px at the menu's head. */
+.avatar { --avatar-size: calc(var(--control-height-sm) - 2 * var(--space-tight)); display: inline-grid; width: var(--avatar-size); height: var(--avatar-size); flex: none; place-items: center; overflow: hidden; border-radius: calc(var(--radius-control) - var(--space-tight)); corner-shape: var(--corner-shape); background: var(--surface-muted); color: var(--text-secondary); }
+.avatar[data-size="md"] { --avatar-size: var(--control-height-sm); border-radius: var(--radius-control); }
+.photo { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 15%; outline: 1px solid color-mix(in oklab, var(--foreground) 9%, transparent); outline-offset: -1px; border-radius: inherit; corner-shape: inherit; }
+.initials { font: var(--caption); letter-spacing: var(--caption-tracking); line-height: 1; }
+
+/* The menu: above the row and at least its width, where the browser anchors popovers; flipped below when there is no
+   room above; centred, as a popover is by default, where it can't. DropdownMenu's surface and rows. */
+.menu { width: max-content; min-width: 16rem; max-width: min(22rem, calc(100vw - var(--space-group) * 2)); max-height: min(70dvh, 32rem); margin: auto; padding: var(--space-tight); overflow-y: auto; border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface-raised); box-shadow: var(--shadow-floating); color: var(--foreground); font-family: var(--font-body); letter-spacing: var(--tracking-body); opacity: 0; transform: translateY(var(--space-tight)); transition: opacity var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard), overlay var(--duration-fast) allow-discrete, display var(--duration-fast) allow-discrete; }
+.menu:popover-open { display: grid; gap: var(--space-hair); opacity: 1; transform: none; }
+@starting-style { .menu:popover-open { opacity: 0; transform: translateY(var(--space-tight)); } }
+@supports (anchor-name: --a) {
+  .menu { position-anchor: var(--account-menu-anchor); inset: auto; min-width: max(16rem, anchor-size(width)); margin: 0 0 var(--space-tight); position-area: block-start span-inline-end; position-try-fallbacks: flip-block; }
+}
+
+/* Who is signed in, over a hairline. */
+.identity { display: flex; min-width: 0; align-items: center; gap: var(--space-related); margin-bottom: var(--space-tight); padding: var(--space-related); border-bottom: 1px solid var(--border-subtle); }
+.identityName { overflow: hidden; font: var(--label); letter-spacing: var(--label-tracking); text-overflow: ellipsis; white-space: nowrap; }
+
+/* A row of the menu (or of the list): a link or a button, the icon or photo, the words (and a second line), a tick or
+   a hint at the end. */
+.item { display: flex; width: 100%; min-width: 0; min-height: var(--control-height-sm); box-sizing: border-box; align-items: center; gap: var(--space-related); margin: 0; padding: var(--space-tight) var(--space-related); border: 0; border-radius: calc(var(--radius-container) - var(--space-tight)); corner-shape: var(--corner-shape); background: transparent; color: var(--foreground); font: var(--label); letter-spacing: var(--label-tracking); text-align: start; text-decoration: none; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-standard); }
+@media (hover: hover) and (pointer: fine) { .item:hover { background: var(--surface-muted); color: var(--foreground); } }
+.item:focus-visible { --focus-outline-offset: -2px; background: var(--surface-muted); }
+.icon { display: inline-flex; min-width: 16px; flex: none; justify-content: center; color: var(--text-secondary); }
+.words { display: grid; min-width: 0; flex: 1; }
+.itemLabel { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.description { overflow: hidden; color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); text-overflow: ellipsis; white-space: nowrap; }
+.tick { flex: none; color: var(--foreground); }
+.trailing { display: inline-flex; flex: none; color: var(--text-muted); }
+.separator { height: 1px; margin: var(--space-tight) calc(var(--space-tight) * -1); background: var(--border-subtle); }
+.label { padding: var(--space-tight) var(--space-related) 0; color: var(--text-muted); font: var(--caption); letter-spacing: var(--caption-tracking); }
+
+/* presentation="list": the rows in place, the current one marked as NavList marks its page. */
+.list { display: grid; gap: var(--space-hair); font-family: var(--font-body); letter-spacing: var(--tracking-body); }
+.list .item { border-radius: var(--radius-control); }
+.list .item[aria-current="true"] { background: var(--surface-pressed); }
+
+@media (prefers-reduced-motion: reduce) {
+  .row, .chevrons, .item, .menu { transition: none; }
+  .menu { transform: none; }
+}
