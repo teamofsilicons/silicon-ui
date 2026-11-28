@@ -6,7 +6,16 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Added
 
-- **[Search field](https://ui.teamofsilicons.com/search-field) `hideLabel` (experimental).** The label stays for screen readers but isn't shown, for a field whose place says what it searches, such as a sidebar's head. `--search-field-border` sets the resting border (default `--border-strong`); hover and focus still darken it. Both come from the Apps store's sidebar, which reached into the component for them.
+### Changed
+
+- **Silicon Accounts' colours are Silicon UI's defaults (Anil).** What Accounts and the Apps store each set in their own `tokens.css` now ships here, so an app looks like them with no colour overrides:
+  - **Text ladder**, about 12 lightness steps apart: `--foreground` #1B1B1B, a new `--text-soft` #353535 (the line under a name), `--text-secondary` #505050, `--text-muted` #6B6B6B, and a new `--text-faint` for placeholders and disabled text. Dark adds `--text-soft` and `--text-faint` too.
+  - **TOS blue accent:** `--accent` #3460F0, `--accent-strong` #2449C9, `--accent-subtle` #EEF2FE (dark #7D9BFF, #A9BDFF, #1D2440), and a new `--accent-ink` for a link's text (the accent by default). `data-accent="neutral"` brings back the grey accent, and the other `data-accent` values work as before.
+  - **Fills and page:** `--background` #FCFCFC with white surfaces; `--surface-muted` and `--surface-pressed` one step stronger (`--neutral-3` and `--neutral-4`), so a soft fill still shows on a grey canvas.
+  - **Primary and controls:** `--primary` #181818 with new `--primary-hover` and `--primary-pressed` steps for an app's own filled controls; `--control-on` #1E1E1C.
+  - **Status, star and shadows:** `--success` #2B7148, `--warning` #8F560D, `--danger` #B42318 (dark #7FC79A, #E3B55A, #F4968C); a new `--star`; shadows in the warm ink (#1E1E1C) in light and a little deeper in dark.
+- The docs site's accent picker starts at **TOS blue**, the new default.
+- This changes how every screen looks: a minor release on npm. Accounts and the Apps store already set these values, so they don't change; their copies can be deleted after the upgrade.
 
 ### Fixed
 
