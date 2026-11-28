@@ -2,8 +2,8 @@
   "name": "breadcrumb",
   "title": "Breadcrumb",
   "status": "stable",
-  "checkedAt": "2026-10-17T03:48:42.993Z",
-  "scope": "changes since main",
+  "checkedAt": "2026-11-28T06:30:00.788Z",
+  "scope": "changes since origin/main",
   "passed": true,
   "checks": [
     {
@@ -31,10 +31,8 @@
       "id": "composition",
       "title": "Built from Silicon UI components where they exist",
       "required": false,
-      "ok": false,
-      "detail": [
-        "Raw <button> (2). Reviewer: is a Silicon UI component the better choice here?"
-      ]
+      "ok": true,
+      "detail": []
     },
     {
       "id": "registry",
@@ -61,13 +59,6 @@
       "id": "docs",
       "title": "Every prop has a doc comment",
       "required": false,
-      "ok": true,
-      "detail": []
-    },
-    {
-      "id": "renders",
-      "title": "Its 3 stories render without errors",
-      "required": true,
       "ok": true,
       "detail": []
     }

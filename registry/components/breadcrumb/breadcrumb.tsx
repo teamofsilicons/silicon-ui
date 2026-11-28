@@ -13,8 +13,11 @@ export interface BreadcrumbItem {
   onClick?: (event: MouseEvent<HTMLElement>) => void;
 }
 export interface BreadcrumbProps {
-  /** The path from the top level to the current page, which is the last item. */
+  /** The path from the top level to the current page, which is the last item (unless `includesCurrent` is false). */
   items: BreadcrumbItem[];
+  /** Experimental. Whether the last item is the current page (default true). False makes every item a link back up and
+   *  marks none as current: for a page bar whose title already names the page, `items` can be the parent alone. */
+  includesCurrent?: boolean;
   /** The navigation landmark's name (default "Breadcrumb"). */
   ariaLabel?: string;
   /** Experimental. The most crumbs to show, at least 2. A longer path shows the first crumb, a "…" menu of the levels
@@ -23,11 +26,11 @@ export interface BreadcrumbProps {
 }
 /** Crumbs present on first render stay still; crumbs added later slide in from the path before them.
  *  With maxItems, the levels a long path hides move into a "…" menu, where they stay links. */
-export function Breadcrumb({ items, ariaLabel = "Breadcrumb", maxItems }: BreadcrumbProps) {
+export function Breadcrumb({ items, ariaLabel = "Breadcrumb", maxItems, includesCurrent = true }: BreadcrumbProps) {
   const reduced = useReducedMotion() ?? false;
   const still = { duration: 0 };
   const path = items.map(item => item.label).join("/");
-  // The first crumb and the current page always show. Crumbs keep their index in `items` as their key, so the ones
+  // The first and last crumbs always show. Crumbs keep their index in `items` as their key, so the ones
   // that stay visible never remount when the path collapses or grows.
   const shown = Math.max(2, Math.floor(maxItems ?? Infinity));
   const hidden = items.length > shown ? items.slice(1, items.length - shown + 1) : [];
@@ -40,7 +43,7 @@ export function Breadcrumb({ items, ariaLabel = "Breadcrumb", maxItems }: Breadc
     {children}
   </motion.li>;
   const crumbs = items.map((item, index) => {
-    const current = index === items.length - 1;
+    const current = includesCurrent && index === items.length - 1;
     return crumb(`${item.label}-${index}`, index === 0, !current && item.href ? <SiliconLink href={item.href} data-label={item.label} onClick={item.onClick}>{item.label}</SiliconLink>
       : !current && item.onClick ? <button type="button" data-label={item.label} onClick={item.onClick}>{item.label}</button>
       : <span aria-current={current ? "page" : undefined} data-label={item.label}>{item.label}</span>);
