@@ -218,6 +218,7 @@ Every token is shown live on the [Foundation page](https://ui.teamofsilicons.com
 | [Dropdown menu](https://ui.teamofsilicons.com/dropdown-menu) | A focused list of actions anchored to a trigger. | `npx shadcn@latest add @silicon-ui/dropdown-menu` |
 | [Context menu](https://ui.teamofsilicons.com/context-menu) | Secondary actions kept close to the selected object. | `npx shadcn@latest add @silicon-ui/context-menu` |
 | [User menu](https://ui.teamofsilicons.com/user-menu) | Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones. | `npx shadcn@latest add @silicon-ui/user-menu` |
+| [Account menu](https://ui.teamofsilicons.com/account-menu) | A sidebar's account row and its menu on the browser's own popover: works before script runs and in server-rendered pages. | `npx shadcn@latest add @silicon-ui/account-menu` |
 
 **Theme**
 
