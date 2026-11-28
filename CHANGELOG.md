@@ -2,6 +2,12 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28
+
+### Added
+
+- **[User menu](https://ui.teamofsilicons.com/user-menu) as a sidebar's account row (experimental, Anil).** Silicon Accounts' row, so every app's sidebar has the same one: `fullWidth` fills the container with the nav rows' corner, a rounded-square photo (the row's corner less its inset), the name taking the room and up-down chevrons at the end; `triggerSize="sm"` is a small control's height (32px compact) with a 24px photo; `side="top"` opens the menu above (a sidebar's foot). `accounts`, `currentAccountId` and `onSwitch` list every account on this browser as a choice (photo, name, handle in mono and org, a tick on the current one), with `onAddAccount` and `onManageAccounts` for "Add another account" and "Your accounts". `presentation="list"` draws the same rows in place, for a phone sheet that already holds the sidebar. To use them, opt in with `siliconUi({ allowExperimental: ["user-menu"] })`.
+
 ## 2026-11-18
 
 ### Changed
