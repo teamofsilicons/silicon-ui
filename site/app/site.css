@@ -33,6 +33,10 @@ code, kbd { font-family: var(--font-mono); font-size: .92em; }
 .appearance-trigger:focus-visible { --focus-outline-offset: -2px; }
 .appearance-name { flex: 1; min-width: 0; color: var(--foreground); text-align: start; font: var(--label); letter-spacing: var(--label-tracking); }
 .appearance-chevron { flex: none; color: var(--text-muted); }
+/* In the sidebar's rail the Appearance row is its icon. */
+aside [data-rail] .appearance-trigger.appearance-trigger { padding-inline: 0; }
+aside [data-rail] .appearance-trigger.appearance-trigger > span, aside [data-rail] .appearance-trigger.appearance-trigger > span > span, aside [data-rail] .appearance-trigger.appearance-trigger > span > span > span { justify-content: center; }
+aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { display: none; }
 .appearance-menu { inline-size: min(16rem, calc(100vw - var(--space-group) * 2)); max-block-size: var(--radix-dropdown-menu-content-available-height); overflow-y: auto; overscroll-behavior: contain; }
 
 

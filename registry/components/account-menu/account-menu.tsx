@@ -3,6 +3,7 @@
 import { useId } from "react";
 import type { ButtonHTMLAttributes, CSSProperties, MouseEvent, ReactNode } from "react";
 import { Check, ChevronsUpDown } from "lucide-react";
+import { useRailTip, useSidebarRail } from "@/lib/sidebar-rail";
 import styles from "./account-menu.module.css";
 
 export interface AccountMenuProps {
@@ -104,6 +105,9 @@ export function AccountMenuLabel({ children }: { children: ReactNode }) {
  */
 export function AccountMenu({ name, avatarSrc, detail, children, showIdentity = true, presentation = "menu", label, id, className }: AccountMenuProps) {
   const generated = useId();
+  // In AppShell's rail the row is the photo alone, its name in a tip, and the menu opens beside the rail.
+  const rail = useSidebarRail();
+  const tip = useRailTip(rail);
   const menuId = id ?? `account-menu${generated.replace(/[^a-zA-Z0-9-]/g, "")}`;
 
   if (presentation === "list") {
@@ -113,12 +117,13 @@ export function AccountMenu({ name, avatarSrc, detail, children, showIdentity = 
   const anchor = { "--account-menu-anchor": `--${menuId}` } as CSSProperties;
   return (
     <>
-      <button type="button" className={[styles.row, className].filter(Boolean).join(" ")} popoverTarget={menuId} aria-haspopup="dialog" aria-label={label ?? `Account, ${name}`} style={anchor}>
+      <button type="button" className={[styles.row, className].filter(Boolean).join(" ")} data-rail={rail || undefined} popoverTarget={menuId} aria-haspopup="dialog" aria-label={label ?? `Account, ${name}`} {...tip.anchor} style={{ ...anchor, ...(rail ? { anchorName: `--${menuId}, ${String((tip.anchor.style as Record<string, string> | undefined)?.anchorName)}` } : null) }}>
         <AccountMenuAvatar name={name} src={avatarSrc} />
         <span className={styles.name}>{name}</span>
         <ChevronsUpDown className={styles.chevrons} size={16} strokeWidth={2} aria-hidden="true" />
       </button>
-      <div id={menuId} popover="auto" className={styles.menu} role="dialog" aria-label={label ?? `Account, ${name}`} style={anchor}>
+      {rail ? <span {...tip.tip} className={styles.tip}>{name}</span> : null}
+      <div id={menuId} popover="auto" className={styles.menu} data-rail={rail || undefined} role="dialog" aria-label={label ?? `Account, ${name}`} style={anchor}>
         {showIdentity ? (
           <div className={styles.identity}>
             <AccountMenuAvatar name={name} src={avatarSrc} size="md" />

@@ -33,7 +33,8 @@
     "check:tokens": "node packaging/check.mjs",
     "build:inventory": "node scripts/build-inventory.mjs",
     "check:component": "node scripts/check-component.mjs",
-    "check:experimental": "node scripts/check-experimental.mjs"
+    "check:experimental": "node scripts/check-experimental.mjs",
+    "audit:focus": "node scripts/audit-focus.mjs"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.0",

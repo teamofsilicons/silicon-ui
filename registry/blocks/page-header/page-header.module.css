@@ -159,3 +159,6 @@
   .crumb, .compact, .tab, .tab::before, .check, .issueTitle { transition: none; }
   .menu, .menu[data-state="closed"] { transform: none; transition: opacity var(--duration-instant) linear; }
 }
+
+/* The header's secondary actions clip as it condenses, so the keyboard ring is drawn inside. */
+.secondary :focus-visible { --focus-outline-offset: -2px; }

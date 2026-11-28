@@ -3,6 +3,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
 import { Menu, Search, X } from "lucide-react";
+import { SidebarRailContext, useRailTip, useSidebarRail } from "@/lib/sidebar-rail";
 import { BottomSheet } from "../bottom-sheet/bottom-sheet";
 import { Button } from "../button/button";
 import { CommandPalette, type CommandItem } from "../command-palette/command-palette";
@@ -49,8 +50,21 @@ export interface AppShellProps {
   steps?: number[];
   /** Index into `steps` the sidebar starts at. Defaults to the middle step. */
   defaultStep?: number;
-  /** Remembers the chosen width in this browser's localStorage under this key. Without it the width resets on reload. */
+  /** Remembers the chosen width in this browser's localStorage under this key (and whether the rail is on, under
+   *  `{storageKey}:rail`). Without it the width resets on reload. */
   storageKey?: string;
+  /** Lets the sidebar fold into a rail: its icons alone, the words in a tip beside each. Dragging the handle narrower
+   *  than the first step or ⌘B (Ctrl B elsewhere) folds it; the same widen it
+   *  back to the last width. In the rail NavList rows are icons (a row without one shows its initials), a section that
+   *  can't be icons (one that opens and closes, holds sections, or has rows without icons) is one icon that opens it in a
+   *  flyout, AccountMenu is the photo, `search` is a button that widens the sidebar and goes to the field, and `links`
+   *  are hidden. Phones always get the whole sidebar. */
+  rail?: boolean;
+  /** Starts in the rail (until the person changes it, when `storageKey` remembers their choice). */
+  defaultRail?: boolean;
+  /** The brand's mark alone, for the rail's head: a square logo, usually the same link home. Without it the rail's head
+   *  shows the start of `brand`. */
+  brandMark?: ReactNode;
   /** Names the sidebar for screen readers. */
   sidebarLabel?: string;
   /** The phone menu's title and the menu button's name. */
@@ -81,6 +95,8 @@ export interface AppShellProps {
 }
 
 const DEFAULT_STEPS = [200, 248, 296];
+/** The rail's width in px for the handle's snapping: a small control (CSS sets the real width). */
+const RAIL = 32;
 const NARROW = "(max-width: 899px)";
 
 const noSubscribe = () => () => {};
@@ -108,9 +124,19 @@ function readStored(key: string | undefined): number | null {
     return null;
   }
 }
-function writeStored(key: string, step: number) {
+function readRail(key: string | undefined): boolean | null {
+  if (!key) return null;
   try {
-    window.localStorage.setItem(key, String(step));
+    const stored = window.localStorage.getItem(`${key}:rail`);
+    return stored === null ? null : stored === "1";
+  } catch {
+    return null;
+  }
+}
+function writeStored(key: string, step: number | boolean) {
+  try {
+    if (typeof step === "boolean") window.localStorage.setItem(`${key}:rail`, step ? "1" : "0");
+    else window.localStorage.setItem(key, String(step));
   } catch {
     // Storage is off: the width still changes, it just isn't remembered.
   }
@@ -141,8 +167,9 @@ export function useAppShell() {
 function linkClick(place: AppShellNavigation["place"], onNavigate: AppShellProps["onNavigate"], closeMenu: () => void) {
   return (event: MouseEvent<HTMLElement>) => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    // A link in a slot's portal (a rail flyout) counts too: React carries its click here.
     const link = (event.target as Element).closest?.("a[href]");
-    if (!link || !event.currentTarget.contains(link)) return;
+    if (!link) return;
     if (link.getAttribute("target") && link.getAttribute("target") !== "_self") return;
     if (link.hasAttribute("download")) return;
     closeMenu();
@@ -175,27 +202,45 @@ function useScrollEdges() {
   return ref;
 }
 
-function Sidebar({ place, brand, search, nav, account, links, linksLabel }: { place: AppShellPlace } & Pick<AppShellProps, "brand" | "search" | "nav" | "account" | "links" | "linksLabel">) {
+type SidebarSlots = Pick<AppShellProps, "brand" | "brandMark" | "search" | "nav" | "account" | "links" | "linksLabel">;
+
+/** An icon button of the rail's head (Search, when the app's search is a field), with its words in a tip. */
+function HeadButton({ label, icon, onClick, keys }: { label: string; icon: ReactNode; onClick: () => void; keys?: string }) {
+  const tip = useRailTip(true);
+  return <>
+    <button type="button" className={styles.railButton} aria-label={label} aria-keyshortcuts={keys} onClick={event => { tip.anchor.onPointerDown?.(); onClick(); event.currentTarget.blur(); }} {...tip.anchor}>{icon}</button>
+    <span {...tip.tip} className={styles.tip}>{label}</span>
+  </>;
+}
+
+function Sidebar({ place, brand, brandMark, search, railSearch, nav, account, links, linksLabel, rail = false }: { place: AppShellPlace; rail?: boolean; railSearch?: ReactNode } & SidebarSlots) {
   const drawnAccount = typeof account === "function" ? account(place) : account;
   const scroller = useScrollEdges();
   return (
-    <div className={styles.sidebar} data-place={place}>
-      {/* The phone menu has the top bar's brand above it, so only the sidebar beside the page carries one. */}
-      {(place === "sidebar" && brand) || search ? (
-        <div className={styles.head}>
-          {place === "sidebar" && brand ? <div className={styles.brandRow}>{brand}</div> : null}
-          {search}
-        </div>
-      ) : null}
-      {/* Beside the page only the navigation scrolls, so the head and foot stay in place however long it is. */}
-      <div ref={scroller} className={styles.navScroll}><div>{nav}</div></div>
-      {drawnAccount || links ? (
-        <div className={styles.foot}>
-          {drawnAccount ? <div className={styles.account}>{drawnAccount}</div> : null}
-          {links ? <nav className={styles.links} aria-label={linksLabel}>{links}</nav> : null}
-        </div>
-      ) : null}
-    </div>
+    <SidebarRailContext.Provider value={rail}>
+      <div className={styles.sidebar} data-place={place} data-rail={rail || undefined}>
+        {/* The phone menu has the top bar's brand above it, so only the sidebar beside the page carries one. */}
+        {(place === "sidebar" && brand) || search || (rail && railSearch) ? (
+          <div className={styles.head}>
+            {place === "sidebar" && brand ? (
+              <div className={styles.brandRow}>
+                <div className={styles.brand}>{rail && brandMark ? brandMark : brand}</div>
+              </div>
+            ) : null}
+            {rail ? railSearch : search}
+          </div>
+        ) : null}
+        {/* Beside the page only the navigation scrolls, so the head and foot stay in place however long it is. */}
+        <div ref={scroller} className={styles.navScroll}><div>{nav}</div></div>
+        {drawnAccount || links ? (
+          <div className={styles.foot}>
+            {drawnAccount ? <div className={styles.account}>{drawnAccount}</div> : null}
+            {/* In the rail the links have no icon form: they are hidden but keep their room, so the account stays put. */}
+            {links ? <nav className={styles.links} aria-label={linksLabel} data-hidden={rail || undefined} inert={rail || undefined}>{links}</nav> : null}
+          </div>
+        ) : null}
+      </div>
+    </SidebarRailContext.Provider>
   );
 }
 
@@ -208,17 +253,20 @@ const detectApple = () => {
  *  button, because Button centres its label and has no way to spread it across the row. */
 function SearchButton({ label, apple }: { label: string; apple: boolean }) {
   const shell = useAppShell();
-  return (
-    <button type="button" className={styles.search} onClick={shell.openCommands} aria-keyshortcuts={apple ? "Meta+K" : "Control+K"}>
+  const rail = useSidebarRail();
+  const tip = useRailTip(rail);
+  return <>
+    <button type="button" className={styles.search} onClick={shell.openCommands} aria-label={rail ? label : undefined} aria-keyshortcuts={apple ? "Meta+K" : "Control+K"} {...tip.anchor}>
       <Search size={16} strokeWidth={2.1} aria-hidden="true" />
       <span className={styles.searchLabel}>{label}</span>
       <kbd className={styles.keys} aria-hidden="true">{apple ? "⌘K" : "Ctrl K"}</kbd>
     </button>
-  );
+    {rail ? <span {...tip.tip} className={styles.tip}>{label} <kbd className={styles.tipKeys}>{apple ? "⌘K" : "Ctrl K"}</kbd></span> : null}
+  </>;
 }
 
 /** The handle on the page box's left edge: a grip forms on hover, focus or drag, and the sidebar snaps between steps. */
-function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: number[]; step: number; defaultStep: number; onStep: (step: number) => void; controls: string }) {
+function SidebarResize({ steps, step, defaultStep, onStep, controls, railed, onRail }: { steps: number[]; step: number; defaultStep: number; onStep: (step: number) => void; controls: string; railed: boolean; onRail?: (rail: boolean) => void }) {
   const [dragging, setDragging] = useState(false);
   /** Where the sidebar starts, in client px, for the drag in progress. */
   const origin = useRef(0);
@@ -235,7 +283,14 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: 
   };
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     if (!dragging) return;
-    const next = nearest(event.clientX - origin.current);
+    const width = event.clientX - origin.current;
+    // With a rail, narrower than halfway to the first step folds the sidebar; wider unfolds it.
+    if (onRail) {
+      const fold = width < (RAIL + steps[0]!) / 2;
+      if (fold !== railed) onRail(fold);
+      if (fold) return;
+    }
+    const next = nearest(width);
     if (next !== step) onStep(next);
   };
   const endDrag = (event: PointerEvent<HTMLDivElement>) => {
@@ -248,6 +303,11 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: 
     const next = { ArrowLeft: rtl ? step + 1 : step - 1, ArrowRight: rtl ? step - 1 : step + 1, Home: 0, End: steps.length - 1 }[event.key];
     if (next === undefined) return;
     event.preventDefault();
+    // With a rail it is the narrowest step: narrower than the first folds, anything wider from the rail unfolds.
+    if (onRail) {
+      if (railed) { if (event.key === "ArrowRight" && !rtl || event.key === "ArrowLeft" && rtl || event.key === "End") { onRail(false); if (event.key === "End") onStep(next); } return; }
+      if (next < 0 || event.key === "Home") { onRail(true); return; }
+    }
     onStep(next);
   };
 
@@ -257,10 +317,10 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: 
       aria-orientation="vertical"
       aria-label="Sidebar width"
       aria-controls={controls}
-      aria-valuemin={steps[0]}
+      aria-valuemin={onRail ? RAIL : steps[0]}
       aria-valuemax={steps[steps.length - 1]}
-      aria-valuenow={steps[step]}
-      aria-valuetext={`${steps[step]} pixels`}
+      aria-valuenow={railed ? RAIL : steps[step]}
+      aria-valuetext={railed ? "Icons only" : `${steps[step]} pixels`}
       tabIndex={0}
       className={styles.resize}
       data-active={dragging ? "" : undefined}
@@ -269,7 +329,7 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: 
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onKeyDown={onKeyDown}
-      onDoubleClick={() => onStep(defaultStep)}
+      onDoubleClick={() => { onRail?.(false); onStep(defaultStep); }}
     >
       <span className={styles.grip} aria-hidden="true" />
     </div>
@@ -287,7 +347,8 @@ function SidebarResize({ steps, step, defaultStep, onStep, controls }: { steps: 
  * (drag, detents, focus return). With `commands`, ⌘K opens a command palette and a Search button heads the sidebar. `--top-height` is what sticky things in the page stay clear of (PageBar reads it).
  */
 export function AppShell({
-  brand, search, nav, account, links, children, onNavigate, steps = DEFAULT_STEPS, defaultStep, storageKey,
+  brand, brandMark, search, nav, account, links, children, onNavigate, steps = DEFAULT_STEPS, defaultStep, storageKey,
+  rail: railable = false, defaultRail = false,
   sidebarLabel = "Sidebar", menuLabel = "Menu", linksLabel = "Other sites", skipLabel = "Skip to content", mainId = "main",
   commands, onCommand, commandsOpen, onCommandsOpenChange, commandsLabel = "Search pages and actions", commandsPlaceholder = "Search pages and actions",
   searchLabel = "Search", className,
@@ -309,6 +370,55 @@ export function AppShell({
     setMemory(clamped);
     if (storageKey) writeStored(storageKey, clamped);
   }, [steps.length, storageKey]);
+
+  // The rail: remembered beside the width; off on a phone, which always gets the whole sidebar.
+  const storedRail = useSyncExternalStore(subscribeStep, () => readRail(storageKey), () => null);
+  const [railMemory, setRailMemory] = useState(defaultRail);
+  const railed = railable && !(scripted && narrow) && (storedRail ?? railMemory);
+  // Folding animates the sidebar's width while its rows stay drawn at the open width, so the moving edge clips the
+  // words away over icons that never move; only once the width has settled are the rows drawn as the rail's (a tree
+  // becomes its flyout icon). Unfolding draws the open rows at once and the widening edge uncovers them.
+  const body = useRef<HTMLDivElement>(null);
+  const [settled, setSettled] = useState(false);
+  const drawnRail = railed && settled;
+  useEffect(() => {
+    const node = body.current;
+    let cancelled = false;
+    // While the width moves, the aside's edge fades the words it is passing over (data-moving).
+    node?.setAttribute("data-moving", "");
+    requestAnimationFrame(() => {
+      const moving = node?.getAnimations?.().filter(animation => (animation as CSSTransition).transitionProperty === "grid-template-columns") ?? [];
+      void Promise.all(moving.map(animation => animation.finished.catch(() => undefined))).then(() => {
+        if (cancelled) return;
+        node?.removeAttribute("data-moving");
+        setSettled(railed);
+      });
+    });
+    return () => { cancelled = true; };
+  }, [railed]);
+  const setRail = useCallback((next: boolean) => {
+    setRailMemory(next);
+    if (storageKey) writeStored(storageKey, next);
+  }, [storageKey]);
+  const apple = useSyncExternalStore(noSubscribe, detectApple, () => true);
+  useEffect(() => {
+    if (!railable) return;
+    const onKey = (event: globalThis.KeyboardEvent) => {
+      if (event.defaultPrevented || !(event.metaKey || event.ctrlKey) || event.altKey || event.shiftKey || event.key.toLowerCase() !== "b") return;
+      // ⌘B means bold while typing, so it only folds the sidebar outside a field.
+      if (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable='true']")) return;
+      event.preventDefault();
+      setRail(!railed);
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [railable, railed, setRail]);
+  // From the rail, Search widens the sidebar and goes to its field once it is drawn.
+  const searchFromRail = useCallback(() => {
+    setRail(false);
+    requestAnimationFrame(() => document.getElementById(sidebarId)?.querySelector<HTMLElement>("input")?.focus());
+  }, [setRail, sidebarId]);
+
 
   // The command palette: controlled when commandsOpen is given, else the shell's own.
   const hasCommands = Boolean(commands?.length);
@@ -339,11 +449,11 @@ export function AppShell({
     // After the dialog starts to close, so focus is back before the command moves it (a navigation, a drawer).
     requestAnimationFrame(() => onCommand?.(item));
   };
-  const apple = useSyncExternalStore(noSubscribe, detectApple, () => true);
 
   const sidebarContext = useMemo(() => ({ place: "sidebar" as const, closeMenu, openCommands }), [closeMenu, openCommands]);
   const menuContext = useMemo(() => ({ place: "menu" as const, closeMenu, openCommands }), [closeMenu, openCommands]);
-  const slots = { brand, search: search ?? (hasCommands ? <SearchButton label={searchLabel} apple={apple} /> : undefined), nav, account, links, linksLabel };
+  const ownSearch = hasCommands ? <SearchButton label={searchLabel} apple={apple} /> : undefined;
+  const slots = { brand, brandMark, search: search ?? ownSearch, nav, account, links, linksLabel };
   const menuBody = (
     <ShellContext.Provider value={menuContext}>
       <div onClick={linkClick("menu", onNavigate, closeMenu)}><Sidebar place="menu" {...slots} /></div>
@@ -369,17 +479,19 @@ export function AppShell({
           <Button variant="ghost" size="sm" popoverTarget={popoverId} aria-label={menuLabel}>{menuIcon}</Button>
         )}
       </header>
-      <div className={styles.body} style={{ "--sidebar-width": `${steps[step]}px` } as CSSProperties}>
+      <div ref={body} className={styles.body} data-rail={railed || undefined} style={{ "--sidebar-width": railed ? "var(--app-shell-rail)" : `${steps[step]}px`, "--sidebar-open": `${steps[step]}px` } as CSSProperties}>
         {/* With script, a phone never draws the sidebar beside the page (it is hidden there anyway). */}
         {scripted && narrow ? null : (
           <ShellContext.Provider value={sidebarContext}>
             <aside id={sidebarId} className={styles.aside} aria-label={sidebarLabel} onClick={linkClick("sidebar", onNavigate, closeMenu)}>
-              <Sidebar place="sidebar" {...slots} />
+              {/* In the rail the shell's own Search button is an icon; an app's search field has no room, so a button widens
+                  the sidebar and goes to it. */}
+              <Sidebar place="sidebar" {...slots} rail={drawnRail} railSearch={search ? <HeadButton label={searchLabel} onClick={searchFromRail} icon={<Search size={16} strokeWidth={2.1} aria-hidden="true" />} /> : ownSearch} />
             </aside>
           </ShellContext.Provider>
         )}
         {/* A handle does nothing without script, so it appears once script runs. */}
-        {scripted && !narrow && steps.length > 1 ? <SidebarResize steps={steps} step={step} defaultStep={first} onStep={setStep} controls={sidebarId} /> : null}
+        {scripted && !narrow && (steps.length > 1 || railable) ? <SidebarResize steps={steps} step={step} defaultStep={first} onStep={setStep} controls={sidebarId} railed={railed} onRail={railable ? setRail : undefined} /> : null}
         <main id={mainId} className={styles.main} tabIndex={-1}>{children}</main>
       </div>
       {/* The phone menu without script: a native popover, BottomSheet's place and corners. */}

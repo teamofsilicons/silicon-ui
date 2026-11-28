@@ -90,3 +90,9 @@ height or `overflow`. `silicon-ui-check` flags the `html`/`body` cases in any CS
 
 Components handle focus, keyboard, labels and reduced motion. Keep it that way: give every field its `label`, every
 icon-only button an `aria-label`, and do not suppress focus outlines.
+
+The keyboard ring must be seen whole. It is drawn 2px outside an element, so anything that clips (a scroller,
+`overflow: hidden`, a mask) cuts it off, often entirely. An element that fills a clipping box draws its ring inside
+(`--focus-outline-offset: -2px` on `:focus-visible`, an *inset focus ring*); a trigger that fills a control's clipped
+shape hands the ring to the shape (`--focus-outline: transparent` on the trigger, an outline on
+`.shape:has(.trigger:focus-visible)`). `npm run audit:focus` finds the rest on the docs site.

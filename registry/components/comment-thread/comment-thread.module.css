@@ -193,3 +193,6 @@
 @media (prefers-reduced-motion: reduce) {
   .root, .actions, .reaction, .action, .iconAction, .emoji, .send, .ghost, .resolve, .reopen { transition: none; }
 }
+
+/* A comment's height animates inside a clipping box, so the keyboard ring is drawn inside. */
+.action:focus-visible, .iconAction:focus-visible, .reaction:focus-visible { --focus-outline-offset: -2px; }
