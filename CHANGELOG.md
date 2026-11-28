@@ -2,12 +2,13 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
-## 2026-11-28
+## 2026-11-28, 0.7.4
 
 ### Added
 
 - **The frame holds still, as a rule ([rules.md](docs/rules.md#6-the-frame-holds-still), Anil).** What App shell already does is now written down for people and agents: the window never scrolls, the page box is the one thing that scrolls content, and only the sidebar's navigation scrolls between its head and foot. The AGENTS.md block in [ai-agents.md](docs/ai-agents.md) says the same, so an app's agent puts content in the page box and long lists in `nav`, and never sets `overflow` or a `vh` height on `html`, `body` or `:root`.
 - **`silicon-ui-check` flags a page that scrolls itself.** In any CSS file in the project, including ones `ignore` lists (a globals or base file), `overflow` other than `visible` or a `height` in `vh`/`dvh`/`svh`/`lvh` on `html`, `body` or `:root` fails, with a pointer to the rule. `min-height: 100dvh` passes. Silicon Accounts, the Apps store, Workbench and design-tests all pass it today.
+- A new check and docs; no component changed: a patch release on npm (**0.7.4**). Apps on `^0.7.0` get it with their next install, and `silicon-ui-check` starts failing a page that scrolls itself.
 
 ## 2026-11-28, 0.7.3
 
