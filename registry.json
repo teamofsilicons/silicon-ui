@@ -2070,6 +2070,11 @@
           "path": "lib/silicon-provider.tsx",
           "type": "registry:lib",
           "target": "@components/silicon-ui/lib/silicon-provider.tsx"
+        },
+        {
+          "path": "lib/sidebar-rail.tsx",
+          "type": "registry:lib",
+          "target": "@components/silicon-ui/lib/sidebar-rail.tsx"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/nav-list",
@@ -2113,6 +2118,11 @@
           "path": "registry/components/app-shell/app-shell.module.css",
           "type": "registry:component",
           "target": "@components/silicon-ui/app-shell/app-shell.module.css"
+        },
+        {
+          "path": "lib/sidebar-rail.tsx",
+          "type": "registry:lib",
+          "target": "@components/silicon-ui/lib/sidebar-rail.tsx"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/app-shell",
@@ -3923,6 +3933,11 @@
           "path": "registry/components/account-menu/account-menu.module.css",
           "type": "registry:component",
           "target": "@components/silicon-ui/account-menu/account-menu.module.css"
+        },
+        {
+          "path": "lib/sidebar-rail.tsx",
+          "type": "registry:lib",
+          "target": "@components/silicon-ui/lib/sidebar-rail.tsx"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/account-menu",

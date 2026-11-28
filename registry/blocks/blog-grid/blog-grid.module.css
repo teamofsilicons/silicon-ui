@@ -91,3 +91,6 @@
   .image, .imageFrame { transition: none; }
   .card:hover .image, .featured:hover .image { transform: none; }
 }
+
+/* The filter row scrolls sideways and clips, so the keyboard ring is drawn inside. */
+.filter:focus-visible { --focus-outline-offset: -2px; }

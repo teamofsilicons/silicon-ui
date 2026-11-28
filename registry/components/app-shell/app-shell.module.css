@@ -12,21 +12,40 @@
 .top { position: sticky; top: 0; z-index: var(--layer-sticky); display: flex; height: var(--top-height); flex: none; align-items: center; justify-content: space-between; gap: var(--space-related); padding: 0 var(--space-group); border-bottom: 1px solid var(--border); background: var(--surface); }
 .topBrand { display: flex; min-width: 0; align-items: center; }
 
-.body { --sidebar-width: 248px; position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.body { --sidebar-width: 248px; --app-shell-rail: var(--control-height-sm); position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .aside { display: none; }
-.main { position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; background: var(--surface); outline: none; }
+/* The page box keeps its own layers (isolation), so a sticky bar inside it never paints over the resize handle. */
+.main { position: relative; isolation: isolate; display: flex; min-width: 0; flex: 1; flex-direction: column; background: var(--surface); outline: none; }
 .main > * { min-width: 0; }
 
 /* The sidebar: the head (brand, search), the navigation, then the account pushed to the foot over the other sites. */
 .sidebar { display: flex; min-height: 100%; flex-direction: column; gap: var(--space-block); }
 .head { display: grid; gap: var(--space-inset); }
 /* The brand's row is as tall as a field, so the first row below lines up from tokens alone. */
-.brandRow { display: flex; height: var(--control-height-md); min-width: 0; align-items: center; padding-inline: var(--space-related); }
+.brandRow { display: flex; height: var(--control-height-md); min-width: 0; align-items: center; justify-content: space-between; gap: var(--space-tight); padding-inline: var(--space-related); }
+.brand { display: flex; min-width: 0; align-items: center; }
+
+/* The rail's own head buttons (Search in the rail when the app's search is a field): rows the rail's width. */
+.railButton { display: inline-flex; width: 100%; height: var(--control-height-md); flex: none; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
+.railButton:hover { background: var(--surface-muted); color: var(--foreground); }
+
+/* The rail's tips: Tooltip's look, beside the rail, in the top layer. */
+.tip { inset: auto; margin: 0 0 0 var(--space-related); padding: var(--space-tight) var(--space-related); border: 1px solid color-mix(in oklab, var(--background) 14%, var(--foreground)); border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--foreground); box-shadow: var(--shadow-raised); color: var(--background); font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: var(--tracking-body); line-height: var(--leading-body); white-space: nowrap; pointer-events: none; position-area: inline-end; position-try-fallbacks: flip-inline; }
+.tipKeys { margin-inline-start: var(--space-tight); color: color-mix(in oklab, var(--background) 65%, var(--foreground)); font: inherit; }
+
+/* The rail is a small control wide, so every icon, centred in it, sits exactly where it sat in the open sidebar (a row's
+   inset plus half an icon), and every row keeps its height: folding moves nothing but the words. */
+.sidebar[data-rail] .brandRow { justify-content: center; padding-inline: 0; }
+.sidebar[data-rail] .brand { width: var(--control-height-sm); justify-content: center; overflow: hidden; }
+.sidebar[data-rail] .search { justify-content: center; padding: 0; }
+.sidebar[data-rail] .searchLabel, .sidebar[data-rail] .keys { display: none; }
 /* The foot: the account over the other sites, pushed to the bottom of the sidebar. */
 .foot { display: grid; min-width: 0; margin-top: auto; }
 .account { display: flex; min-width: 0; padding-bottom: var(--space-group); }
 .account > * { min-width: 0; flex: 1; }
 .links { display: flex; flex-wrap: wrap; gap: var(--space-tight); padding-block: var(--space-group); border-top: 1px solid var(--border-subtle); }
+/* The rail keeps the links' room (so nothing above moves) without showing them; one line high, as when open. */
+.links[data-hidden] { visibility: hidden; flex-wrap: nowrap; overflow: hidden; }
 
 /* The resize handle: a grab area over the page box's left edge; a grip forms at mid-height on hover, focus or drag. */
 .resize { position: absolute; z-index: 2; top: calc(var(--space-related) * 2); bottom: calc(var(--space-related) * 2); left: calc(var(--space-related) + var(--sidebar-width)); width: calc(var(--space-related) * 2 + 1px); cursor: col-resize; touch-action: none; outline: none; }
@@ -43,17 +62,27 @@
      the canvas around them, never moves or rubber-bands the window. Each scroller keeps its own scroll. */
   :global(html):has(.shell), :global(body):has(.shell) { overscroll-behavior: none; }
   .top { display: none; }
-  .body { display: grid; min-height: 0; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--space-related); padding: var(--space-related); transition: grid-template-columns var(--duration-standard) var(--ease-standard); }
+  .body { display: grid; min-height: 0; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--space-related); padding: var(--space-related); transition: grid-template-columns var(--duration-considered) var(--ease-standard); }
   /* The sidebar sits on --canvas (--neutral-2 in light), which is --surface-muted's own grey, so in light its soft
      fills (the Search row, NavList's hover and current row) take the next two steps, as Accounts and the Apps store
      set them: --neutral-3 and --neutral-4. Dark's fills already stand off its canvas, so they are left as they are. */
   /* The aside itself scrolls only when the window is too short for the head, a few nav rows and the foot together. */
   .aside { --surface-muted: var(--neutral-3); --surface-pressed: var(--neutral-4); display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  /* The sidebar clips at its edges (a short window scrolls it whole), so everything in it, an app's own slots included,
+     draws its keyboard ring inside. */
+  .aside :focus-visible { --focus-outline-offset: -2px; }
   .aside::-webkit-scrollbar { display: none; }
   /* The sidebar fills the aside's height: the head and foot keep their size and the navigation between them scrolls.
      Its rows run to the sidebar's edges, so a scrollbar would have to cover them or take their room (the gap beside it is
      the resize handle's); instead an edge fades while there is more of the list past it. */
   .sidebar[data-place="sidebar"] { height: 100%; }
+  /* Folding and unfolding: the open rows keep the open width while the aside's edge moves over them, so the words are
+     clipped away (or uncovered) and nothing reflows; the rail's rows replace them once the width has settled. */
+  .aside { overflow-x: hidden; }
+  /* While it moves, the edge fades the words it passes over instead of cutting them; never over the icons' column. */
+  .body[data-moving] .aside { mask-image: linear-gradient(to right, black max(var(--app-shell-rail), calc(100% - var(--space-block))), transparent); }
+  .body[data-moving] .aside:dir(rtl) { mask-image: linear-gradient(to left, black max(var(--app-shell-rail), calc(100% - var(--space-block))), transparent); }
+  .sidebar[data-place="sidebar"]:not([data-rail]) { width: var(--sidebar-open); min-width: var(--sidebar-open); }
   .sidebar[data-place="sidebar"] .navScroll { --fade: var(--space-block); flex: 1 1 0; min-height: calc(var(--control-height-sm) * 4); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; mask-image: linear-gradient(to bottom, var(--fade-top, black), black var(--fade), black calc(100% - var(--fade)), var(--fade-bottom, black)); }
   .sidebar[data-place="sidebar"] .navScroll::-webkit-scrollbar { display: none; }
   .sidebar[data-place="sidebar"] .navScroll[data-more-above] { --fade-top: transparent; }
@@ -90,4 +119,4 @@
 .keys { display: inline-flex; height: var(--space-comfort); min-width: var(--space-section); flex: none; align-items: center; justify-content: center; padding: 0 var(--space-tight); border: 1px solid var(--border); border-radius: var(--radius-detail); corner-shape: var(--corner-shape); background: var(--surface); box-shadow: var(--shadow-resting); color: inherit; font: var(--caption); letter-spacing: var(--caption-tracking); line-height: 1; }
 /* A phone has no keyboard shortcut to show. */
 @media (max-width: 899px) { .keys { display: none; } }
-@media (prefers-reduced-motion: reduce) { .search { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .search, .railButton { transition: none; } }

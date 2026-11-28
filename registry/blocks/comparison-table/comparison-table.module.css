@@ -90,3 +90,6 @@ a.cta:active { transform: scale(.97); }
 @media (prefers-reduced-motion: reduce) {
   .thumb { transition: none; }
 }
+
+/* The picker clips its choices, so the keyboard ring is drawn inside. */
+.pick:focus-visible { --focus-outline-offset: -2px; }

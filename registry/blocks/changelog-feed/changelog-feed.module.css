@@ -136,3 +136,9 @@
   .chip:active, .subscribeSubmit:active { transform: none; }
 }
 
+/* The feed scrolls and fades at its foot, so the keyboard ring is drawn inside. */
+.row:focus-visible, .scroller:focus-visible { --focus-outline-offset: -2px; }
+
+/* The .subscribeIdle fills the .subscribe, which clips, so its ring would be cut away: the .subscribe draws the keyboard ring on its own edge. */
+.subscribeIdle:focus-visible { --focus-outline: transparent; }
+.subscribe:has(.subscribeIdle:focus-visible) { outline: var(--focus-outline-width, 2px) solid var(--focus-outline, color-mix(in oklab, var(--accent-strong) 72%, transparent)); outline-offset: var(--focus-outline-offset, 2px); }
