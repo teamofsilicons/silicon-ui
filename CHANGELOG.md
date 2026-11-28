@@ -2,7 +2,7 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
-## 2026-11-28
+## 2026-11-28, 0.8.0
 
 ### Fixed
 
@@ -15,18 +15,13 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 - **`npm run audit:focus`.** Opens every page of the docs site, focuses each element as the keyboard would, and lists every ring a clipping box cuts off (a ring that is only scrolled out of view doesn't count). It passes on all 136 pages. The rule is in [rules.md](docs/rules.md), Accessibility.
 - **[Chip](https://ui.teamofsilicons.com/chip) (experimental, Anil).** A small tinted label with an icon, designed in Silicon Workbench: four sizes (20, 24, 28, 32px), where everything comes from the height (the icon in a square well at the start, a little more room at the end than the start, a corner a third of the height, squircled where the browser can); eight tones; four looks (`tint`, `outline`, `ring`, `quiet`); `shape="pill"`; `iconOnly` for a square with the words as its name; `shrink` so it can end in "…" in a tight row. `ChipButton` is the same chip as a button, for filters (`aria-pressed`) and pickers. The icon is any node, coloured by the tone; a duotone icon's back layer (Phosphor's duotone weight) shows at 40%, as designed. To use it, opt in with `siliconUi({ allowExperimental: ["chip"] })`.
 - **Tone tokens.** `--tone-{neutral, blue, violet, green, amber, orange, coral, rose}`, each with `-ink` (text, AA on its tint in light and dark) and `-tint` (a label's fill): the accent palette as label colours, whatever the app's accent is.
+- **The frame holds still, as a rule ([rules.md](docs/rules.md#6-the-frame-holds-still), Anil).** What App shell already does is now written down for people and agents: the window never scrolls, the page box is the one thing that scrolls content, and only the sidebar's navigation scrolls between its head and foot. The AGENTS.md block in [ai-agents.md](docs/ai-agents.md) says the same, so an app's agent puts content in the page box and long lists in `nav`, and never sets `overflow` or a `vh` height on `html`, `body` or `:root`.
+- **`silicon-ui-check` flags a page that scrolls itself.** In any CSS file in the project, including ones `ignore` lists (a globals or base file), `overflow` other than `visible` or a `height` in `vh`/`dvh`/`svh`/`lvh` on `html`, `body` or `:root` fails, with a pointer to the rule. `min-height: 100dvh` passes. Silicon Accounts, the Apps store, Workbench and design-tests all pass it today.
 
 ### Changed
 
 - **[Badge](https://ui.teamofsilicons.com/badge) is drawn as a [Chip](https://ui.teamofsilicons.com/chip) (Anil).** The old outlined pill gives way to Chip's tint, measures and corner: `sm` is Chip's 20px and `md` its 24px (were 22 and 26), the icon sits in its square well and takes the tone's colour, and the statuses map to Chip's tones (success green, info blue, warning amber, danger coral). `tone` also takes any Chip tone by name (`violet`, `rose`, …). Its props and its label-swap animation are unchanged, so every badge in Silicon UI (Nav list's reasons, the Page header block, the docs' tags) and in apps follows with no code change. This changes how existing badges look: a minor release on npm.
-
-## 2026-11-28, 0.7.4
-
-### Added
-
-- **The frame holds still, as a rule ([rules.md](docs/rules.md#6-the-frame-holds-still), Anil).** What App shell already does is now written down for people and agents: the window never scrolls, the page box is the one thing that scrolls content, and only the sidebar's navigation scrolls between its head and foot. The AGENTS.md block in [ai-agents.md](docs/ai-agents.md) says the same, so an app's agent puts content in the page box and long lists in `nav`, and never sets `overflow` or a `vh` height on `html`, `body` or `:root`.
-- **`silicon-ui-check` flags a page that scrolls itself.** In any CSS file in the project, including ones `ignore` lists (a globals or base file), `overflow` other than `visible` or a `height` in `vh`/`dvh`/`svh`/`lvh` on `html`, `body` or `:root` fails, with a pointer to the rule. `min-height: 100dvh` passes. Silicon Accounts, the Apps store, Workbench and design-tests all pass it today.
-- A new check and docs; no component changed: a patch release on npm (**0.7.4**). Apps on `^0.7.0` get it with their next install, and `silicon-ui-check` starts failing a page that scrolls itself.
+- **Releasing as 0.8.0, a minor release**, because badges look different (above). 0.7.4 was prepared but never published; its changes (the frame rule and the page-scroll check) ship here. To upgrade an app: `pnpm add @teamofsilicons/silicon-ui@^0.8.0`, look at its badges in light and dark, and run `silicon-ui-check` (it now fails a page that scrolls itself). To try the new experimental parts, opt in with `siliconUi({ allowExperimental: ["chip"] })`; the rail is AppShell's `rail` prop (AppShell is already experimental).
 
 ## 2026-11-28, 0.7.3
 
