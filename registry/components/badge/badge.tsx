@@ -6,12 +6,17 @@ import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useRedu
 import { motionTokens } from "@/lib/motion-tokens";
 import styles from "./badge.module.css";
 
-export type BadgeTone = "neutral" | "success" | "info" | "warning" | "danger";
+/** A status (success green, info blue, warning amber, danger coral) or any Chip tone by name. */
+export type BadgeTone = "neutral" | "success" | "info" | "warning" | "danger" | "blue" | "violet" | "green" | "amber" | "orange" | "coral" | "rose";
+/** sm is 20px high, md 24px: Chip's two smallest sizes. */
 export type BadgeSize = "sm" | "md";
 
 export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
+  /** Defaults to neutral. */
   tone?: BadgeTone;
+  /** Defaults to md (24px). */
   size?: BadgeSize;
+  /** An icon at the start, sized by the badge and coloured by its tone. */
   icon?: ReactNode;
 }
 
@@ -35,6 +40,10 @@ function iconKey(icon: ReactNode) {
   return typeof type === "string" ? type : type.displayName ?? type.name ?? "icon";
 }
 
+/**
+ * A small label for a status, category or metadata, drawn as a Chip (its tint, its measures, its tones): sm is Chip's
+ * 20, md its 24. A new label or icon swaps in place while the badge springs to its new width.
+ */
 export function Badge({ tone = "neutral", size = "md", icon, className, children, ...props }: BadgeProps) {
   const reduce = useReducedMotion();
   const text = typeof children === "string" || typeof children === "number" ? String(children) : null;
@@ -67,9 +76,9 @@ export function Badge({ tone = "neutral", size = "md", icon, className, children
     return () => { observer.disconnect(); controls?.stop(); };
   }, [width, reduce]);
   const enter: Transition = reduce ? { duration: motionTokens.duration.instant } : { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] };
-  const classes = [styles.badge, styles[tone], styles[size], className].filter(Boolean).join(" ");
+  const classes = [styles.badge, styles[size], className].filter(Boolean).join(" ");
   // The pill follows its content: text and icon swap in place while the width springs to the new size.
-  return <span {...props} className={classes}>
+  return <span {...props} className={classes} data-tone={tone} data-icon={icon ? "" : undefined}>
     <motion.span ref={body} className={styles.body} style={{ width }}>
       <span ref={content} className={styles.content}>
         {icon ? <span className={styles.icon} aria-hidden="true"><AnimatePresence mode="popLayout" initial={false}><Swap key={glyphKey} className={styles.glyph} initial={reduce ? { opacity: 0 } : iconIn} animate={shown} exit={reduce ? fadeOnly : { ...iconIn, transition: exitFast }} transition={reduce ? enter : motionTokens.spring.snappy}>{icon}</Swap></AnimatePresence></span> : null}
