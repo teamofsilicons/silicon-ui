@@ -36,6 +36,9 @@ const brand = <Link href="/" className="brand" aria-label="Team of Silicons UI, 
   <span className="brand-text" aria-hidden="true">Team of Silicons <b>UI</b></span>
 </Link>;
 
+/** The glyph alone, for the sidebar's rail. */
+const brandMark = <Link href="/" className="brand" aria-label="Team of Silicons UI, home"><span className="brand-mark"><Glyph /></span></Link>;
+
 type Entry = { href: string; title: string; keywords: string };
 type Section = { title: string; entries: Entry[] };
 
@@ -208,6 +211,8 @@ export function SiteShell({ nav, children }: { nav: NavCategory[]; children: Rea
   return <AppShell
     className="site-shell"
     brand={brand}
+    brandMark={brandMark}
+    rail
     search={<Search query={query} onQuery={setQuery} first={sections[0]?.entries[0]?.href} field={field} />}
     nav={sidebar === "tree" ? <TreeNav nav={nav} query={q} /> : <SiteNav sections={sections} query={q} />}
     account={<Appearance />}
