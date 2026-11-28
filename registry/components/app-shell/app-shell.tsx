@@ -95,8 +95,8 @@ export interface AppShellProps {
 }
 
 const DEFAULT_STEPS = [200, 248, 296];
-/** The rail's width in px for the handle's snapping: a small control and its inset either side (CSS sets the real width). */
-const RAIL = 48;
+/** The rail's width in px for the handle's snapping: a small control (CSS sets the real width). */
+const RAIL = 32;
 const NARROW = "(max-width: 899px)";
 
 const noSubscribe = () => () => {};
@@ -232,10 +232,11 @@ function Sidebar({ place, brand, brandMark, search, railSearch, nav, account, li
         ) : null}
         {/* Beside the page only the navigation scrolls, so the head and foot stay in place however long it is. */}
         <div ref={scroller} className={styles.navScroll}><div>{nav}</div></div>
-        {drawnAccount || (links && !rail) ? (
+        {drawnAccount || links ? (
           <div className={styles.foot}>
             {drawnAccount ? <div className={styles.account}>{drawnAccount}</div> : null}
-            {links && !rail ? <nav className={styles.links} aria-label={linksLabel}>{links}</nav> : null}
+            {/* In the rail the links have no icon form: they are hidden but keep their room, so the account stays put. */}
+            {links ? <nav className={styles.links} aria-label={linksLabel} data-hidden={rail || undefined} inert={rail || undefined}>{links}</nav> : null}
           </div>
         ) : null}
       </div>

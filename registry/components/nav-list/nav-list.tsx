@@ -163,9 +163,10 @@ function NavFlyout({ label, icon, children }: { label: string; icon?: ReactNode;
   };
   const anchor = { anchorName: `--${popoverId}` } as CSSProperties;
   return (
-    <li>
+    // A section's place in the list (the gap above a section), so the flyout stands where the heading stood.
+    <li className={styles.section}>
       <button
-        type="button" className={styles.item} data-nav-item="" data-nav-current={current || undefined} data-open={open || undefined} popoverTarget={popoverId} aria-label={label} style={{ ...tip.anchor.style, ...anchor }}
+        type="button" className={`${styles.item} ${styles.flyoutItem}`} data-nav-item="" data-nav-current={current || undefined} data-open={open || undefined} popoverTarget={popoverId} aria-label={label} style={{ ...tip.anchor.style, ...anchor }}
         onPointerEnter={tip.anchor.onPointerEnter} onPointerLeave={tip.anchor.onPointerLeave} onPointerDown={tip.anchor.onPointerDown} onFocus={tip.anchor.onFocus} onBlur={tip.anchor.onBlur} onKeyDown={tip.anchor.onKeyDown}
       >
         <span className={styles.icon} aria-hidden="true">{icon ?? <span className={styles.initials}>{initials(label)}</span>}</span>

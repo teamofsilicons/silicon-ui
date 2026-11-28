@@ -49,9 +49,14 @@
    beside the rail. A flat section's heading becomes a hairline between groups of icons. */
 .list[data-rail] .item { justify-content: center; padding-inline: 0; }
 .list[data-rail] .label, .list[data-rail] .trailing, .list[data-rail] .reason { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.list[data-rail] .sectionLabel { height: 1px; margin: var(--space-related) var(--space-related); padding: 0; overflow: hidden; background: var(--border-subtle); color: transparent; }
-.list[data-rail] .section + .section, .list[data-rail] .items > li + .section { margin-top: 0; }
+/* A flat section's heading keeps its height in the rail, so the rows below stay put; a hairline across it marks the group. */
+.list[data-rail] .sectionLabel { position: relative; color: transparent; }
+.list[data-rail] .sectionLabel > * { visibility: hidden; }
+.list[data-rail] .sectionLabel::after { content: ""; position: absolute; top: 50%; right: var(--space-tight); left: var(--space-tight); height: 1px; background: var(--border-subtle); }
 .initials { display: inline-grid; width: 16px; height: 16px; place-items: center; font-size: var(--text-xs); font-weight: var(--weight-medium); line-height: 1; }
+/* A flyout stands where its section's heading stood: the same gap above, and its icon level with the heading's (the
+   row is a small control high, the heading a caption line, so the row reaches half the difference above and below). */
+.list[data-rail] .flyoutItem { margin-block: calc((var(--space-tight) * 2 + var(--text-xs) * var(--leading-body) - var(--control-height-sm)) / 2); }
 /* A flyout's button shows it is open, as a pressed row. */
 .list[data-rail] .item[data-open] { background: var(--surface-muted); color: var(--foreground); }
 

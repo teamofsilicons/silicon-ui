@@ -12,7 +12,7 @@
 .top { position: sticky; top: 0; z-index: var(--layer-sticky); display: flex; height: var(--top-height); flex: none; align-items: center; justify-content: space-between; gap: var(--space-related); padding: 0 var(--space-group); border-bottom: 1px solid var(--border); background: var(--surface); }
 .topBrand { display: flex; min-width: 0; align-items: center; }
 
-.body { --sidebar-width: 248px; --app-shell-rail: calc(var(--control-height-sm) + var(--space-related) * 2); position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; }
+.body { --sidebar-width: 248px; --app-shell-rail: var(--control-height-sm); position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .aside { display: none; }
 /* The page box keeps its own layers (isolation), so a sticky bar inside it never paints over the resize handle. */
 .main { position: relative; isolation: isolate; display: flex; min-width: 0; flex: 1; flex-direction: column; background: var(--surface); outline: none; }
@@ -26,14 +26,15 @@
 .brand { display: flex; min-width: 0; align-items: center; }
 
 /* The rail's own head buttons (Search in the rail when the app's search is a field): rows the rail's width. */
-.railButton { display: inline-flex; width: 100%; height: var(--control-height-sm); flex: none; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
+.railButton { display: inline-flex; width: 100%; height: var(--control-height-md); flex: none; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
 .railButton:hover { background: var(--surface-muted); color: var(--foreground); }
 
 /* The rail's tips: Tooltip's look, beside the rail, in the top layer. */
 .tip { inset: auto; margin: 0 0 0 var(--space-related); padding: var(--space-tight) var(--space-related); border: 1px solid color-mix(in oklab, var(--background) 14%, var(--foreground)); border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--foreground); box-shadow: var(--shadow-raised); color: var(--background); font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: var(--tracking-body); line-height: var(--leading-body); white-space: nowrap; pointer-events: none; position-area: inline-end; position-try-fallbacks: flip-inline; }
 .tipKeys { margin-inline-start: var(--space-tight); color: color-mix(in oklab, var(--background) 65%, var(--foreground)); font: inherit; }
 
-/* The rail: the brand's mark, then the head's buttons and every row as an icon, centred in the rail's width. */
+/* The rail is a small control wide, so every icon, centred in it, sits exactly where it sat in the open sidebar (a row's
+   inset plus half an icon), and every row keeps its height: folding moves nothing but the words. */
 .sidebar[data-rail] .brandRow { justify-content: center; padding-inline: 0; }
 .sidebar[data-rail] .brand { width: var(--control-height-sm); justify-content: center; overflow: hidden; }
 .sidebar[data-rail] .search { justify-content: center; padding: 0; }
@@ -43,6 +44,8 @@
 .account { display: flex; min-width: 0; padding-bottom: var(--space-group); }
 .account > * { min-width: 0; flex: 1; }
 .links { display: flex; flex-wrap: wrap; gap: var(--space-tight); padding-block: var(--space-group); border-top: 1px solid var(--border-subtle); }
+/* The rail keeps the links' room (so nothing above moves) without showing them; one line high, as when open. */
+.links[data-hidden] { visibility: hidden; flex-wrap: nowrap; overflow: hidden; }
 
 /* The resize handle: a grab area over the page box's left edge; a grip forms at mid-height on hover, focus or drag. */
 .resize { position: absolute; z-index: 2; top: calc(var(--space-related) * 2); bottom: calc(var(--space-related) * 2); left: calc(var(--space-related) + var(--sidebar-width)); width: calc(var(--space-related) * 2 + 1px); cursor: col-resize; touch-action: none; outline: none; }
