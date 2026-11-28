@@ -308,6 +308,7 @@ Every token is shown live on the [Foundation page](https://ui.teamofsilicons.com
 | [Tabs](https://ui.teamofsilicons.com/tabs) | Switch between related content in the same context. | `npx shadcn@latest add @silicon-ui/tabs` |
 | [Breadcrumb](https://ui.teamofsilicons.com/breadcrumb) | Show where a page sits in a hierarchy. | `npx shadcn@latest add @silicon-ui/breadcrumb` |
 | [Pagination](https://ui.teamofsilicons.com/pagination) | Move through a long collection with clear bounds. | `npx shadcn@latest add @silicon-ui/pagination` |
+| [App shell](https://ui.teamofsilicons.com/app-shell) | An app's frame: a full-height sidebar you can resize in steps beside a page box that scrolls on its own, a ⌘K command palette, and a menu sheet on phones. | `npx shadcn@latest add @silicon-ui/app-shell` |
 
 **Expand**
 
