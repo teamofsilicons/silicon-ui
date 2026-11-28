@@ -312,6 +312,12 @@
    without relative color get the neutral set. Override --series-1 to --series-4 on any element to rebrand a chart. */
 :root { --series-1: #1f7dcf; --series-2: #7128a5; --series-3: #e58f00; --series-4: #009e84; }
 :root[data-theme="dark"] { --series-1: #55adff; --series-2: #9c37be; --series-3: #e66e00; --series-4: #00a861; }
+
+/* Tones: the accent palette as labels' colours (Chip), so a label can be any of them whatever the app's accent is.
+   Each has the colour itself (an icon), an ink for text (AA 4.5:1 or better on its tint, in light and dark) and a tint
+   (a label's fill). They are the [data-accent] values above, with a neutral grey. */
+:root { --tone-neutral: oklch(52% 0 0); --tone-neutral-ink: oklch(33% 0 0); --tone-neutral-tint: oklch(33% 0 0 / .08); --tone-blue: #0562ef; --tone-blue-ink: #074db7; --tone-blue-tint: rgb(5 98 239 / .12); --tone-violet: #7747ff; --tone-violet-ink: #5528ce; --tone-violet-tint: rgb(119 71 255 / .13); --tone-green: #0db879; --tone-green-ink: #087c54; --tone-green-tint: rgb(13 184 121 / .13); --tone-amber: #f3ad20; --tone-amber-ink: #9c6300; --tone-amber-tint: rgb(243 173 32 / .16); --tone-orange: #f48120; --tone-orange-ink: #aa4700; --tone-orange-tint: rgb(244 129 32 / .13); --tone-coral: #f15f55; --tone-coral-ink: #b92c27; --tone-coral-tint: rgb(241 95 85 / .14); --tone-rose: #ed4e9d; --tone-rose-ink: #ae2570; --tone-rose-tint: rgb(237 78 157 / .14); }
+:root[data-theme="dark"] { --tone-neutral: oklch(72% 0 0); --tone-neutral-ink: oklch(88% 0 0); --tone-neutral-tint: oklch(80% 0 0 / .11); --tone-blue: #6ba3ff; --tone-blue-ink: #a4c7ff; --tone-blue-tint: rgb(5 98 239 / .22); --tone-violet: #a78bff; --tone-violet-ink: #c7b7ff; --tone-violet-tint: rgb(119 71 255 / .22); --tone-green: #53dca6; --tone-green-ink: #93efd0; --tone-green-tint: rgb(13 184 121 / .2); --tone-amber: #ffcb62; --tone-amber-ink: #ffe0a1; --tone-amber-tint: rgb(243 173 32 / .2); --tone-orange: #ffad5e; --tone-orange-ink: #ffd0a0; --tone-orange-tint: rgb(244 129 32 / .2); --tone-coral: #ff9386; --tone-coral-ink: #ffc1ba; --tone-coral-tint: rgb(241 95 85 / .2); --tone-rose: #ff8bc5; --tone-rose-ink: #ffc0df; --tone-rose-tint: rgb(237 78 157 / .2); }
 @supports (color: oklch(from red clamp(.4, l * sign(max(c - .02, 0)) + .5, .8) c h)) {
   :root {
     --series-1: oklch(from var(--accent) calc(l * sign(max(c - .02, 0)) + .58 * (1 - sign(max(c - .02, 0)))) calc(c * sign(max(c - .02, 0)) + .15 * (1 - sign(max(c - .02, 0)))) calc(h * sign(max(c - .02, 0)) + 250 * (1 - sign(max(c - .02, 0)))));

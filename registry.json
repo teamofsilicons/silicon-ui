@@ -2377,6 +2377,44 @@
       }
     },
     {
+      "name": "chip",
+      "type": "registry:ui",
+      "title": "Chip",
+      "description": "A small tinted label with an icon, in eight tones and four sizes: a status, a type, an app, or a filter you press.",
+      "categories": [
+        "data"
+      ],
+      "dependencies": [],
+      "registryDependencies": [
+        "https://ui.teamofsilicons.com/r/silicon-motion-tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/chip/chip.tsx",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/chip/chip.tsx"
+        },
+        {
+          "path": "registry/components/chip/chip.module.css",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/chip/chip.module.css"
+        }
+      ],
+      "docs": "Docs and live preview: https://ui.teamofsilicons.com/chip",
+      "meta": {
+        "tier": "free",
+        "kind": "component",
+        "docs": "https://ui.teamofsilicons.com/chip",
+        "markdown": "https://ui.teamofsilicons.com/chip.md",
+        "tags": [
+          "label",
+          "status",
+          "filter"
+        ],
+        "status": "experimental"
+      }
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
