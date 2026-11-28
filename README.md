@@ -218,6 +218,7 @@ Every token is shown live on the [Foundation page](https://ui.teamofsilicons.com
 | [Dropdown menu](https://ui.teamofsilicons.com/dropdown-menu) | A focused list of actions anchored to a trigger. | `npx shadcn@latest add @silicon-ui/dropdown-menu` |
 | [Context menu](https://ui.teamofsilicons.com/context-menu) | Secondary actions kept close to the selected object. | `npx shadcn@latest add @silicon-ui/context-menu` |
 | [User menu](https://ui.teamofsilicons.com/user-menu) | Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones. | `npx shadcn@latest add @silicon-ui/user-menu` |
+| [Account menu](https://ui.teamofsilicons.com/account-menu) | A sidebar's account row and its menu on the browser's own popover: works before script runs and in server-rendered pages. | `npx shadcn@latest add @silicon-ui/account-menu` |
 
 **Theme**
 
@@ -309,6 +310,7 @@ Every token is shown live on the [Foundation page](https://ui.teamofsilicons.com
 | [Breadcrumb](https://ui.teamofsilicons.com/breadcrumb) | Show where a page sits in a hierarchy. | `npx shadcn@latest add @silicon-ui/breadcrumb` |
 | [Pagination](https://ui.teamofsilicons.com/pagination) | Move through a long collection with clear bounds. | `npx shadcn@latest add @silicon-ui/pagination` |
 | [App shell](https://ui.teamofsilicons.com/app-shell) | An app's frame: a full-height sidebar you can resize in steps beside a page box that scrolls on its own, a ⌘K command palette, and a menu sheet on phones. | `npx shadcn@latest add @silicon-ui/app-shell` |
+| [Page bar](https://ui.teamofsilicons.com/page-bar) | The bar at the top of a page: a link to its parent, the title and the page's actions, pinned as it scrolls. | `npx shadcn@latest add @silicon-ui/page-bar` |
 
 **Expand**
 

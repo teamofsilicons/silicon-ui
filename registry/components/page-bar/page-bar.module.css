@@ -1,0 +1,6 @@
+/* Pinned to the top of what scrolls (the window, or AppShell's page box), on the surface so content passes behind it. */
+.bar { position: sticky; z-index: var(--layer-sticky); top: var(--top-height, 0px); padding: var(--space-related) var(--space-inset); border-bottom: 1px solid var(--border); background: var(--surface); font-family: var(--font-body); letter-spacing: var(--tracking-body); }
+.row { display: flex; min-height: var(--control-height-sm); align-items: center; justify-content: space-between; gap: var(--space-group); padding-inline: var(--space-hair); }
+/* The title is the page's h1 role; an app with its own heading scale sets --h1 and --h1-tracking. */
+.title { min-width: 0; margin: 0; color: var(--foreground); font: var(--h1); letter-spacing: var(--h1-tracking); overflow-wrap: anywhere; }
+.actions { display: flex; flex: none; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-related); }

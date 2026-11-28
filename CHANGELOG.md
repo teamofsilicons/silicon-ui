@@ -2,6 +2,21 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28, 0.7.2
+
+### Added
+
+- **[Page bar](https://ui.teamofsilicons.com/page-bar) (experimental, Anil).** The bar at the top of a page that Silicon Accounts and the Apps store each keep a copy of (designed 2026-11-07): on a nested page a link back to the parent, the page's title as its h1 on the line below (the `--h1` role), and the page's actions at the title's end. It is pinned to the top of what scrolls, AppShell's page box or the window, clear of AppShell's phone top bar (`--top-height`), on `--surface` with a line under it. `titleId` names a region by the title. A page in the sidebar passes no `parent`, so its bar is one line shorter. It is a component, not a block, and not [Page header](https://ui.teamofsilicons.com/page-header), the project header block that condenses as it scrolls. To use it, opt in with `siliconUi({ allowExperimental: ["page-bar"] })`.
+- **[Breadcrumb](https://ui.teamofsilicons.com/breadcrumb) `includesCurrent` (experimental).** `includesCurrent={false}` leaves the current page out: every item links back up and none is marked current, so `items` can be a lone parent link. Page bar uses it; it replaces the `.bar li:last-child { display: none }` both apps use to hide the current crumb. To use it, opt in with `siliconUi({ allowExperimental: ["breadcrumb"] })`.
+- A new component and a new opt-in Breadcrumb option; nothing else changed: a patch release on npm (**0.7.2**). Apps on `^0.7.0` get it with their next install.
+
+## 2026-11-28, 0.7.1
+
+### Added
+
+- **[Account menu](https://ui.teamofsilicons.com/account-menu) (experimental, Anil).** A sidebar's account row and its menu, built the way the Apps store builds its own: the row is a button that opens the browser's own popover, so it works before script runs and in a server-rendered page (Escape, a press outside and focus return come from the browser). The row is Silicon Accounts' (the container's width, a small control's height, a rounded-square photo, the name, up-down chevrons); the menu opens above it at exactly its width where the browser anchors popovers, and is centred where it can't. Its rows are the app's: `AccountMenuItem` (a link with `href`, else a button, `type="submit"` inside a form for a sign-out that posts; `icon`, `description`, `trailing`, `current` for a switcher's tick), `AccountMenuAvatar`, `AccountMenuSeparator` and `AccountMenuLabel`. `detail` puts an id under the name at the menu's head; `showIdentity={false}` drops the head for a switcher; `presentation="list"` draws the rows in place, for a phone sheet. For a sidebar it takes the place of `UserMenu fullWidth`, which needs script. To use it, opt in with `siliconUi({ allowExperimental: ["account-menu"] })`.
+- A new component and nothing else changed: a patch release on npm (**0.7.1**). Apps on `^0.7.0` get it with their next install.
+
 ## 2026-11-28
 
 ### Fixed
