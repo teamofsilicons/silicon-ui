@@ -2,6 +2,13 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28
+
+### Added
+
+- **[Chip](https://ui.teamofsilicons.com/chip) (experimental, Anil).** A small tinted label with an icon, designed in Silicon Workbench: four sizes (20, 24, 28, 32px), where everything comes from the height (the icon in a square well at the start, a little more room at the end than the start, a corner a third of the height, squircled where the browser can); eight tones; four looks (`tint`, `outline`, `ring`, `quiet`); `shape="pill"`; `iconOnly` for a square with the words as its name; `shrink` so it can end in "…" in a tight row. `ChipButton` is the same chip as a button, for filters (`aria-pressed`) and pickers. The icon is any node, coloured by the tone; a duotone icon's back layer (Phosphor's duotone weight) shows at 40%, as designed. To use it, opt in with `siliconUi({ allowExperimental: ["chip"] })`.
+- **Tone tokens.** `--tone-{neutral, blue, violet, green, amber, orange, coral, rose}`, each with `-ink` (text, AA on its tint in light and dark) and `-tint` (a label's fill): the accent palette as label colours, whatever the app's accent is.
+
 ## 2026-11-28, 0.7.4
 
 ### Added

@@ -1,0 +1,98 @@
+/*
+ * Chip: a small tinted label with an icon. Every number comes from the height H (designed in Silicon Workbench).
+ *
+ *   H     icon i      lead pL = (H − i) / 2    gap g = H / 6     trail pR = 5H / 16    text      radius (round · squircle)
+ *   20    12          4                         4 (3.3)           6 (6.25)              xs / 500  6 · 11
+ *   24    14          5                         4                 8 (7.5)               xs / 500  7 · 13
+ *   28    16          6                         5 (4.7)           9 (8.75)              sm / 500  8 · 15
+ *   32    18          7                         6 (5.3)           10                    sm / 500  10 · 18
+ *
+ * - H steps by 4 (--space-tight): 24 is --control-height-xs and 32 is --control-height-sm, so a chip lines up with the
+ *   buttons and fields beside it. 20 matches Avatar xs, for dense table cells.
+ * - The icon is H / 2 + 2, so the lead (H − i) / 2 puts it in a square well: the same air above, below and before it,
+ *   which keeps the chip's start optically round even when its corners are not.
+ * - The trail is wider than the lead (5H / 16 against about H / 5), because text has no ink at its edges and an icon
+ *   does. Text-only chips use the trail on both sides; icon-only chips are an H × H square.
+ * - The radius is 0.3H on round corners; where the browser draws squircles it is 1.8 times that, the factor
+ *   --radius-control uses (6 → 11), so both read equally round.
+ * - Text is the body face at --text-xs or --text-sm, medium, with line-height 1 so the box is H exactly.
+ * The measures are local custom properties because they are this table's own steps, not the spacing scale's.
+ */
+.chip {
+  --h: 24px; --i: 14px; --pl: 5px; --g: 4px; --pr: 8px; --r: 7px; --fs: var(--text-xs);
+  display: inline-flex;
+  box-sizing: border-box;
+  flex: none;
+  align-items: center;
+  gap: var(--g);
+  height: var(--h);
+  margin: 0;
+  padding: 0 var(--pr) 0 var(--pl);
+  border: 0;
+  border-radius: var(--r);
+  corner-shape: var(--corner-shape);
+  background: var(--chip-tint);
+  color: var(--chip-ink);
+  font: var(--weight-medium) var(--fs) / 1 var(--font-body);
+  letter-spacing: var(--tracking-body);
+  white-space: nowrap;
+  vertical-align: middle;
+  transition: background-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+.chip[data-size="20"] { --h: 20px; --i: 12px; --pl: 4px; --g: 4px; --pr: 6px; --r: 6px; --fs: var(--text-xs); }
+.chip[data-size="24"] { --h: 24px; --i: 14px; --pl: 5px; --g: 4px; --pr: 8px; --r: 7px; --fs: var(--text-xs); }
+.chip[data-size="28"] { --h: 28px; --i: 16px; --pl: 6px; --g: 5px; --pr: 9px; --r: 8px; --fs: var(--text-sm); }
+.chip[data-size="32"] { --h: 32px; --i: 18px; --pl: 7px; --g: 6px; --pr: 10px; --r: 10px; --fs: var(--text-sm); }
+@supports (corner-shape: squircle) {
+  .chip[data-size="20"] { --r: 11px; }
+  .chip[data-size="24"] { --r: 13px; }
+  .chip[data-size="28"] { --r: 15px; }
+  .chip[data-size="32"] { --r: 18px; }
+  /* With data-corners="round" the product wants round corners everywhere, so the chip keeps its round radius. */
+  :global([data-corners="round"]) .chip[data-size="20"] { --r: 6px; }
+  :global([data-corners="round"]) .chip[data-size="24"] { --r: 7px; }
+  :global([data-corners="round"]) .chip[data-size="28"] { --r: 8px; }
+  :global([data-corners="round"]) .chip[data-size="32"] { --r: 10px; }
+}
+.chip[data-shape="pill"] { --r: var(--radius-full); corner-shape: round; }
+
+/* No icon: the trail on both sides. Icon only: a square. */
+.chip[data-content="text"] { padding: 0 var(--pr); }
+.chip[data-content="icon"] { width: var(--h); justify-content: center; padding: 0; }
+
+.icon { display: inline-flex; width: var(--i); height: var(--i); flex: none; color: var(--chip-icon); }
+.icon > svg { display: block; width: 100%; height: 100%; }
+/* A duotone icon's back layer (drawn with an opacity attribute, as Phosphor's duotone weight does) shows at 40%. */
+.icon [opacity] { opacity: .4; }
+.label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A chip keeps its size unless it may shrink; then the words end in "…". */
+.chip[data-shrink] { min-width: 0; max-width: 100%; flex: 0 1 auto; }
+
+/* Variants. Hairlines are inset shadows, so a chip is the same size in every variant. */
+.chip[data-variant="outline"] { box-shadow: inset 0 0 0 1px var(--chip-ring); }
+.chip[data-variant="ring"] { background: transparent; box-shadow: inset 0 0 0 1px var(--chip-ring); }
+.chip[data-variant="quiet"] { padding: 0; background: transparent; }
+
+button.chip { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+@media (hover: hover) and (pointer: fine) { button.chip:hover { background: var(--chip-hover); } }
+
+/* Tones: the icon in the tone, the text in its ink (AA on its tint in light and dark), the fill its tint. */
+.chip {
+  --chip-icon: var(--tone);
+  --chip-ink: var(--tone-ink);
+  --chip-tint: var(--tone-tint);
+  --chip-ring: color-mix(in oklab, var(--tone) 34%, transparent);
+  --chip-hover: color-mix(in oklab, var(--tone) 22%, transparent);
+}
+.chip[data-tone="neutral"] { --tone: var(--tone-neutral); --tone-ink: var(--tone-neutral-ink); --tone-tint: var(--tone-neutral-tint); }
+.chip[data-tone="blue"] { --tone: var(--tone-blue); --tone-ink: var(--tone-blue-ink); --tone-tint: var(--tone-blue-tint); }
+.chip[data-tone="violet"] { --tone: var(--tone-violet); --tone-ink: var(--tone-violet-ink); --tone-tint: var(--tone-violet-tint); }
+.chip[data-tone="green"] { --tone: var(--tone-green); --tone-ink: var(--tone-green-ink); --tone-tint: var(--tone-green-tint); }
+.chip[data-tone="amber"] { --tone: var(--tone-amber); --tone-ink: var(--tone-amber-ink); --tone-tint: var(--tone-amber-tint); }
+.chip[data-tone="orange"] { --tone: var(--tone-orange); --tone-ink: var(--tone-orange-ink); --tone-tint: var(--tone-orange-tint); }
+.chip[data-tone="coral"] { --tone: var(--tone-coral); --tone-ink: var(--tone-coral-ink); --tone-tint: var(--tone-coral-tint); }
+.chip[data-tone="rose"] { --tone: var(--tone-rose); --tone-ink: var(--tone-rose-ink); --tone-tint: var(--tone-rose-tint); }
+
+@media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
