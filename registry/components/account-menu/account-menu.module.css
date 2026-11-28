@@ -26,6 +26,15 @@
   .menu { position-anchor: var(--account-menu-anchor); inset: auto; width: anchor-size(width); min-width: 0; max-width: none; margin: 0 0 var(--space-tight); position-area: block-start span-inline-end; position-try-fallbacks: flip-block; }
 }
 
+/* AppShell's rail: the row is the photo, centred; the name shows in a tip; the menu opens beside the rail at its usual
+   width, its foot level with the row. */
+.row[data-rail] { justify-content: center; padding: 0; }
+.row[data-rail] .name, .row[data-rail] .chevrons { display: none; }
+@supports (anchor-name: --a) {
+  .menu[data-rail] { width: 16rem; margin: 0 0 0 var(--space-related); position-area: inline-end span-block-start; position-try-fallbacks: flip-block; }
+}
+.tip { inset: auto; margin: 0 0 0 var(--space-related); padding: var(--space-tight) var(--space-related); border: 1px solid color-mix(in oklab, var(--background) 14%, var(--foreground)); border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--foreground); box-shadow: var(--shadow-raised); color: var(--background); font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: var(--tracking-body); line-height: var(--leading-body); white-space: nowrap; pointer-events: none; position-area: inline-end; }
+
 /* Who is signed in, over a hairline. */
 .identity { display: flex; min-width: 0; align-items: center; gap: var(--space-related); margin-bottom: var(--space-tight); padding: var(--space-related); border-bottom: 1px solid var(--border-subtle); }
 .identityName { overflow: hidden; font: var(--label); letter-spacing: var(--label-tracking); text-overflow: ellipsis; white-space: nowrap; }
