@@ -209,11 +209,11 @@ function useScrollEdges() {
 type SidebarSlots = Pick<AppShellProps, "brand" | "brandMark" | "search" | "nav" | "account" | "links" | "linksLabel">;
 
 /** An icon button of the sidebar's head (collapse, expand, search in the rail), with its words in a tip in the rail. */
-function HeadButton({ label, icon, onClick, keys }: { label: string; icon: ReactNode; onClick: () => void; keys?: string }) {
+function HeadButton({ label, icon, onClick, keys, className }: { label: string; icon: ReactNode; onClick: () => void; keys?: string; className?: string }) {
   const rail = useSidebarRail();
   const tip = useRailTip(true);
   return <>
-    <button type="button" className={rail ? styles.railButton : styles.headButton} aria-label={label} aria-keyshortcuts={keys} onClick={event => { tip.anchor.onPointerDown?.(); onClick(); event.currentTarget.blur(); }} {...tip.anchor}>{icon}</button>
+    <button type="button" className={className ?? (rail ? styles.railButton : styles.headButton)} aria-label={label} aria-keyshortcuts={keys} onClick={event => { tip.anchor.onPointerDown?.(); onClick(); event.currentTarget.blur(); }} {...tip.anchor}>{icon}</button>
     <span {...tip.tip} className={styles.tip}>{label}</span>
   </>;
 }
@@ -221,7 +221,9 @@ function HeadButton({ label, icon, onClick, keys }: { label: string; icon: React
 function Sidebar({ place, brand, brandMark, search, railSearch, nav, account, links, linksLabel, rail = false, toggle }: { place: AppShellPlace; rail?: boolean; railSearch?: ReactNode; toggle?: { label: string; expand: boolean; keys: string; run: () => void } } & SidebarSlots) {
   const drawnAccount = typeof account === "function" ? account(place) : account;
   const scroller = useScrollEdges();
-  const toggleButton = toggle ? <HeadButton label={toggle.label} keys={toggle.keys} onClick={toggle.run} icon={toggle.expand ? <PanelLeftOpen size={16} strokeWidth={2} aria-hidden="true" /> : <PanelLeftClose size={16} strokeWidth={2} aria-hidden="true" />} /> : null;
+  // The toggle sits in the brand's row: at its end beside the page, and in the brand's place in the rail, shown while
+  // the pointer is on the row or the keyboard is on it (the brand's mark shows otherwise).
+  const toggleButton = toggle ? <HeadButton label={toggle.label} keys={toggle.keys} onClick={toggle.run} className={rail ? styles.railToggle : styles.headButton} icon={toggle.expand ? <PanelLeftOpen size={16} strokeWidth={2} aria-hidden="true" /> : <PanelLeftClose size={16} strokeWidth={2} aria-hidden="true" />} /> : null;
   return (
     <SidebarRailContext.Provider value={rail}>
       <div className={styles.sidebar} data-place={place} data-rail={rail || undefined}>
@@ -231,10 +233,9 @@ function Sidebar({ place, brand, brandMark, search, railSearch, nav, account, li
             {place === "sidebar" && brand ? (
               <div className={styles.brandRow}>
                 <div className={styles.brand}>{rail && brandMark ? brandMark : brand}</div>
-                {rail ? null : toggleButton}
+                {toggleButton}
               </div>
             ) : null}
-            {rail ? toggleButton : null}
             {rail ? railSearch : search}
           </div>
         ) : null}
