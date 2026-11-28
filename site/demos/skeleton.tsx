@@ -18,8 +18,8 @@ function Reveal() {
           {/* eslint-disable-next-line @next/next/no-img-element -- demo media is a plain static file */}
           <img src={hannah.src} alt="" width={40} height={40} style={{ borderRadius: "50%" }} />
           <div style={{ display: "grid", gap: 2 }}>
-            <strong style={{ fontSize: 14, fontWeight: 500 }}>{hannah.name}</strong>
-            <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>Customer success · manages 2 silicons</span>
+            <strong style={{ font: "var(--label)", letterSpacing: "var(--label-tracking)" }}>{hannah.name}</strong>
+            <span style={{ font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>Customer success · manages 2 silicons</span>
           </div>
         </div>
       </Skeleton>

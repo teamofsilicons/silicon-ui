@@ -24,7 +24,7 @@ export default defineDemo({
       title: "Link, for an action among words (experimental)",
       description: "variant=\"link\" is underlined text with no box, at its size's font size: a switch under a field. Set --button-link-underline to transparent to show the line on hover only.",
       render: () => <div style={{ display: "grid", gap: "var(--space-related)", justifyItems: "start", width: "min(100%, 320px)" }}>
-        <span style={{ color: "var(--text-secondary)", fontSize: "var(--text-sm)" }}>We sent a code to +44 7400 123456.</span>
+        <span style={{ color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>We sent a code to +44 7400 123456.</span>
         <div style={{ display: "flex", gap: "var(--space-group)", flexWrap: "wrap" }}>
           <Button variant="link" size="sm">Use a different number</Button>
           <Button variant="link" size="sm" style={{ "--button-link-underline": "transparent" } as CSSProperties}>Resend code</Button>
@@ -38,7 +38,7 @@ export default defineDemo({
       render: () => <div style={{ display: "flex", alignItems: "center", gap: "var(--space-tight)", width: 280, padding: "var(--space-tight)", borderRadius: "var(--radius-control)", background: "var(--surface)", border: "1px solid var(--border)" }}>
         <Button variant="ghost" size="xs" aria-label="Expand Roadmap"><ChevronRight aria-hidden="true" /></Button>
         <FileText size={16} aria-hidden="true" style={{ color: "var(--text-secondary)" }} />
-        <span style={{ flex: 1, fontSize: "var(--text-sm)" }}>Roadmap</span>
+        <span style={{ flex: 1, font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>Roadmap</span>
         <Button variant="ghost" size="xs" aria-label="Options for Roadmap"><Ellipsis aria-hidden="true" /></Button>
         <Button variant="ghost" size="xs" aria-label="Add a page inside Roadmap"><Plus aria-hidden="true" /></Button>
       </div>,

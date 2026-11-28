@@ -1,8 +1,8 @@
 import { InViewTitle, type InViewTitleProps, type InViewTitleVariant } from "@/registry/components/in-view-title/in-view-title";
 import { defineDemo } from "../lib/demo";
 
-const title = { maxWidth: 560, margin: "0 auto", textAlign: "center", fontFamily: "var(--font-display)", fontSize: "var(--text-xl)", fontWeight: 600, letterSpacing: "-.02em", lineHeight: 1.15 } as const;
-const body = { margin: "0 0 8px", color: "var(--text-secondary)", fontSize: "var(--text-sm)", lineHeight: 1.6 } as const;
+const title = { maxWidth: 560, margin: "0 auto", textAlign: "center", font: "var(--h1)", letterSpacing: "var(--h1-tracking)" } as const;
+const body = { margin: "0 0 8px", color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)", lineHeight: "var(--leading-read)" } as const;
 
 const sections: { variant: InViewTitleVariant; text: string; copy: string; lines?: string[] }[] = [
   { variant: "blur", text: "Onboarding in an afternoon", copy: "Connect your helpdesk and drive, and the silicon reads every runbook before its first ticket." },
@@ -23,7 +23,7 @@ export default defineDemo<InViewTitleProps>({
       render: () => <div style={{ width: "min(100%, 520px)", height: 320, overflowY: "auto", padding: "0 20px", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--background)" }}>
         <p style={{ ...body, padding: "120px 0 160px", textAlign: "center", color: "var(--text-muted)" }}>Scroll down</p>
         {sections.map(section => <section key={section.variant} style={{ paddingBottom: 140 }}>
-          <code style={{ color: "var(--text-muted)", fontSize: "var(--text-xs)" }}>{section.variant}</code>
+          <code style={{ color: "var(--text-muted)", font: "var(--hint)", letterSpacing: "var(--hint-tracking)", fontFamily: "var(--font-mono)" }}>{section.variant}</code>
           <div style={{ ...title, margin: 0, textAlign: "left", fontSize: "var(--text-lg)" }}><InViewTitle text={section.text} variant={section.variant} lines={section.lines} once={false} /></div>
           <p style={body}>{section.copy}</p>
         </section>)}

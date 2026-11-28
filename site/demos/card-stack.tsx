@@ -21,8 +21,8 @@ function VenueCard({ id, city, detail }: Venue) {
       <SiliconImage src={image.src} alt={image.alt} fill sizes="320px" draggable={false} style={{ objectFit: "cover" }} />
     </div>
     <div style={{ display: "grid", gap: 2, padding: "12px 16px 14px" }}>
-      <strong style={{ fontSize: 16, fontWeight: 500 }}>{city}</strong>
-      <span style={{ fontSize: 13, color: "var(--text-secondary)" }}>{detail}</span>
+      <strong style={{ font: "var(--h3)", letterSpacing: "var(--h3-tracking)" }}>{city}</strong>
+      <span style={{ font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>{detail}</span>
     </div>
   </div>;
 }
@@ -36,7 +36,7 @@ export default defineDemo<CardStackProps<Venue>>({
     labels: { left: "Skip", right: "Shortlist" },
     outcomes: { left: "skipped", right: "shortlisted" },
     label: "Offsite destinations",
-    renderEmpty: reset => <div style={{ display: "grid", gap: 12, justifyItems: "center", padding: 24, textAlign: "center", color: "var(--text-secondary)", fontSize: 14 }}>
+    renderEmpty: reset => <div style={{ display: "grid", gap: 12, justifyItems: "center", padding: 24, textAlign: "center", color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>
       <span>You have seen every destination. The shortlist goes to the planning silicon.</span>
       <Button variant="secondary" size="sm" onClick={reset}>Start over</Button>
     </div>,

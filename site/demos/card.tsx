@@ -9,7 +9,7 @@ import { defineDemo } from "../lib/demo";
 const office = photo("home-office");
 const owner = person("olivia-bennett");
 
-const details = <div style={{ display: "grid", gap: 12, fontSize: 14, color: "var(--text-secondary)" }}>
+const details = <div style={{ display: "grid", gap: 12, font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>
   <p style={{ margin: 0 }}>The operations silicon triages inbound tickets, drafts replies, and hands anything over a refund limit to a person.</p>
   <dl style={{ display: "grid", gridTemplateColumns: "auto 1fr", gap: "6px 16px", margin: 0 }}>
     <dt>Tickets this week</dt><dd style={{ margin: 0, color: "var(--foreground)" }}>1,284</dd>

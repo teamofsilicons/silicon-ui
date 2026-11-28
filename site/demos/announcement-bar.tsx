@@ -10,8 +10,8 @@ const page = { display: "grid", gap: 10, justifyItems: "start", padding: "28px 2
 
 function Page({ children }: { children?: ReactNode }) {
   return <div style={page}>
-    <strong style={{ fontSize: 18 }}>Dashboard</strong>
-    <span style={{ fontSize: 14, color: "var(--text-secondary)" }}>7 silicons are live across 4 departments.</span>
+    <strong style={{ font: "var(--h2)", letterSpacing: "var(--h2-tracking)" }}>Dashboard</strong>
+    <span style={{ font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>7 silicons are live across 4 departments.</span>
     {children}
   </div>;
 }

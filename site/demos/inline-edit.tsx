@@ -4,7 +4,7 @@ import InlineEdit, { type InlineEditProps } from "@/registry/components/inline-e
 import { defineDemo } from "../lib/demo";
 
 const card = { width: "min(100%, 420px)", display: "grid", gap: 6 } as const;
-const meta = { margin: 0, fontSize: 13, color: "var(--text-muted)" } as const;
+const meta = { margin: 0, font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-muted)" } as const;
 
 /** Stands in for a network call. */
 const wait = (ms: number) => new Promise<void>(resolve => setTimeout(resolve, ms));

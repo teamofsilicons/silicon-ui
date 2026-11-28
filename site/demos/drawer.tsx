@@ -7,8 +7,8 @@ import { defineDemo } from "../lib/demo";
 const lines = [["Silicon hours, Support", "$1,840.00"], ["Silicon hours, Finance", "$920.00"], ["Onboarding", "$400.00"], ["Total due", "$3,160.00"]];
 
 const invoice = <div style={{ display: "grid", gap: 20 }}>
-  <div style={{ display: "grid", gap: 10, fontSize: 14 }}>
-    {lines.map(([label, value], index) => <div key={label} style={{ display: "flex", justifyContent: "space-between", gap: 16, paddingTop: index === lines.length - 1 ? 10 : 0, borderTop: index === lines.length - 1 ? "1px solid var(--border)" : undefined, fontWeight: index === lines.length - 1 ? 600 : undefined }}>
+  <div style={{ display: "grid", gap: 10, font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>
+    {lines.map(([label, value], index) => <div key={label} style={{ display: "flex", justifyContent: "space-between", gap: 16, paddingTop: index === lines.length - 1 ? 10 : 0, borderTop: index === lines.length - 1 ? "1px solid var(--border)" : undefined, fontWeight: index === lines.length - 1 ? "var(--weight-title)" : undefined }}>
       <span>{label}</span><span style={{ fontVariantNumeric: "tabular-nums" }}>{value}</span>
     </div>)}
   </div>
@@ -24,7 +24,7 @@ function ContainedDrawer() {
     <Drawer>
       <DrawerTrigger asChild><Button variant="secondary">Filter tickets</Button></DrawerTrigger>
       <DrawerContent container={host} title="Filters" description="Showing 128 open tickets.">
-        <p style={{ margin: 0, fontSize: 14, color: "var(--text-secondary)" }}>Status: open · Team: Support · Priority: high</p>
+        <p style={{ margin: 0, font: "var(--small)", letterSpacing: "var(--small-tracking)", color: "var(--text-secondary)" }}>Status: open · Team: Support · Priority: high</p>
       </DrawerContent>
     </Drawer>
   </div>;
@@ -42,7 +42,7 @@ export default defineDemo({
       render: () => <Drawer>
         <DrawerTrigger asChild><Button variant="secondary">Open departments</Button></DrawerTrigger>
         <DrawerContent side="left" title="Departments" description="Where your silicons work.">
-          <div style={{ display: "grid", gap: 6, fontSize: 14 }}>
+          <div style={{ display: "grid", gap: 6, font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>
             {["Support · 3 silicons", "Finance · 2 silicons", "Sales · 1 silicon", "Operations · 1 silicon"].map(team => <span key={team}>{team}</span>)}
           </div>
         </DrawerContent>

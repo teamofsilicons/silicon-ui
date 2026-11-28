@@ -14,16 +14,20 @@ export function OnThisPage({ entries }: { entries: TocEntry[] }) {
     const sections = ids.split(",").map(id => document.getElementById(id)).filter((node): node is HTMLElement => !!node);
     const update = () => {
       // The last section whose top has passed a line a third of the way down the viewport.
+      // From 900px the App shell's page box scrolls; under it, the window does.
+      const box = document.getElementById("main");
+      const scroller = box && box.scrollHeight > box.clientHeight ? box : document.documentElement;
       const line = window.innerHeight / 3;
       let current = sections[0]?.id;
       for (const section of sections) if (section.getBoundingClientRect().top <= line) current = section.id;
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) current = sections.at(-1)?.id;
+      if (scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 2) current = sections.at(-1)?.id;
       setActive(current);
     };
     update();
-    window.addEventListener("scroll", update, { passive: true });
+    // Scroll doesn't bubble, so listen in the capture phase to hear the page box as well as the window.
+    document.addEventListener("scroll", update, { passive: true, capture: true });
     window.addEventListener("resize", update);
-    return () => { window.removeEventListener("scroll", update); window.removeEventListener("resize", update); };
+    return () => { document.removeEventListener("scroll", update, { capture: true }); window.removeEventListener("resize", update); };
   }, [ids]);
 
   return <aside className="toc" aria-label="On this page">
@@ -31,6 +35,6 @@ export function OnThisPage({ entries }: { entries: TocEntry[] }) {
     <ul>
       {entries.map(entry => <li key={entry.id}><a href={`#${entry.id}`} aria-current={active === entry.id ? "true" : undefined}>{entry.title}</a></li>)}
     </ul>
-    <a className="toc-top" href="#" onClick={event => { event.preventDefault(); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <ArrowUp size={13} aria-hidden="true" /></a>
+    <a className="toc-top" href="#" onClick={event => { event.preventDefault(); document.getElementById("main")?.scrollTo({ top: 0, behavior: "smooth" }); window.scrollTo({ top: 0, behavior: "smooth" }); }}>Back to top <ArrowUp size={13} aria-hidden="true" /></a>
   </aside>;
 }

@@ -22,7 +22,9 @@
 .head { display: grid; gap: var(--space-inset); }
 /* The brand's row is as tall as a field, so the first row below lines up from tokens alone. */
 .brandRow { display: flex; height: var(--control-height-md); min-width: 0; align-items: center; padding-inline: var(--space-related); }
-.account { display: flex; min-width: 0; margin-top: auto; margin-bottom: calc(var(--space-group) - var(--space-block)); }
+/* The foot: the account over the other sites, pushed to the bottom of the sidebar. */
+.foot { display: grid; min-width: 0; margin-top: auto; }
+.account { display: flex; min-width: 0; padding-bottom: var(--space-group); }
 .account > * { min-width: 0; flex: 1; }
 .links { display: flex; flex-wrap: wrap; gap: var(--space-tight); padding-block: var(--space-group); border-top: 1px solid var(--border-subtle); }
 
@@ -37,12 +39,25 @@
 
 @media (min-width: 900px) {
   .shell { --top-height: 0px; height: var(--app-shell-height, 100vh); height: var(--app-shell-height, 100dvh); min-height: 0; overflow: hidden; background: var(--canvas); }
+  /* The frame holds still: a trackpad or wheel scroll that runs past the end of the sidebar or the page box, or lands on
+     the canvas around them, never moves or rubber-bands the window. Each scroller keeps its own scroll. */
+  :global(html):has(.shell), :global(body):has(.shell) { overscroll-behavior: none; }
   .top { display: none; }
   .body { display: grid; min-height: 0; grid-template-columns: var(--sidebar-width) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: var(--space-related); padding: var(--space-related); transition: grid-template-columns var(--duration-standard) var(--ease-standard); }
   /* The sidebar sits on --canvas (--neutral-2 in light), which is --surface-muted's own grey, so in light its soft
      fills (the Search row, NavList's hover and current row) take the next two steps, as Accounts and the Apps store
      set them: --neutral-3 and --neutral-4. Dark's fills already stand off its canvas, so they are left as they are. */
-  .aside { --surface-muted: var(--neutral-3); --surface-pressed: var(--neutral-4); display: block; min-height: 0; overflow-y: auto; }
+  /* The aside itself scrolls only when the window is too short for the head, a few nav rows and the foot together. */
+  .aside { --surface-muted: var(--neutral-3); --surface-pressed: var(--neutral-4); display: block; min-height: 0; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; }
+  .aside::-webkit-scrollbar { display: none; }
+  /* The sidebar fills the aside's height: the head and foot keep their size and the navigation between them scrolls.
+     Its rows run to the sidebar's edges, so a scrollbar would have to cover them or take their room (the gap beside it is
+     the resize handle's); instead an edge fades while there is more of the list past it. */
+  .sidebar[data-place="sidebar"] { height: 100%; }
+  .sidebar[data-place="sidebar"] .navScroll { --fade: var(--space-block); flex: 1 1 0; min-height: calc(var(--control-height-sm) * 4); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; mask-image: linear-gradient(to bottom, var(--fade-top, black), black var(--fade), black calc(100% - var(--fade)), var(--fade-bottom, black)); }
+  .sidebar[data-place="sidebar"] .navScroll::-webkit-scrollbar { display: none; }
+  .sidebar[data-place="sidebar"] .navScroll[data-more-above] { --fade-top: transparent; }
+  .sidebar[data-place="sidebar"] .navScroll[data-more-below] { --fade-bottom: transparent; }
   :global(:root[data-theme="dark"]) .aside { --surface-muted: inherit; --surface-pressed: inherit; }
   /* The page box: a surface with the container corner and the page's hairline, the one scroller. Inside it nothing sits
      under a top bar, so --top-height is 0 and --scroll-view is the box's visible height. */

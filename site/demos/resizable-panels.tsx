@@ -9,8 +9,8 @@ const tickets = [
   { id: "#4824", subject: "Invoice INV-2041 is overdue", from: "Initech" },
 ];
 
-const pane = { padding: 14, display: "grid", alignContent: "start", gap: 4, fontSize: 13, minHeight: 0, overflowY: "auto" } as const;
-const heading = { fontSize: 12, color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 6 } as const;
+const pane = { padding: 14, display: "grid", alignContent: "start", gap: 4, font: "var(--small)", letterSpacing: "var(--small-tracking)", minHeight: 0, overflowY: "auto" } as const;
+const heading = { font: "var(--hint)", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 6 } as const;
 
 export default defineDemo<ResizablePanelsProps>({
   props: { label: "Support inbox" },
@@ -26,16 +26,16 @@ export default defineDemo<ResizablePanelsProps>({
         <div style={pane}>
           <div style={heading}>Inbox · 4 open</div>
           {tickets.map(ticket => <div key={ticket.id} style={{ padding: "8px 0", borderBottom: "1px solid var(--border)" }}>
-            <div style={{ fontWeight: 500 }}>{ticket.subject}</div>
+            <div style={{ fontWeight: "var(--weight-medium)" }}>{ticket.subject}</div>
             <div style={{ color: "var(--text-secondary)" }}>{ticket.id} · {ticket.from}</div>
           </div>)}
         </div>
       </ResizablePanel>
       <ResizablePanel id="detail" label="Ticket" defaultSize={42} minSize={240} collapsible>
-        <div style={{ ...pane, gap: 10, fontSize: 14 }}>
+        <div style={{ ...pane, gap: 10 }}>
           <div style={heading}>#4821 · Acme Retail</div>
-          <strong style={{ fontSize: 16 }}>Refund for duplicate charge</strong>
-          <p style={{ margin: 0, color: "var(--text-secondary)", lineHeight: 1.5 }}>The support silicon found two identical charges of $249.00 on March 3 and issued a refund for one. It is waiting for the customer to confirm.</p>
+          <strong style={{ font: "var(--h3)", letterSpacing: "var(--h3-tracking)", fontWeight: "var(--weight-title)" }}>Refund for duplicate charge</strong>
+          <p style={{ margin: 0, color: "var(--text-secondary)", lineHeight: "var(--leading-read)" }}>The support silicon found two identical charges of $249.00 on March 3 and issued a refund for one. It is waiting for the customer to confirm.</p>
         </div>
       </ResizablePanel>
     </ResizablePanels>

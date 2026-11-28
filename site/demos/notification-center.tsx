@@ -15,7 +15,7 @@ const notifications: NotificationItem[] = [
 /** A slim app bar, so the bell sits where it would in a product and the panel opens into the stage. */
 function AppBar(props: NotificationCenterProps) {
   return <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "12px 20px", borderBottom: "1px solid var(--border)" }}>
-    <span style={{ fontWeight: 500 }}>Operations</span>
+    <span style={{ fontWeight: "var(--weight-medium)" }}>Operations</span>
     <NotificationCenter {...props} />
   </div>;
 }

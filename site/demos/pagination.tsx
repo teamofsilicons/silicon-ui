@@ -19,7 +19,7 @@ export default defineDemo<PaginationProps>({
     const first = (page - 1) * perPage + 1;
     return <div style={{ display: "grid", gap: 14, justifyItems: "center" }}>
       <Pagination {...props} page={page} onPageChange={next => { setPage(next); props.onPageChange?.(next); }} />
-      <span style={{ color: "var(--text-secondary)", fontSize: 13 }}>Showing invoices {first}–{Math.min(page * perPage, total)} of {total}</span>
+      <span style={{ color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>Showing invoices {first}–{Math.min(page * perPage, total)} of {total}</span>
     </div>;
   },
   examples: [

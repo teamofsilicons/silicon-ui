@@ -4,8 +4,8 @@ import { defineDemo } from "../lib/demo";
 
 const sofia = people[4];
 const jordan = people[10];
-const mention = { padding: 0, border: 0, background: "none", color: "var(--foreground)", font: "inherit", fontWeight: 500, textDecoration: "underline", textDecorationColor: "var(--border-strong)", textUnderlineOffset: 3, cursor: "pointer" } as const;
-const sentence = { margin: 0, maxWidth: 420, fontSize: 15, lineHeight: 1.6, color: "var(--text-secondary)", textAlign: "center" } as const;
+const mention = { padding: 0, border: 0, background: "none", color: "var(--foreground)", font: "inherit", fontWeight: "var(--weight-medium)", textDecoration: "underline", textDecorationColor: "var(--border-strong)", textUnderlineOffset: 3, cursor: "pointer" } as const;
+const sentence = { margin: 0, maxWidth: 420, font: "var(--body)", letterSpacing: "var(--body-tracking)", lineHeight: "var(--leading-read)", color: "var(--text-secondary)", textAlign: "center" } as const;
 
 export default defineDemo<HoverCardProps>({
   Preview: ({ props }) => <p style={sentence}>
@@ -32,12 +32,12 @@ export default defineDemo<HoverCardProps>({
       title: "Any read-only content",
       render: () => <p style={sentence}>
         See{" "}
-        <HoverCard side="top" content={<div style={{ display: "grid", gap: 6, fontSize: 13 }}>
-          <strong style={{ fontSize: 14 }}>#4821 Refund for duplicate charge</strong>
+        <HoverCard side="top" content={<div style={{ display: "grid", gap: 6, font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>
+          <strong style={{ font: "var(--label)", letterSpacing: "var(--label-tracking)", fontWeight: "var(--weight-title)" }}>#4821 Refund for duplicate charge</strong>
           <span style={{ color: "var(--text-secondary)" }}>Acme Retail · opened 2 hours ago</span>
           <span style={{ color: "var(--text-secondary)" }}>Handled by the support silicon, waiting on {jordan.name}.</span>
         </div>}>
-          <a href="#ticket-4821" style={{ color: "var(--foreground)", fontWeight: 500 }}>#4821</a>
+          <a href="#ticket-4821" style={{ color: "var(--foreground)", fontWeight: "var(--weight-medium)" }}>#4821</a>
         </HoverCard>{" "}
         for the full thread.
       </p>,

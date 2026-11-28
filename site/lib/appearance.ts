@@ -8,7 +8,7 @@ export const accents = ["tos", "neutral", "violet", "blue", "green", "amber", "o
 const key = "site-appearance";
 const listeners = new Set<() => void>();
 
-type Attribute = "theme" | "accent" | "corners";
+type Attribute = "theme" | "accent" | "corners" | "sidebar";
 
 function read(attribute: Attribute, fallback: string) {
   return typeof document === "undefined" ? fallback : document.documentElement.dataset[attribute] ?? fallback;
@@ -33,5 +33,8 @@ export function useAppearance() {
   const corners = useSyncExternalStore(subscribe, () => read("corners", "squircle"), () => "squircle");
   const setAccent = useCallback((value: string) => write("accent", value), []);
   const setCorners = useCallback((value: string) => write("corners", value), []);
-  return { theme, accent, corners, setTheme, setAccent, setCorners };
+  // The sidebar's layout: "sections" (flat NavList sections) or "tree" (the earlier collapsible index), to compare.
+  const sidebar = useSyncExternalStore(subscribe, () => read("sidebar", "sections"), () => "sections");
+  const setSidebar = useCallback((value: string) => write("sidebar", value), []);
+  return { theme, accent, corners, sidebar, setTheme, setAccent, setCorners, setSidebar };
 }

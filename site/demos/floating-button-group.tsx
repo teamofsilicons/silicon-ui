@@ -14,7 +14,7 @@ const selectionItems: FloatingButtonGroupItem[] = [
 
 function SelectionExample() {
   return <div style={{ display: "grid", gap: 14, justifyItems: "center" }}>
-    <span style={{ color: "var(--text-secondary)", fontSize: "var(--text-sm)" }}>3 tickets selected</span>
+    <span style={{ color: "var(--text-secondary)", font: "var(--small)", letterSpacing: "var(--small-tracking)" }}>3 tickets selected</span>
     <FloatingButtonGroup label="Selected tickets" variant="floating" items={selectionItems} />
   </div>;
 }
