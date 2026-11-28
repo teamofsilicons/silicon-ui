@@ -2,7 +2,7 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, ReactNode } from "react";
-import { Menu, PanelLeftClose, PanelLeftOpen, Search, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Menu, Search, X } from "lucide-react";
 import { SidebarRailContext, useRailTip, useSidebarRail } from "@/lib/sidebar-rail";
 import { BottomSheet } from "../bottom-sheet/bottom-sheet";
 import { Button } from "../button/button";
@@ -209,21 +209,17 @@ function useScrollEdges() {
 type SidebarSlots = Pick<AppShellProps, "brand" | "brandMark" | "search" | "nav" | "account" | "links" | "linksLabel">;
 
 /** An icon button of the sidebar's head (collapse, expand, search in the rail), with its words in a tip in the rail. */
-function HeadButton({ label, icon, onClick, keys, className }: { label: string; icon: ReactNode; onClick: () => void; keys?: string; className?: string }) {
-  const rail = useSidebarRail();
+function HeadButton({ label, icon, onClick, keys, className = styles.railButton }: { label: string; icon: ReactNode; onClick: () => void; keys?: string; className?: string }) {
   const tip = useRailTip(true);
   return <>
-    <button type="button" className={className ?? (rail ? styles.railButton : styles.headButton)} aria-label={label} aria-keyshortcuts={keys} onClick={event => { tip.anchor.onPointerDown?.(); onClick(); event.currentTarget.blur(); }} {...tip.anchor}>{icon}</button>
+    <button type="button" className={className} aria-label={label} aria-keyshortcuts={keys} onClick={event => { tip.anchor.onPointerDown?.(); onClick(); event.currentTarget.blur(); }} {...tip.anchor}>{icon}</button>
     <span {...tip.tip} className={styles.tip}>{label}</span>
   </>;
 }
 
-function Sidebar({ place, brand, brandMark, search, railSearch, nav, account, links, linksLabel, rail = false, toggle }: { place: AppShellPlace; rail?: boolean; railSearch?: ReactNode; toggle?: { label: string; expand: boolean; keys: string; run: () => void } } & SidebarSlots) {
+function Sidebar({ place, brand, brandMark, search, railSearch, nav, account, links, linksLabel, rail = false }: { place: AppShellPlace; rail?: boolean; railSearch?: ReactNode } & SidebarSlots) {
   const drawnAccount = typeof account === "function" ? account(place) : account;
   const scroller = useScrollEdges();
-  // The toggle sits in the brand's row: at its end beside the page, and in the brand's place in the rail, shown while
-  // the pointer is on the row or the keyboard is on it (the brand's mark shows otherwise).
-  const toggleButton = toggle ? <HeadButton label={toggle.label} keys={toggle.keys} onClick={toggle.run} className={rail ? styles.railToggle : styles.headButton} icon={toggle.expand ? <PanelLeftOpen size={16} strokeWidth={2} aria-hidden="true" /> : <PanelLeftClose size={16} strokeWidth={2} aria-hidden="true" />} /> : null;
   return (
     <SidebarRailContext.Provider value={rail}>
       <div className={styles.sidebar} data-place={place} data-rail={rail || undefined}>
@@ -233,7 +229,6 @@ function Sidebar({ place, brand, brandMark, search, railSearch, nav, account, li
             {place === "sidebar" && brand ? (
               <div className={styles.brandRow}>
                 <div className={styles.brand}>{rail && brandMark ? brandMark : brand}</div>
-                {toggleButton}
               </div>
             ) : null}
             {rail ? railSearch : search}
@@ -405,7 +400,7 @@ export function AppShell({
     setRail(false);
     requestAnimationFrame(() => document.getElementById(sidebarId)?.querySelector<HTMLElement>("input")?.focus());
   }, [setRail, sidebarId]);
-  const toggle = railable ? { label: railed ? expandLabel : collapseLabel, expand: railed, keys: apple ? "Meta+B" : "Control+B", run: () => setRail(!railed) } : undefined;
+
 
   // The command palette: controlled when commandsOpen is given, else the shell's own.
   const hasCommands = Boolean(commands?.length);
@@ -473,12 +468,20 @@ export function AppShell({
             <aside id={sidebarId} className={styles.aside} aria-label={sidebarLabel} onClick={linkClick("sidebar", onNavigate, closeMenu)}>
               {/* In the rail the shell's own Search button is an icon; an app's search field has no room, so a button widens
                   the sidebar and goes to it. */}
-              <Sidebar place="sidebar" {...slots} rail={railed} toggle={toggle} railSearch={search ? <HeadButton label={searchLabel} onClick={searchFromRail} icon={<Search size={16} strokeWidth={2.1} aria-hidden="true" />} /> : ownSearch} />
+              <Sidebar place="sidebar" {...slots} rail={railed} railSearch={search ? <HeadButton label={searchLabel} onClick={searchFromRail} icon={<Search size={16} strokeWidth={2.1} aria-hidden="true" />} /> : ownSearch} />
             </aside>
           </ShellContext.Provider>
         )}
         {/* A handle does nothing without script, so it appears once script runs. */}
         {scripted && !narrow && (steps.length > 1 || railable) ? <SidebarResize steps={steps} step={step} defaultStep={first} onStep={setStep} controls={sidebarId} railed={railed} onRail={railable ? setRail : undefined} /> : null}
+        {/* Folding and unfolding: a round button on the seam between the sidebar and the page, always there, beside the
+            edge you drag. A handle does nothing without script, so this appears once script runs too. */}
+        {scripted && !narrow && railable ? (
+          <HeadButton
+            label={railed ? expandLabel : collapseLabel} keys={apple ? "Meta+B" : "Control+B"} onClick={() => setRail(!railed)} className={styles.seamToggle}
+            icon={railed ? <ChevronRight size={14} strokeWidth={2.2} aria-hidden="true" /> : <ChevronLeft size={14} strokeWidth={2.2} aria-hidden="true" />}
+          />
+        ) : null}
         <main id={mainId} className={styles.main} tabIndex={-1}>{children}</main>
       </div>
       {/* The phone menu without script: a native popover, BottomSheet's place and corners. */}

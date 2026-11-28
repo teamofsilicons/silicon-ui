@@ -14,7 +14,9 @@
 
 .body { --sidebar-width: 248px; --app-shell-rail: calc(var(--control-height-sm) + var(--space-related) * 2); position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; }
 .aside { display: none; }
-.main { position: relative; display: flex; min-width: 0; flex: 1; flex-direction: column; background: var(--surface); outline: none; }
+/* The page box keeps its own layers (isolation), so a sticky bar inside it never paints over the shell's seam button or
+   the resize handle. */
+.main { position: relative; isolation: isolate; display: flex; min-width: 0; flex: 1; flex-direction: column; background: var(--surface); outline: none; }
 .main > * { min-width: 0; }
 
 /* The sidebar: the head (brand, search), the navigation, then the account pushed to the foot over the other sites. */
@@ -24,13 +26,16 @@
 .brandRow { display: flex; height: var(--control-height-md); min-width: 0; align-items: center; justify-content: space-between; gap: var(--space-tight); padding-inline: var(--space-related); }
 .brand { display: flex; min-width: 0; align-items: center; }
 
-/* The collapse button at the brand's end: a quiet icon that shows while the pointer is in the sidebar or the keyboard is
-   on it, so the head reads as the brand alone. The rail's own head buttons are rows the rail's width. */
-.headButton, .railButton { display: inline-flex; flex: none; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard); }
-.headButton { width: var(--control-height-sm); height: var(--control-height-sm); margin-inline-end: calc(var(--space-related) * -1); }
-.railButton { width: 100%; height: var(--control-height-sm); }
-.headButton:hover, .railButton:hover { background: var(--surface-muted); color: var(--foreground); }
-@media (hover: hover) and (pointer: fine) { .aside:not(:hover):not(:focus-within) .headButton { opacity: 0; } }
+/* The rail's own head buttons (Search in the rail when the app's search is a field): rows the rail's width. */
+.railButton { display: inline-flex; width: 100%; height: var(--control-height-sm); flex: none; align-items: center; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--text-muted); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
+.railButton:hover { background: var(--surface-muted); color: var(--foreground); }
+
+/* Folding and unfolding: a small round button on the seam between the sidebar and the page box, level with the brand,
+   in the same place open or folded, so it is always there to find. It sits over the resize handle's top. */
+.seamToggle { position: absolute; z-index: 3; top: calc(var(--space-related) + (var(--control-height-md) - var(--space-section) - var(--space-tight)) / 2); inset-inline-start: calc(var(--space-related) * 1.5 + var(--sidebar-width) - (var(--space-section) + var(--space-tight)) / 2); display: inline-grid; width: calc(var(--space-section) + var(--space-tight)); height: calc(var(--space-section) + var(--space-tight)); place-items: center; margin: 0; padding: 0; border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--surface-raised); box-shadow: var(--shadow-resting); color: var(--text-secondary); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: color var(--duration-fast) var(--ease-standard), border-color var(--duration-fast) var(--ease-standard), inset-inline-start var(--duration-standard) var(--ease-standard); }
+.seamToggle:hover { border-color: var(--border-strong); color: var(--foreground); }
+.seamToggle:dir(rtl) svg { transform: scaleX(-1); }
+@media (max-width: 899px) { .seamToggle { display: none; } }
 
 /* The rail's tips: Tooltip's look, beside the rail, in the top layer. */
 .tip { inset: auto; margin: 0 0 0 var(--space-related); padding: var(--space-tight) var(--space-related); border: 1px solid color-mix(in oklab, var(--background) 14%, var(--foreground)); border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--foreground); box-shadow: var(--shadow-raised); color: var(--background); font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: var(--tracking-body); line-height: var(--leading-body); white-space: nowrap; pointer-events: none; position-area: inline-end; position-try-fallbacks: flip-inline; }
@@ -39,16 +44,6 @@
 /* The rail: the brand's mark, then the head's buttons and every row as an icon, centred in the rail's width. */
 .sidebar[data-rail] .brandRow { justify-content: center; padding-inline: 0; }
 .sidebar[data-rail] .brand { width: var(--control-height-sm); justify-content: center; overflow: hidden; }
-/* In the rail the toggle takes the brand's place while the pointer is on the brand's row or the keyboard is on the
-   toggle; the brand's mark (a link home) shows otherwise. */
-.sidebar[data-rail] .brandRow { position: relative; }
-.railToggle { position: absolute; inset: 0; width: var(--control-height-sm); height: var(--control-height-sm); margin: auto; padding: 0; border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--surface-muted); color: var(--foreground); cursor: pointer; opacity: 0; -webkit-tap-highlight-color: transparent; transition: opacity var(--duration-fast) var(--ease-standard); }
-.railToggle:hover { background: var(--surface-pressed); }
-.brandRow:hover .railToggle, .railToggle:focus-visible { opacity: 1; }
-.sidebar[data-rail] .brand { transition: opacity var(--duration-fast) var(--ease-standard); }
-.sidebar[data-rail] .brandRow:hover .brand, .sidebar[data-rail] .brandRow:has(.railToggle:focus-visible) .brand { opacity: 0; }
-/* Without hover (a touch screen) the toggle can't be revealed, so it shows in the brand's place. */
-@media (hover: none) { .railToggle { opacity: 1; } .sidebar[data-rail] .brand { opacity: 0; } }
 .sidebar[data-rail] .search { justify-content: center; padding: 0; }
 .sidebar[data-rail] .searchLabel, .sidebar[data-rail] .keys { display: none; }
 /* The foot: the account over the other sites, pushed to the bottom of the sidebar. */
@@ -122,4 +117,4 @@
 .keys { display: inline-flex; height: var(--space-comfort); min-width: var(--space-section); flex: none; align-items: center; justify-content: center; padding: 0 var(--space-tight); border: 1px solid var(--border); border-radius: var(--radius-detail); corner-shape: var(--corner-shape); background: var(--surface); box-shadow: var(--shadow-resting); color: inherit; font: var(--caption); letter-spacing: var(--caption-tracking); line-height: 1; }
 /* A phone has no keyboard shortcut to show. */
 @media (max-width: 899px) { .keys { display: none; } }
-@media (prefers-reduced-motion: reduce) { .search, .headButton, .railButton, .railToggle, .sidebar[data-rail] .brand { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .search, .railButton, .seamToggle { transition: none; } }
