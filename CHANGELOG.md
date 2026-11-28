@@ -2,6 +2,12 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-28
+
+### Fixed
+
+- **[Nav list](https://ui.teamofsilicons.com/nav-list)'s keyboard ring fits the row.** Tab drew the ring 2px outside the row, so in App shell's sidebar, whose navigation scrolls and clips at its edges, the ring was cut off at the sides and sat over the rows next to it. It is now drawn inside the row, on its corner, as the sidebar's Search row and the Account menu already do.
+
 ## 2026-11-28, 0.7.4
 
 ### Added
