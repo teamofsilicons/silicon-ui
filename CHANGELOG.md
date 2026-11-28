@@ -6,9 +6,6 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Added
 
-- **[App shell](https://ui.teamofsilicons.com/app-shell) (experimental, Anil).** The frame Silicon Accounts and the Apps store each keep a copy of. From 900px a full-height sidebar (brand and search at its head, the navigation, then the account and other sites at its foot) beside a page box that is the only thing that scrolls; its width steps between `steps` (default 200, 248 and 296px) with a handle on the page box's edge (drag, arrow keys, Home and End, double-click for the default) and is remembered under `storageKey`. Under 900px a 56px top bar with the brand and a menu button that opens the same sidebar in a [Bottom sheet](https://ui.teamofsilicons.com/bottom-sheet), or a native popover before script runs. With `commands`, ⌘K (Ctrl K elsewhere) opens a [Command palette](https://ui.teamofsilicons.com/command-palette) in a headerless dialog and a Search row heads the sidebar. Search is a separate slot: an app whose content people search (the Apps store) puts a [Search field](https://ui.teamofsilicons.com/search-field) in `search`, which takes the Search row's place while ⌘K still opens the commands. `account` can be a function of the place, so the phone menu lists the account's rows in place instead of opening a second sheet. A skip link, `onNavigate` for an app's own routing and guards, and `useAppShell()` for slots (`place`, `closeMenu`, `openCommands`). To use it, opt in with `siliconUi({ allowExperimental: ["app-shell"] })`.
-- **Frame tokens.** `--canvas` (the grey around the page box; `--background` in dark) and `--page-line` (the page box's hairline, #e5e7eb in light; `--border` in dark).
-
 ### Changed
 
 - **Silicon Accounts' colours are Silicon UI's defaults (Anil).** What Accounts and the Apps store each set in their own `tokens.css` now ships here, so an app looks like them with no colour overrides:
@@ -19,6 +16,10 @@ Changes ship continuously from `main`. Every item links to its live preview on [
   - **Status, star and shadows:** `--success` #2B7148, `--warning` #8F560D, `--danger` #B42318 (dark #7FC79A, #E3B55A, #F4968C); a new `--star`; shadows in the warm ink (#1E1E1C) in light and a little deeper in dark.
 - The docs site's accent picker starts at **TOS blue**, the new default.
 - This changes how every screen looks: a minor release on npm. Accounts and the Apps store already set these values, so they don't change; their copies can be deleted after the upgrade.
+
+### Fixed
+
+- **Search field's clear button draws its cross at full size.** The button now resets its padding: the browser's own (1px 6px) left the 16px cross 12px of room, so a page with `svg { max-width: 100% }` squeezed it narrow (as in the Apps store).
 
 ## 2026-11-18
 

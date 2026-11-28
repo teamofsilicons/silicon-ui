@@ -1342,7 +1342,14 @@
           "field",
           "search"
         ],
-        "status": "stable"
+        "status": "stable",
+        "experimentalProps": {
+          "SearchField": {
+            "hideLabel": [
+              "*"
+            ]
+          }
+        }
       }
     },
     {
