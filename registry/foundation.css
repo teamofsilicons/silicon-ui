@@ -12,49 +12,71 @@
   --neutral-9: oklch(34% 0 0);
   --neutral-10: oklch(23% 0 0);
   --neutral-11: oklch(15% 0 0);
-  --background: var(--neutral-0);
+  /* The TOS look, from Silicon Accounts (2026-11-28): the page a touch off white, surfaces white. */
+  --background: #FCFCFC;
   --surface: var(--neutral-0);
   --surface-raised: var(--neutral-0);
-  --surface-muted: var(--neutral-2);
+  /* A soft fill (a soft button, a hover) one step from the page, so it still shows on a --neutral-2 canvas. */
+  --surface-muted: var(--neutral-3);
   /* One step stronger than --surface-muted: the hover and press of a muted fill (a soft button). */
-  --surface-pressed: var(--neutral-3);
-  --foreground: var(--neutral-11);
-  --text-secondary: var(--neutral-8);
-  --text-muted: var(--neutral-7);
+  --surface-pressed: var(--neutral-4);
+  /* The text ladder, about 12 lightness steps apart (Silicon Accounts, 2026-11-12):
+       --foreground      #1B1B1B  names, titles, headings
+       --text-soft       #353535  the line under a name: a description or an address
+       --text-secondary  #505050  facts and quiet links
+       --text-muted      #6B6B6B  ids and hints (4.5:1 on muted fills)
+       --text-faint               placeholders and disabled text, never for anything that must be read */
+  --foreground: #1B1B1B;
+  --text-soft: #353535;
+  --text-secondary: #505050;
+  --text-muted: #6B6B6B;
+  --text-faint: var(--neutral-6);
   --border: oklch(93.5% 0 0);
   --border-subtle: oklch(96.5% 0 0);
   --border-strong: oklch(82% 0 0);
-  --accent: oklch(33% 0 0);
-  --accent-strong: oklch(24% 0 0);
-  --accent-subtle: oklch(33% 0 0 / .1);
-  --accent-foreground: var(--background);
-  /* Filled primary actions (Button primary, ActionButton). Neutral by default; an app sets its brand colour here. */
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
+  /* An app frame (AppShell): the canvas around the page box, and the page box's hairline (#e5e7eb in light). */
+  --canvas: var(--neutral-2);
+  --page-line: oklch(92.8% .006 264);
+  /* The accent is TOS blue (data-accent="neutral" gives the grey one back). --accent-ink is a link's text, the accent
+     by default. */
+  --accent: #3460F0;
+  --accent-strong: #2449C9;
+  --accent-subtle: #EEF2FE;
+  --accent-foreground: #FFFFFF;
+  --accent-ink: var(--accent);
+  /* Filled primary actions (Button primary, ActionButton): near-black ink, not the accent. -hover and -pressed are the
+     fill's steps for an app's own filled controls. */
+  --primary: #181818;
+  --primary-hover: #2E2E2E;
+  --primary-pressed: #0D0D0D;
+  --primary-foreground: #FFFFFF;
   /* Profile pictures (Avatar, AvatarGroup, UserMenu). Circles by default; an app can choose e.g. 30% and squircle. */
   --avatar-radius: var(--radius-full);
   --avatar-corner-shape: round;
   /* Selection controls (switch, checkbox, radio, slider). --control-on fills a chosen control; --control-glyph is the check or dot drawn on it;
      thumbs stay white in both states so they always read against the track. Tuned per accent below so white thumbs hold on every hue. */
-  --control-on: oklch(23% 0 0);
+  --control-on: #1E1E1C;
   --control-glyph: oklch(100% 0 0);
   --control-track: oklch(89.5% 0 0);
   --control-track-hover: oklch(86% 0 0);
   --control-thumb: oklch(100% 0 0);
   --control-thumb-on: oklch(100% 0 0);
-  --control-thumb-shadow: 0 0 0 .5px oklch(0% 0 0 / .07), 0 1px 2px oklch(0% 0 0 / .14), 0 2px 6px oklch(0% 0 0 / .06);
+  --control-thumb-shadow: 0 0 0 .5px rgb(30 30 28 / .08), 0 1px 2px rgb(30 30 28 / .14), 0 2px 6px rgb(30 30 28 / .06);
   --control-on-subtle: color-mix(in oklab, var(--control-on) 10%, transparent);
   /* Slider fills. Same as --control-on except neutral dark, where a mid grey keeps the white thumb distinct. */
   --control-fill: var(--control-on);
   /* Pointer focus draws no ring (product decision). --focus-ring is the halo a few fields drew for any input method, so it stays transparent.
      Keyboard focus uses the outline at the end of this file; tune it with --focus-outline, --focus-outline-width and --focus-outline-offset. */
   --focus-ring: transparent;
-  --success: oklch(49% .19 150);
-  --warning: oklch(58% .18 75);
-  --danger: oklch(54% .21 25);
-  --shadow-resting: 0 1px 2px oklch(0% 0 0 / .035);
-  --shadow-raised: 0 6px 18px oklch(0% 0 0 / .065), 0 1px 3px oklch(0% 0 0 / .035);
-  --shadow-floating: 0 20px 48px oklch(0% 0 0 / .105), 0 3px 10px oklch(0% 0 0 / .045);
+  --success: #2B7148;
+  --warning: #8F560D;
+  --danger: #B42318;
+  /* A rating's filled star. */
+  --star: #B7791F;
+  /* Shadows in a warm near-black (#1E1E1C), as the ink. */
+  --shadow-resting: 0 1px 2px rgb(30 30 28 / .04);
+  --shadow-raised: 0 6px 18px rgb(30 30 28 / .06), 0 1px 3px rgb(30 30 28 / .04);
+  --shadow-floating: 0 20px 48px rgb(30 30 28 / .1), 0 3px 10px rgb(30 30 28 / .05);
   /* Layers, edges and shadows by role (component CSS uses these instead of raw colours). */
   --scrim: oklch(10% 0 0 / .46);              /* behind a modal layer: dialog, drawer, sheet, mobile menu */
   --scrim-soft: oklch(10% 0 0 / .16);         /* behind a non-modal panel */
@@ -162,15 +184,25 @@
   --surface-muted: oklch(26% 0 0);
   --surface-pressed: oklch(30% 0 0);
   --foreground: oklch(96% 0 0);
+  --text-soft: oklch(86% 0 0);
   --text-secondary: oklch(77% 0 0);
   --text-muted: oklch(64% 0 0);
+  --text-faint: oklch(42% 0 0);
   --border: oklch(29% 0 0);
   --border-subtle: oklch(25% 0 0);
   --border-strong: oklch(40% 0 0);
+  --canvas: var(--background);
+  --page-line: var(--border);
   --focus-ring: transparent;
-  --accent: oklch(80% 0 0);
-  --accent-strong: oklch(91% 0 0);
-  --accent-subtle: oklch(80% 0 0 / .13);
+  --accent: #7D9BFF;
+  --accent-strong: #A9BDFF;
+  --accent-subtle: #1D2440;
+  --accent-foreground: oklch(19% 0 0);
+  --accent-ink: var(--accent);
+  --primary: var(--foreground);
+  --primary-hover: oklch(100% 0 0);
+  --primary-pressed: oklch(88% 0 0);
+  --primary-foreground: var(--background);
   /* Neutral dark inverts: a near-white track carries a dark thumb, so on and off never read alike. */
   --control-on: oklch(93% 0 0);
   --control-glyph: oklch(19% 0 0);
@@ -179,13 +211,15 @@
   --control-thumb: oklch(97% 0 0);
   --control-thumb-on: oklch(19% 0 0);
   --control-fill: oklch(62% 0 0);
-  --control-thumb-shadow: 0 0 0 .5px oklch(0% 0 0 / .3), 0 1px 2px oklch(0% 0 0 / .35), 0 2px 6px oklch(0% 0 0 / .2);
-  --success: oklch(78% .18 150);
-  --warning: oklch(83% .17 80);
-  --danger: oklch(76% .2 25);
-  --shadow-resting: 0 1px 2px oklch(0% 0 0 / .18);
-  --shadow-raised: 0 8px 22px oklch(0% 0 0 / .22);
-  --shadow-floating: 0 22px 55px oklch(0% 0 0 / .34);
+  --control-thumb-shadow: 0 0 0 .5px rgb(0 0 0 / .3), 0 1px 2px rgb(0 0 0 / .35), 0 2px 6px rgb(0 0 0 / .2);
+  --control-on-subtle: color-mix(in oklab, var(--control-on) 16%, transparent);
+  --success: #7FC79A;
+  --warning: #E3B55A;
+  --danger: #F4968C;
+  --star: #E3B55A;
+  --shadow-resting: 0 1px 2px rgb(0 0 0 / .3);
+  --shadow-raised: 0 8px 22px rgb(0 0 0 / .35);
+  --shadow-floating: 0 22px 55px rgb(0 0 0 / .5), 0 3px 10px rgb(0 0 0 / .25);
   --scrim: oklch(0% 0 0 / .52);
   --shade: oklch(0% 0 0 / .22);
   --shadow-thumb: inset 0 1px 0 oklch(100% 0 0 / .05), 0 1px 2px oklch(0% 0 0 / .3);
@@ -229,7 +263,7 @@
   :root[data-corners="round"], [data-corners="round"] { --radius-detail: 2px; --radius-control: 6px; --radius-container: 8px; --radius-overlay: 12px; }
 }
 
-:root[data-accent="neutral"] { --accent: oklch(33% 0 0); --accent-strong: oklch(24% 0 0); --accent-subtle: oklch(33% 0 0 / .1); }
+:root[data-accent="neutral"] { --accent: oklch(33% 0 0); --accent-strong: oklch(24% 0 0); --accent-subtle: oklch(33% 0 0 / .1); --accent-foreground: var(--background); }
 :root[data-accent="violet"] { --accent: #7747ff; --accent-strong: #5528ce; --accent-subtle: rgb(119 71 255 / .13); }
 :root[data-accent="blue"] { --accent: #0562ef; --accent-strong: #074db7; --accent-subtle: rgb(5 98 239 / .12); }
 :root[data-accent="green"] { --accent: #0db879; --accent-strong: #087c54; --accent-subtle: rgb(13 184 121 / .13); --accent-foreground: #102016; }
