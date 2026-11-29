@@ -9,6 +9,7 @@ import { DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, Dropdown
 import FilterToolbar, { FilterMenu, type FilterChip, type FilterField, type FilterOption } from "@/registry/components/filter-toolbar/filter-toolbar";
 import { people } from "@/lib/media";
 import styles from "./page.module.css";
+import { FieldChips, IconChips, OneButton, QuietLine, useCompactFilters } from "./compact";
 
 /** The docs demo's fields and starting filters, so every version shows the same thing. */
 const fields: FilterField[] = [
@@ -103,6 +104,18 @@ function MenuChip() {
   </div>;
 }
 
+/** Each compact version keeps its own filters. */
+function compact(View: typeof QuietLine) {
+  return function Compact() { const f = useCompactFilters(initial); return <View fields={fields} f={f} />; };
+}
+
+const compactVersions = [
+  { n: 5, title: "Quiet line", note: "Version 4 at the compact size: 24px tinted chips with 12px type, \"Status Escalated ▾\"; + Filter first and quiet, Clear last. Menus are native HTML popovers.", View: compact(QuietLine) },
+  { n: 6, title: "Icons for fields", note: "The densest: hairline chips with the field's icon and the value alone (the field is the chip's name and tooltip). Filter is an icon.", View: compact(IconChips) },
+  { n: 7, title: "Every field, always there", note: "No Add filter: one chip per field, a hairline \"Status ▾\" until it has a value, then tinted \"Status Escalated ▾\". The menu starts with Any status. As Gmail's search chips and Vercel's toolbars.", View: compact(FieldChips) },
+  { n: 8, title: "One button", note: "One soft \"Filter 2\" button; its panel shows every field with its values as chips. For pages where the line has no room. As Notion's and most phone apps' filter panels.", View: compact(OneButton) },
+];
+
 const versions = [
   { n: 1, title: "Today", note: "FilterToolbar as it ships: outlined pills in a box, Add filter and Clear all at the end.", View: Today },
   { n: 2, title: "Workbench's line", note: "Add filter first, a tinted chip per filter (Field · Value ×), no box, Clear all from two filters. Pressing a chip removes it.", View: WorkbenchLine },
@@ -118,6 +131,12 @@ export default function FiltersLab() {
       <p>Each version starts with Status · Escalated and Department · Finance, from the docs demo. Try adding, changing and removing filters.</p>
     </header>
     {versions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
+      <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
+      <p>{note}</p>
+      <div className={styles.stage}><View /></div>
+    </section>)}
+    <h2 className={styles.sub}>Compact, with native menus</h2>
+    {compactVersions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
       <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
       <p>{note}</p>
       <div className={styles.stage}><View /></div>
