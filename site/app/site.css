@@ -180,7 +180,6 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .chip { display: inline-flex; text-decoration: none; }
 .chip:hover > * { background: var(--chip-hover); }
 
-.related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-related); }
 .overview-category h3 { color: var(--text-secondary); }
 
 /* ─── Page bar ──────────────────────────────────────────────────────── */
@@ -318,8 +317,6 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 /* ─── Silicon UI components in the site chrome ──────────────────────── */
 
 
-.related-link { display: block; text-decoration: none; color: inherit; }
-.related-link > * { height: 100%; }
 
 .command code { min-width: 0; }
 .steps > li, .file-list li { min-width: 0; }

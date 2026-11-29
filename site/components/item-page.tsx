@@ -7,12 +7,11 @@ import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 import { Badge } from "@/registry/components/badge/badge";
 import { Chip } from "@/registry/components/chip/chip";
 import { Button } from "@/registry/components/button/button";
-import { Card } from "@/registry/components/card/card";
 import { CodeBlock } from "@/registry/components/code-block/code-block";
 import { CopyButton } from "@/registry/components/copy-button/copy-button";
 import SegmentedControl from "@/registry/components/segmented-control/segmented-control";
 import { Tooltip } from "@/registry/components/tooltip/tooltip";
-import type { Item, NavEntry, PropDoc } from "../lib/catalog";
+import type { Item, PropDoc } from "../lib/catalog";
 import { importLine, registryNamespace } from "../lib/catalog";
 import type { Demo } from "../lib/demo";
 import { demos } from "../generated/demos";
@@ -136,7 +135,7 @@ function toneOf(tag: string) {
   return tagTones[hash % tagTones.length];
 }
 
-export function ItemPage({ item, related }: { item: Item; related: NavEntry[] }) {
+export function ItemPage({ item }: { item: Item }) {
   const demo = useDemo(item.name);
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [frame, setFrame] = useState<"full" | "mobile">("full");
@@ -193,7 +192,6 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
     { id: "usage", title: "Usage" },
     ...(hasApi ? [{ id: "api", title: "API reference" }] : []),
     { id: "dependencies", title: "Dependencies" },
-    ...(related.length ? [{ id: "related", title: "Related" }] : []),
   ];
 
   // The preview fills the window under the page's head: from the top of the page box to the end of the stage is one
@@ -320,11 +318,6 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
           <dd>{item.registryDependencies.length ? item.registryDependencies.map(name => <Link key={name} className="chip" href={`/${name}`}><Chip variant="ring">{name}</Chip></Link>) : <span className="muted">None</span>}</dd>
         </dl>
       </section>
-
-      {related.length > 0 && <section id="related" className="section">
-        <h2>Related</h2>
-        <div className="related-grid">{related.map(entry => <Link key={entry.name} href={`/${entry.name}`} className="related-link"><Card title={entry.title} description={entry.description} /></Link>)}</div>
-      </section>}
     </article>
     <OnThisPage entries={toc} />
     </div>
