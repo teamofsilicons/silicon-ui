@@ -195,8 +195,8 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
   const toolbar = <div className="stage-toolbar">
     <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />
-    <Tooltip content="Replay"><Button variant="ghost" size="xs" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
-    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
+    <Tooltip content="Replay"><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
+    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
   </div>;
 
   return <>
