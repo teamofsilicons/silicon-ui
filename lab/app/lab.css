@@ -10,3 +10,9 @@
 
 /* A version's title, with "In Production" beside it when it is the component as it ships. */
 .lab-title { display: flex; align-items: center; gap: var(--space-related); }
+
+/* Menus that are not in the top layer (positioned in the page) open past the stage, not cut off by it; the stage with
+   the open menu sits above the next one. */
+.example .stage.stage, .example .stage-canvas.stage-canvas { overflow: visible; }
+.example { position: relative; }
+.example:focus-within, .example:has([data-state="open"], [aria-expanded="true"]) { z-index: 1; }
