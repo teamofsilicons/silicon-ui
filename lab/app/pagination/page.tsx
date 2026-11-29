@@ -123,7 +123,7 @@ function MenuRow({ menu, current, hint, onClick, children }: { menu: string; cur
 }
 
 const versions = [
-  { n: 1, title: "Today", note: "As shipped.", View: Today },
+  { n: 1, title: "Five-page window", production: true, note: "As shipped.", View: Today },
   { n: 2, title: "Quiet window", note: "24px, a fill for the current page.", View: QuietWindow },
   { n: 3, title: "With ends", note: "First and last always there.", View: WithEnds },
   { n: 4, title: "Range", note: "41–60 of 472, and arrows.", View: Range },

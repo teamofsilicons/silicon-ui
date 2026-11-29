@@ -88,8 +88,8 @@ function ByMeaning() {
   return <div className={styles.grid}>{metrics.map(m => <QuietCard key={m.label} m={m} byMeaning />)}</div>;
 }
 
-const versions: { n: number; title: string; note: ReactNode; View: () => ReactNode }[] = [
-  { n: 1, title: "Today", note: "As shipped.", View: Today },
+const versions: { n: number; title: string; production?: boolean; note: ReactNode; View: () => ReactNode }[] = [
+  { n: 1, title: "Raised cards", production: true, note: "As shipped.", View: Today },
   { n: 2, title: "Quiet card", note: "Hairline, no shadow, the number loudest.", View: Quiet },
   { n: 3, title: "One strip", note: "One box, hairlines between.", View: Strip },
   { n: 4, title: "Rows", note: "One 32px row each.", View: Rows },

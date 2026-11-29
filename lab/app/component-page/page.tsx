@@ -93,7 +93,7 @@ function Tabbed() {
 }
 
 const versions = [
-  { n: 1, title: "Today", View: Today },
+  { n: 1, title: "Every section", production: true, View: Today },
   { n: 2, title: "Preview and props", View: PreviewAndProps },
   { n: 3, title: "Examples first", View: ExamplesFirst },
   { n: 4, title: "With a rail", View: WithRail },

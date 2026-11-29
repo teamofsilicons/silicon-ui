@@ -121,7 +121,7 @@ const compactVersions = [
 ];
 
 const versions = [
-  { n: 1, title: "Shipped", note: "The component from source (version 7).", View: Today },
+  { n: 1, title: "Every field, always there", production: true, note: "The component from source (version 7).", View: Today },
   { n: 2, title: "Workbench's line", note: "Tinted chips; pressing removes.", View: WorkbenchLine },
   { n: 3, title: "Split chip", note: "Value opens a menu; × removes.", View: SplitChip },
   { n: 4, title: "Chip opens a menu", note: "The chip opens its values.", View: MenuChip },
