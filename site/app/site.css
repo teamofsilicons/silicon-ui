@@ -305,18 +305,19 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 /* The name, the tagline, the install command and the idea behind it, well down the page. */
 
 /* The name starts well down the page: two screens of space above it beside the page, one on a phone. */
-/* The pixel field behind the install box reaches past the column; the page clips it at its own edges. */
-.page.home { overflow-x: clip; }
-.home-hero { padding-top: calc(var(--space-screen) * 2 - var(--space-section)); }
+/* The pixel field behind the install box reaches past the column; the page clips it at its own edges. The page is a
+   size container so the field can measure the room beside the hero and fade out before that edge. */
+.page.home { overflow-x: clip; container-type: inline-size; }
+.home-hero { --home-measure: 30rem; width: 100%; max-width: var(--home-measure); margin-inline: auto; padding-top: calc(var(--space-screen) * 2 - var(--space-section)); }
 @media (max-width: 899px) { .home-hero { padding-top: var(--space-stage); } }
 .home-hero-text { position: relative; isolation: isolate; display: grid; gap: var(--space-related); padding-bottom: var(--space-page); }
 .home-hero h1 { margin: 0; color: var(--foreground); font: var(--display); letter-spacing: var(--display-tracking); }
 .home-hero p { margin: 0; color: var(--text-secondary); font: var(--body); line-height: var(--leading-read); letter-spacing: var(--body-tracking); }
-.home-hero .home-vision { max-width: 60ch; margin-top: var(--space-block); color: var(--text-muted); font: var(--small); line-height: var(--leading-read); letter-spacing: var(--small-tracking); }
+.home-hero .home-vision { max-width: var(--home-measure); margin-top: var(--space-block); color: var(--text-muted); font: var(--small); line-height: var(--leading-read); letter-spacing: var(--small-tracking); }
 
 /* The install command as a small terminal: a surface with the page's hairline sitting close to the page (the
    resting shadow only), the package-manager switch in its top bar, the command in mono with the prompt in the accent. */
-.install { position: relative; width: 100%; max-width: 30rem; margin-top: var(--space-block); }
+.install { position: relative; width: 100%; max-width: var(--home-measure); margin-top: var(--space-block); }
 .install-box { position: relative; display: grid; width: 100%; overflow: hidden; border: 1px solid var(--page-line); border-radius: var(--radius-container); background: var(--surface); }
 .install-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); padding: var(--space-tight) var(--space-tight) var(--space-tight) var(--space-related); border-bottom: 1px solid var(--border-subtle); }
 .install-command { display: flex; align-items: baseline; gap: 1ch; min-width: 0; padding: var(--space-group) var(--space-inset); overflow-x: auto; color: var(--foreground); font-family: var(--font-mono); font-size: var(--text-sm); line-height: var(--leading-body); white-space: nowrap; scrollbar-width: none; }
@@ -324,7 +325,8 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .install-verb { color: var(--text-muted); }
 .install-package { color: var(--foreground); }
 /* The field behind the box: 2px pixels in a few shades of the accent (install-box.tsx), reaching --field past the box
-   on every side and fading out toward its edges, under the hero's text. */
-.install-field { --field: var(--space-screen); position: absolute; z-index: -1; inset: calc(var(--field) * -1); width: calc(100% + var(--field) * 2); height: calc(100% + var(--field) * 2); color: var(--accent); image-rendering: pixelated; pointer-events: none;
+   on every side and fading out toward its edges, under the hero's text. --field is never more than the room between
+   the hero and the page's edge (half the space beside the measure, plus the gutter), so it has faded out by the clip. */
+.install-field { --field: min(var(--space-screen), max(0px, (100cqw - var(--home-measure)) / 2) + var(--gutter)); position: absolute; z-index: -1; inset: calc(var(--field) * -1); width: calc(100% + var(--field) * 2); height: calc(100% + var(--field) * 2); color: var(--accent); image-rendering: pixelated; pointer-events: none;
   mask-image: linear-gradient(to right, transparent, black var(--field), black calc(100% - var(--field)), transparent), linear-gradient(to bottom, transparent, black var(--field), black calc(100% - var(--field)), transparent);
   mask-composite: intersect; }
