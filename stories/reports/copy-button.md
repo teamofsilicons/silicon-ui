@@ -10,4 +10,4 @@ Passed · status stable · changes since e5d47b89b04bbc89e17f24131c0ddc017e21222
 - ✓ Has a demo (and so a Storybook story)
 - ✓ Named in CHANGELOG.md
 - ! Every prop has a doc comment (warning)
-  - Undocumented: CopyButtonProps.value, CopyButtonProps.label, CopyButtonProps.className, CopyButtonProps.iconOnly, CopyButtonProps.variant, CopyButtonProps.disabled, CopyButtonProps.onCopied
+  - Undocumented: CopyButtonProps.value, CopyButtonProps.label, CopyButtonProps.className, CopyButtonProps.iconOnly, CopyButtonProps.disabled, CopyButtonProps.onCopied

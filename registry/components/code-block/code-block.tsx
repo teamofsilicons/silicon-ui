@@ -16,6 +16,16 @@ export interface CodeBlockProps {
   language?: string;
   /** Collapse longer sources to this many lines, with a toggle that expands the rest in place. */
   maxLines?: number;
+  /**
+   * The header (experimental): `full` (default) has the file's icon, its name, the language and Copy code; `path` is
+   * just the file's path, quiet, for a block whose actions live elsewhere (a docs page's bar).
+   */
+  header?: "full" | "path";
+  /**
+   * Fills its container's height and fades the source out at the foot, with no scrolling and no toggle (experimental).
+   * For a fixed-size view of a file that a Full screen elsewhere shows whole; give the container a height.
+   */
+  fade?: boolean;
 }
 
 type TokenKind = "comment" | "string" | "number" | "keyword" | "type" | "function" | "property" | "tag" | "punctuation";
@@ -103,7 +113,7 @@ function FileName({ name, reduced }: { name: string; reduced: boolean }) {
   </motion.span>;
 }
 
-export function CodeBlock({ code, filename, language = "tsx", maxLines }: CodeBlockProps) {
+export function CodeBlock({ code, filename, language = "tsx", maxLines, header = "full", fade = false }: CodeBlockProps) {
   const displayLanguage = normaliseLanguage(language);
   const reduced = useReducedMotion() ?? false;
   const preId = useId();
@@ -145,15 +155,15 @@ export function CodeBlock({ code, filename, language = "tsx", maxLines }: CodeBl
   const expandLabels = [`Show all ${lineCount} lines`, "Show fewer lines"] as const;
 
   return (
-    <section className={styles.block} aria-label={filename ? `${filename} source code` : `${displayLanguage} source code`} style={maxLines ? { "--code-lines": maxLines } as CSSProperties : undefined}>
-      <header className={styles.header}>
+    <section className={styles.block} data-fade={fade || undefined} aria-label={filename ? `${filename} source code` : `${displayLanguage} source code`} style={maxLines ? { "--code-lines": maxLines } as CSSProperties : undefined}>
+      {header === "path" ? <header className={styles.pathHeader}><FileName name={filename ?? "Source code"} reduced={reduced} /></header> : <header className={styles.header}>
         <div className={styles.file}>
           <FileCode2 size={16} strokeWidth={1.75} aria-hidden="true" />
           <FileName name={filename ?? "Source code"} reduced={reduced} />
           <span className={styles.language}>{displayLanguage}</span>
         </div>
         <CopyButton value={code} label="Copy code" />
-      </header>
+      </header>}
       <motion.div className={styles.viewport} style={{ height }}>
         <pre ref={preRef} id={preId} className={styles.pre} tabIndex={0} aria-label="Selectable source code">
           <AnimatePresence initial={false} mode="popLayout">

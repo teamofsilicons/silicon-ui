@@ -13,10 +13,19 @@
 .label { display: grid; min-width: 0; margin-inline: calc(var(--space-tight) * -1); padding-inline: var(--space-tight); overflow-x: clip; text-align: left; white-space: nowrap; }
 .measure, .glyphs { grid-area: 1 / 1; }
 .measure { visibility: hidden; }
+/* Optical centring: the words are trimmed to the capitals and the baseline, so the button centres them beside the icon. */
+.measure, .glyph { text-box: trim-both cap alphabetic; }
 .glyphs { position: relative; display: inline-flex; justify-self: start; white-space: pre; }
 .glyph { display: inline-block; }
 .iconOnly { width: var(--control-height-sm); padding: 0; }
 .button[data-shape="pill"] { border-radius: var(--radius-full); corner-shape: round; }
 .plain { border-color: transparent; background: transparent; color: var(--text-secondary); }
+/* soft: Button's soft, muted look, for a bar. Filled and borderless; the label rests in secondary text and comes to full strength when reached. */
+.soft { border-color: transparent; background: var(--surface-muted); color: var(--text-secondary); }
+.soft:is(:active, :focus-visible):not(:disabled) { color: var(--foreground); }
+@media (hover: hover) and (pointer: fine) { .soft:hover:not(:disabled) { border-color: transparent; background: var(--surface-pressed); color: var(--foreground); } }
+/* xs: a toolbar's 24px, with 12px words and the icon at its usual 16px. */
+.xs { min-height: var(--control-height-xs); gap: var(--space-tight); padding: 0 var(--space-related); font-size: var(--text-xs); }
+.xs.iconOnly { width: var(--control-height-xs); padding: 0; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } .button:active:not(:disabled) { transform: none; } }

@@ -560,6 +560,12 @@
           "CopyButton": {
             "shape": [
               "pill"
+            ],
+            "variant": [
+              "soft"
+            ],
+            "size": [
+              "xs"
             ]
           }
         }
@@ -2936,7 +2942,17 @@
           "content",
           "developer"
         ],
-        "status": "stable"
+        "status": "stable",
+        "experimentalProps": {
+          "CodeBlock": {
+            "header": [
+              "path"
+            ],
+            "fade": [
+              "*"
+            ]
+          }
+        }
       }
     },
     {

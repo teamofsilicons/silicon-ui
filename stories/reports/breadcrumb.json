@@ -2,7 +2,7 @@
   "name": "breadcrumb",
   "title": "Breadcrumb",
   "status": "stable",
-  "checkedAt": "2026-11-29T16:56:27.792Z",
+  "checkedAt": "2026-11-29T17:16:45.538Z",
   "scope": "changes since e5d47b89b04bbc89e17f24131c0ddc017e212220",
   "passed": true,
   "checks": [

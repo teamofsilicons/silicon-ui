@@ -12,7 +12,10 @@ export interface CopyButtonProps {
   label?: string;
   className?: string;
   iconOnly?: boolean;
-  variant?: "outline" | "plain";
+  /** `outline` (default) bordered; `plain` quiet, for inside a field; `soft` filled and borderless with a muted label, as Button's soft muted, for a bar (experimental). */
+  variant?: "outline" | "plain" | "soft";
+  /** Height: `sm` 36px (default), or `xs` 24px with 12px words, for a toolbar beside xs controls (experimental). */
+  size?: "xs" | "sm";
   /** The corners (experimental): `soft` (default) has the control radius; `pill` is fully round, a circle when `iconOnly`, as Button's `shape`. */
   shape?: "soft" | "pill";
   disabled?: boolean;
@@ -77,7 +80,7 @@ function MorphText({ text, reduced }: { text: string; reduced: boolean }) {
   </motion.span>;
 }
 
-export function CopyButton({ value, label = "Copy", className, iconOnly = false, variant = "outline", shape = "soft", disabled, onCopied }: CopyButtonProps) {
+export function CopyButton({ value, label = "Copy", className, iconOnly = false, variant = "outline", size = "sm", shape = "soft", disabled, onCopied }: CopyButtonProps) {
   const { state, copy } = useCopyFeedback();
   const reduced = useReducedMotion() ?? false;
   const text = state === "copied" ? "Copied" : state === "error" ? "Failed" : label;
@@ -88,7 +91,7 @@ export function CopyButton({ value, label = "Copy", className, iconOnly = false,
 
   return <><button
     type="button"
-    className={[styles.button, iconOnly && styles.iconOnly, variant === "plain" && styles.plain, className].filter(Boolean).join(" ")}
+    className={[styles.button, iconOnly && styles.iconOnly, variant === "plain" && styles.plain, variant === "soft" && styles.soft, size === "xs" && styles.xs, className].filter(Boolean).join(" ")}
     onClick={() => void handleCopy()}
     aria-label={label}
     data-copy-state={state}

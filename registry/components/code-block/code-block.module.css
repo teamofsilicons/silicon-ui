@@ -24,6 +24,13 @@
 .code { display: block; }
 .expand { display: flex; width: 100%; min-height: 44px; align-items: center; justify-content: center; gap: var(--space-related); border: 0; border-top: 1px solid var(--border-subtle); padding: 0 var(--space-inset); background: var(--surface-raised); color: var(--text-secondary); font: inherit; font-size: var(--text-sm); font-weight: var(--weight-medium); cursor: pointer; transition: color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard); }
 .chevron { display: grid; flex: none; place-items: center; color: var(--text-muted); }
+/* header="path": the file's path alone, quiet and mono, with no fill or icon. */
+.pathHeader { display: flex; min-width: 0; align-items: center; border-bottom: 1px solid var(--border-subtle); padding: var(--space-related) var(--space-inset); color: var(--text-muted); font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: var(--text-xs); line-height: var(--leading-body); }
+.pathHeader .filename { color: inherit; }
+/* fade: the block takes its container's height; the source fills what is left and fades out at the foot instead of scrolling. */
+.block[data-fade] { display: flex; height: 100%; flex-direction: column; }
+.block[data-fade] .viewport { flex: 1 1 0; min-height: 0; -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - var(--space-page) * 3), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - var(--space-page) * 3), transparent); }
+.block[data-fade] .pre { overflow: hidden; }
 /* Each role has contrast in both themes; color supports, but never replaces, source text. */
 .comment { color: var(--text-muted); font-style: italic; }
 .string { color: var(--syntax-string); }

@@ -2,7 +2,7 @@
   "name": "copy-button",
   "title": "Copy button",
   "status": "stable",
-  "checkedAt": "2026-11-29T16:56:26.537Z",
+  "checkedAt": "2026-11-29T17:16:44.322Z",
   "scope": "changes since e5d47b89b04bbc89e17f24131c0ddc017e212220",
   "passed": true,
   "checks": [
@@ -61,7 +61,7 @@
       "required": false,
       "ok": false,
       "detail": [
-        "Undocumented: CopyButtonProps.value, CopyButtonProps.label, CopyButtonProps.className, CopyButtonProps.iconOnly, CopyButtonProps.variant, CopyButtonProps.disabled, CopyButtonProps.onCopied"
+        "Undocumented: CopyButtonProps.value, CopyButtonProps.label, CopyButtonProps.className, CopyButtonProps.iconOnly, CopyButtonProps.disabled, CopyButtonProps.onCopied"
       ]
     }
   ]

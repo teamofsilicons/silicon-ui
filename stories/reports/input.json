@@ -2,7 +2,7 @@
   "name": "input",
   "title": "Input",
   "status": "stable",
-  "checkedAt": "2026-11-29T16:56:26.942Z",
+  "checkedAt": "2026-11-29T17:16:44.720Z",
   "scope": "changes since e5d47b89b04bbc89e17f24131c0ddc017e212220",
   "passed": true,
   "checks": [

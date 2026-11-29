@@ -2,7 +2,7 @@
   "name": "dropdown-menu",
   "title": "Dropdown menu",
   "status": "stable",
-  "checkedAt": "2026-11-29T16:56:26.332Z",
+  "checkedAt": "2026-11-29T17:16:44.096Z",
   "scope": "changes since e5d47b89b04bbc89e17f24131c0ddc017e212220",
   "passed": true,
   "checks": [
