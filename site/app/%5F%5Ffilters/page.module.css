@@ -95,3 +95,15 @@
 .roomyMenu .menuHead { padding: 6px 10px 4px; }
 .roomyMenu .menuItem { height: var(--control-height-sm); gap: 10px; padding: 0 10px; }
 .roomyMenu .menuRule { margin: 6px 4px; }
+
+/* ---- 5d · No tick, a weightier chevron ----
+ * The picked value: its row keeps the muted fill and a semibold label, the way List row marks the open row; hover is
+ * about half that fill, so the two never read alike. Nothing is added to the row, so no count moves.
+ * The chevron: 14px, so its V is 7 × 3.5px; its line is 1.25px on screen whatever the size (non-scaling stroke), the
+ * stem of 12px medium text. Centred on the capitals as in 5b. */
+.refined .menuCheck { display: none; }
+.refined .menuItem:hover, .refined .menuItem:focus-visible { background: color-mix(in oklab, var(--surface-muted) 55%, transparent); }
+.refined .menuItem[aria-pressed="true"] { background: var(--surface-muted); }
+.refined .menuItem[aria-pressed="true"] .menuLabel { font-weight: var(--weight-title); }
+.refined .chev { width: 14px; height: 14px; margin-inline-start: 4px; vertical-align: calc(.5cap - 7px); stroke-width: 1.25px; }
+.refined .chev * { vector-effect: non-scaling-stroke; }

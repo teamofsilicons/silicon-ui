@@ -92,9 +92,10 @@ function Clear({ f, min = 2, className }: { f: Filters; min?: number; className?
  * the box's middle), the chevron centred on the caps, the plus's own blank space taken out of the button's start, and
  * more room: 8px between controls, 10px at a chip's ends; `roomyMenu` also gives its menus 32px rows.
  * 5c: 5b's line with 5's menus.
+ * 5d (`refined`): 5c with the picked value marked by its row's fill instead of a check, and a 14px chevron at 1.25px.
  */
-export function QuietLine({ fields, f, roomy, roomyMenu }: { fields: FilterField[]; f: Filters; roomy?: boolean; roomyMenu?: boolean }) {
-  return <div className={[styles.compact, roomy && styles.roomy, roomyMenu && styles.roomyMenu].filter(Boolean).join(" ")} role="group" aria-label="Filters">
+export function QuietLine({ fields, f, roomy, roomyMenu, refined }: { fields: FilterField[]; f: Filters; roomy?: boolean; roomyMenu?: boolean; refined?: boolean }) {
+  return <div className={[styles.compact, roomy && styles.roomy, roomyMenu && styles.roomyMenu, refined && styles.refined].filter(Boolean).join(" ")} role="group" aria-label="Filters">
     <AddFilter fields={fields} f={f} className={roomy ? styles.addR : undefined} />
     {f.filters.map(chip => <ChipMenu key={chip.id} field={fields.find(x => x.id === chip.id)!} f={f}>
       {props => <ChipButton size={24} {...props} className={roomy ? styles.chipR : undefined} aria-label={`${chip.label}: ${chip.value}`}>
