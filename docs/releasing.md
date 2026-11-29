@@ -44,7 +44,15 @@ Apps depend on `^0.x.y`, which accepts patches only below 1.0, so a minor releas
    ```
 
    npm opens the browser to confirm with your passkey. It ends with `+ @teamofsilicons/silicon-ui@<version>`.
-5. Check it is live: `npm view @teamofsilicons/silicon-ui version`.
+5. Check it is live by downloading it, not by reading the version list:
+
+   ```sh
+   npm pack @teamofsilicons/silicon-ui@<version> --dry-run
+   ```
+
+   It lists the files and ends with `total files`. npm lists a new version (and moves `latest` to it) a few minutes
+   before its tarball can be downloaded, and an install in that gap fails with a 404; pnpm then removes the version
+   the app had. So wait for this to pass before telling anyone to upgrade.
 6. Upgrade each app (`pnpm add @teamofsilicons/silicon-ui@^<version>`), run its checks, and look at its screens.
 
 ## Things that have tripped us up
@@ -53,6 +61,9 @@ Apps depend on `^0.x.y`, which accepts patches only below 1.0, so a minor releas
 | --- | --- | --- |
 | `403 … Two-factor authentication … required to publish` | 2FA is off on the npm account | Turn it on at npmjs.com → Account → Two-Factor Authentication |
 | No passkey prompt, still 403 | The terminal's npm login predates 2FA | `npm login --auth-type=web`, then publish again |
+| `E404 … PUT https://registry.npmjs.org/@teamofsilicons%2fsilicon-ui - Not found` on publish | The npm login has expired (npm answers 404, not 401; `npm whoami` fails) | `npm login --auth-type=web`, then publish again |
+| npm packs an older version than the release | The terminal is in another checkout's `dist/package` (each worktree has its own) | `cd` to this checkout's `dist/package` and check `grep '"version"' package.json` before publishing |
 | `Package name too similar to existing package silicon.ui` | npm blocks lookalike unscoped names | The package is scoped: `@teamofsilicons/silicon-ui` |
 | `npm view` shows only `0.0.0-stage` right after publishing | A placeholder npm creates while it processes the upload | Wait a minute and check again |
-| An app cannot resolve a new export | The app still has the previous version | Upgrade the app; `npm view … version` to confirm what is live |
+| An app cannot resolve a new export | The app still has the previous version | Upgrade the app; `npm pack @teamofsilicons/silicon-ui@<version> --dry-run` to confirm what is live |
+| An app's install of a new version fails with 404 and the package is gone from `node_modules` | The install ran after npm listed the version but before its tarball could be downloaded (step 5) | Wait for `npm pack … --dry-run` to pass, then install again |
