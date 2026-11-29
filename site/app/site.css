@@ -217,9 +217,8 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .fd-group + .fd-group { padding-top: var(--step); background: repeating-linear-gradient(to right, var(--border) 0 8px, transparent 8px 13px) top / 100% 1px no-repeat; }
 /* A group stacks: its label, then what it shows across the column's full width. */
 .fd-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); }
-/* A group's label is a small uppercase eyebrow: set smaller and spaced out, since capitals at the h3 size would outweigh
-   the chapter's title. */
-.fd-group > h3 { margin: 0; color: var(--text-secondary); font: var(--caption); font-weight: var(--weight-title); letter-spacing: .06em; text-transform: uppercase; }
+/* A group's label: a quiet caption in normal case, under the chapter's title. */
+.fd-group > h3 { margin: 0; color: var(--text-secondary); font: var(--caption); font-weight: var(--weight-title); letter-spacing: var(--caption-tracking); }
 .fd-group-body { min-width: 0; }
 .fd code { color: var(--foreground); font-size: var(--text-xs); }
 .fd code i, .fd figcaption i { color: var(--text-muted); font-style: normal; }
