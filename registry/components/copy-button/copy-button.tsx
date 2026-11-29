@@ -96,6 +96,7 @@ export function CopyButton({ value, label = "Copy", className, iconOnly = false,
     aria-label={label}
     data-copy-state={state}
     data-shape={shape === "soft" ? undefined : shape}
+    data-icon-only={iconOnly || undefined}
     disabled={disabled}
   >
     <span className={styles.icon} aria-hidden="true">

@@ -289,8 +289,8 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
       </section>
 
       <section id="usage" className="section">
-        {/* As the preview's code: a quiet path header over the code, Copy code as a pill beside the title. */}
-        <div className="section-head"><h2>Usage</h2><CopyButton value={usage} label="Copy code" variant="soft" size="xs" shape="pill" className="stage-action" /></div>
+        {/* As the preview's code: a quiet path header over the code, Copy as a round icon beside the title. */}
+        <div className="section-head"><h2>Usage</h2><Tooltip content="Copy code"><CopyButton value={usage} label="Copy code" iconOnly variant="soft" size="xs" shape="pill" className="stage-action" /></Tooltip></div>
         <CodeBlock code={usage} filename="usage.tsx" language="tsx" header="path" />
       </section>
 
