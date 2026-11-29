@@ -403,3 +403,5 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .stage-toolbar .stage-copy.stage-copy:hover { color: var(--foreground); }
 /* Full screen: the actions sit inside the stage's toolbar, beside Desktop/Phone, not on top of it. */
 .stage-toolbar .stage-toolbar { position: static; }
+/* Full screen keeps the bar's order: Desktop/Phone on the left, Replay and Exit on the right. */
+.stage[data-fullscreen] > .stage-toolbar { left: 10px; right: 10px; justify-content: space-between; }
