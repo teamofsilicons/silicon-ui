@@ -369,3 +369,15 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .controls .events { margin: 0; padding: 0 var(--space-group) var(--space-group); border-top: 0; }
 .controls .events .controls-head { margin: 0 calc(var(--space-group) * -1) var(--space-related); }
 .variant figcaption { font: var(--hint); letter-spacing: var(--hint-tracking); }
+
+/* Trial: the head's spacing, by what belongs together. The name, its line and its tags are one block (4px, 12px);
+   the install command is the head's last line (16px); the preview starts a new part (32px); the bar that drives the
+   stage sits on it (8px), and the props panel under it (8px). */
+.content > .item-title { margin: var(--space-section) 0 var(--space-tight); }
+.content > .item-lede { margin: 0 0 var(--space-group); }
+.content > .tags { margin: 0; }
+.content > .title-row { margin-top: var(--space-section); }
+#preview.section { margin-top: var(--space-page); }
+.view-tabs.view-tabs { gap: var(--space-related); }
+.view-tabs [role="tabpanel"] { margin-top: 0; }
+.controls.controls { margin-top: var(--space-related); }
