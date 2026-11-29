@@ -386,3 +386,18 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .stage-toolbar .stage-icon.stage-icon { box-sizing: border-box; width: 30px; height: 30px; min-height: 0; padding: 0; justify-content: center; border: 1px solid var(--border); border-radius: 50%; corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); }
 .stage-toolbar .stage-icon.stage-icon:hover { background: var(--surface-pressed, var(--surface-muted)); color: var(--foreground); }
 .view-switches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); min-width: 0; }
+
+/* Trial: the code view at the preview's size. Its head is just the path, quiet; Copy code moves to the bar. The source
+   fades out at the foot, and Full screen (as in the preview) shows it all. */
+.code-stage { position: relative; }
+.code-stage > section { min-height: 380px; }
+.code-stage header { min-height: 0; padding: var(--space-related) var(--space-inset); background: transparent; }
+.code-stage header svg, .code-stage header [class*="language"], .code-stage header > button, .code-stage header > [class*="copy"] { display: none; }
+.code-stage header [class*="file"] { color: var(--text-muted); font: var(--hint); font-family: var(--font-mono); }
+.code-stage:not([data-fullscreen]) [class*="viewport"] { height: 340px !important; overflow: hidden; mask-image: linear-gradient(to bottom, #000 calc(100% - 96px), transparent); }
+.code-stage:not([data-fullscreen]) pre { overflow: hidden; }
+.code-stage[data-fullscreen] { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: var(--background); }
+.code-stage[data-fullscreen] > section { min-height: 100%; border: 0; border-radius: 0; }
+.code-stage[data-fullscreen] > .stage-toolbar { position: fixed; top: 10px; right: 10px; z-index: 1; }
+.stage-toolbar .stage-copy.stage-copy { height: 30px; min-height: 0; padding: 0 var(--space-group) 0 var(--space-related); border: 1px solid var(--border); border-radius: 15px; corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); font: var(--caption); }
+.stage-toolbar .stage-copy.stage-copy:hover { color: var(--foreground); }

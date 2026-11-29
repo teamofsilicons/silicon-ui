@@ -8,6 +8,7 @@ import { Badge } from "@/registry/components/badge/badge";
 import { Button } from "@/registry/components/button/button";
 import { Card } from "@/registry/components/card/card";
 import { CodeBlock } from "@/registry/components/code-block/code-block";
+import { CopyButton } from "@/registry/components/copy-button/copy-button";
 import SegmentedControl from "@/registry/components/segmented-control/segmented-control";
 import { Tooltip } from "@/registry/components/tooltip/tooltip";
 import type { Item, NavEntry, PropDoc } from "../lib/catalog";
@@ -197,6 +198,9 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
     <Tooltip content="Replay"><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
     <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
   </div>;
+  // The code view's actions: Copy code (an icon and its words) and the same full screen as the preview's.
+  const fullscreenButton = <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>;
+  const codeActions = file ? <div className="stage-toolbar"><CopyButton value={file.content} label="Copy code" className="stage-copy" />{fullscreenButton}</div> : null;
   // In full screen the stage covers the page, so it carries both.
   const toolbar = <div className="stage-toolbar">{widthSwitch}{actions}</div>;
 
@@ -221,13 +225,17 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
               {tab === "code" && files.length > 1 && <SegmentedControl size="xs" label="File" value={file?.path ?? ""} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} options={files.map(entry => ({ value: entry.path, label: entry.target.split("/").pop() ?? entry.path }))} />}
             </div>
             {tab === "preview" && !fullscreen && actions}
+            {tab === "code" && !fullscreen && codeActions}
           </div>
           {tab === "preview" ? <div>
             <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
               {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
             </Stage>
             {ready && (controls.length > 0 || Object.keys(callbacks).length > 0) && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} events={events} hasCallbacks={Object.keys(callbacks).length > 0} onClearEvents={() => setEvents([])} />}
-          </div> : file ? <CodeBlock key={file.path} code={file.content} filename={file.target} language={file.path.split(".").pop() === "css" ? "css" : "tsx"} /> : null}
+          </div> : file ? <div className="code-stage" data-fullscreen={fullscreen || undefined}>
+            {fullscreen && codeActions}
+            <CodeBlock key={file.path} code={file.content} filename={file.target} language={file.path.split(".").pop() === "css" ? "css" : "tsx"} />
+          </div> : null}
         </div>
       </section>
 
