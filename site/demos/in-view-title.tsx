@@ -14,7 +14,6 @@ const sections: { variant: InViewTitleVariant; text: string; copy: string; lines
 
 export default defineDemo<InViewTitleProps>({
   props: { text: "Silicons that learn your company", variant: "blur" },
-  variants: [],
   Preview: ({ props }) => <div style={title}><InViewTitle {...props} /></div>,
   examples: [
     {

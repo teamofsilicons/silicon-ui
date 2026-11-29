@@ -24,7 +24,6 @@ type AnyProps = Record<string, unknown>;
 type LoadedDemo = Demo<AnyProps>;
 
 const alwaysHidden = new Set(["className", "style", "id", "name", "ref", "key"]);
-const autoVariantNames = ["variant", "tone", "size", "shape", "appearance", "layout"];
 
 class Boundary extends ReactComponent<{ children: ReactNode; resetKey: string }, { error: Error | null; key: string }> {
   state = { error: null as Error | null, key: this.props.resetKey };
@@ -185,13 +184,8 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   // Props read only on mount (defaultValue, defaultOpen) need a fresh mount to show a change.
   const mountKey = `${item.name}:${replay}:${Object.entries(values).filter(([name]) => /^default[A-Z]/.test(name)).map(([, value]) => String(value)).join(",")}`;
 
-  const variantProps = useMemo(() => {
-    if (!ready) return [] as PropDoc[];
-    const wanted = ready.variants ?? (item.kind === "block" ? [] : autoVariantNames);
-    return controls.filter(doc => doc.control?.kind === "enum" && wanted.includes(doc.name));
-  }, [ready, controls, item.kind]);
-
-  const hasExamples = !!ready && (variantProps.length > 0 || (ready.examples?.length ?? 0) > 0);
+  // The props panel tries every variant, size and shape; Examples are only the hand-written ones.
+  const hasExamples = !!ready && (ready.examples?.length ?? 0) > 0;
   const hasApi = item.parts.some(part => part.props.length || part.extends);
   const install = `npx shadcn@latest add ${registryNamespace}/${item.name}`;
   const ownFiles = item.files.filter(file => file.own);
@@ -281,18 +275,6 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
 
       {hasExamples && ready && <section id="examples" className="section">
         <h2>Examples</h2>
-        {variantProps.map(doc => <div key={doc.name} className="example">
-          <h3>{doc.name[0]!.toUpperCase() + doc.name.slice(1)}</h3>
-          <div className="variant-grid">
-            {(doc.control?.kind === "enum" ? doc.control.options : []).map(option => {
-              const value = doc.control?.kind === "enum" && doc.control.numeric ? Number(option) : option;
-              return <figure key={option} className="variant">
-                <Stage layout={layout}><Boundary resetKey={`${item.name}:${doc.name}:${option}`}><Render demo={ready} props={{ ...merged, [doc.name]: value }} /></Boundary></Stage>
-                <figcaption>{option}</figcaption>
-              </figure>;
-            })}
-          </div>
-        </div>)}
         {ready.examples?.map(example => {
           // As in Silicon UI Lab: each example is a short title and its stage; the words are its tip.
           return <div key={example.title} className="example">

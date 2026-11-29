@@ -113,7 +113,6 @@ export function themeSwitchDemo(variant?: ThemeSwitchVariant): Demo<ThemeSwitchP
   return defineDemo<ThemeSwitchProps>({
     props: variant ? { variant } : {},
     hideControls: variant ? ["theme", "variant"] : ["theme"],
-    variants: [],
     Preview: ThemeScene,
     examples: [
       {

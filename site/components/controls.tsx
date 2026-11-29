@@ -10,6 +10,12 @@ import { Select } from "@/registry/components/select/select";
 import { Switch } from "@/registry/components/switch/switch";
 import type { PropDoc } from "../lib/catalog";
 
+/** A prop's name in plain words: `showIcons` reads "Show icons", `aria-label` reads "Aria label". */
+export const propWords = (name: string) => {
+  const words = name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/[-_]+/g, " ").toLowerCase();
+  return words[0]!.toUpperCase() + words.slice(1);
+};
+
 export type ControlValues = Record<string, unknown>;
 
 /** Turns a default written in source (`"md"`, `24`, `false`) into its value; anything else stays unknown. */
@@ -65,8 +71,8 @@ export function Controls({ docs, base, values, onChange, events, hasCallbacks, o
         } else if (control?.kind === "string") {
           input = <Input label={doc.name} placeholder="Default" value={typeof value === "string" ? value : ""} onChange={event => set(doc.name, event.target.value === "" && base[doc.name] === undefined ? undefined : event.target.value)} />;
         }
-        return <div key={doc.name} className="control" data-kind={control?.kind} title={doc.description || undefined}>
-          <span className="control-name" aria-hidden="true">{doc.name}</span>
+        return <div key={doc.name} className="control" data-kind={control?.kind} title={doc.description ? `${doc.name}: ${doc.description}` : doc.name}>
+          <span className="control-name" aria-hidden="true">{propWords(doc.name)}</span>
           <div className="control-value" data-fit={fit || undefined}>{input}</div>
         </div>;
       })}
