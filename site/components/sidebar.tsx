@@ -20,7 +20,8 @@ import type { NavCategory } from "../lib/catalog";
 import { useAppearance, accents } from "../lib/appearance";
 
 const ICON = { size: 16, strokeWidth: 2 } as const;
-const docs = [
+type Doc = { href: string; title: string; icon: ReactNode };
+const siteDocs: Doc[] = [
   { href: "/", title: "Introduction", icon: <BookOpen {...ICON} /> },
   { href: "/foundation", title: "Foundation", icon: <SwatchBook {...ICON} /> },
 ];
@@ -31,13 +32,13 @@ function Glyph() {
 }
 
 /** The wordmark as Accounts and the Apps store draw it: the glyph, then "Team of Silicons" with the product muted. */
-const brand = <Link href="/" className="brand" aria-label="Team of Silicons UI, home">
+const brandOf = (product: string) => <Link href="/" className="brand" aria-label={`Team of Silicons ${product}, home`}>
   <span className="brand-mark"><Glyph /></span>
-  <span className="brand-text" aria-hidden="true">Team of Silicons <b>UI</b></span>
+  <span className="brand-text" aria-hidden="true">Team of Silicons <b>{product}</b></span>
 </Link>;
 
 /** The glyph alone, for the sidebar's rail. */
-const brandMark = <Link href="/" className="brand" aria-label="Team of Silicons UI, home"><span className="brand-mark"><Glyph /></span></Link>;
+const brandMarkOf = (product: string) => <Link href="/" className="brand" aria-label={`Team of Silicons ${product}, home`}><span className="brand-mark"><Glyph /></span></Link>;
 
 type Entry = { href: string; title: string; keywords: string };
 type Section = { title: string; entries: Entry[] };
@@ -51,7 +52,7 @@ function sectionsOf(nav: NavCategory[]): Section[] {
     entries: group.items.map(item => entry(item, group.title, category.title)),
   })));
   const blocks = nav.filter(category => category.kind === "block").flatMap(category => category.groups.flatMap(group => group.items.map(item => entry(item, category.title, "block"))));
-  return [...components, { title: "Blocks", entries: blocks }];
+  return blocks.length ? [...components, { title: "Blocks", entries: blocks }] : components;
 }
 
 /** The search field: filters the list below as you type; Enter opens the first match. "/" or ⌘K focuses it. */
@@ -80,7 +81,7 @@ function Search({ query, onQuery, first, field }: { query: string; onQuery: (que
 }
 
 /** The catalogue as a NavList. Lives inside the shell, so a choice can close the phone menu (Next's Link navigates itself). */
-function SiteNav({ sections, query }: { sections: Section[]; query: string }) {
+function SiteNav({ sections, query, docs }: { sections: Section[]; query: string; docs: Doc[] }) {
   const pathname = usePathname();
   const active = pathname.replace(/\/$/, "") || "/";
   const { closeMenu, place } = useAppShell();
@@ -107,7 +108,7 @@ function SiteNav({ sections, query }: { sections: Section[]; query: string }) {
  * The index: Docs, then Components and Blocks with their counts, each category and group a collapsible NavSection.
  * A search opens every section that has a match.
  */
-function TreeNav({ nav, query }: { nav: NavCategory[]; query: string }) {
+function TreeNav({ nav, query, docs }: { nav: NavCategory[]; query: string; docs: Doc[] }) {
   const pathname = usePathname();
   const active = pathname.replace(/\/$/, "") || "/";
   const { closeMenu, place } = useAppShell();
@@ -186,7 +187,17 @@ function Appearance() {
 }
 
 /** The site's frame: Silicon UI's AppShell, with a search field that filters the catalogue in its sidebar. */
-export function SiteShell({ nav, children }: { nav: NavCategory[]; children: ReactNode }) {
+export function SiteShell({ nav, children, product = "UI", docs = siteDocs, links, storageKey = "silicon-ui-site-sidebar" }: {
+  nav: NavCategory[];
+  children: ReactNode;
+  /** The product after "Team of Silicons" in the wordmark: "UI" for the docs, "Lab" for Silicon UI Lab. */
+  product?: string;
+  /** The rows above the catalogue (Introduction, Foundation). */
+  docs?: Doc[];
+  /** The foot's links; defaults to GitHub, npm and llms.txt. */
+  links?: ReactNode;
+  storageKey?: string;
+}) {
   const [query, setQuery] = useState("");
   const { sidebar } = useAppearance();
   const field = useRef<HTMLInputElement>(null);
@@ -210,20 +221,20 @@ export function SiteShell({ nav, children }: { nav: NavCategory[]; children: Rea
 
   return <AppShell
     className="site-shell"
-    brand={brand}
-    brandMark={brandMark}
+    brand={brandOf(product)}
+    brandMark={brandMarkOf(product)}
     rail
     search={<Search query={query} onQuery={setQuery} first={sections[0]?.entries[0]?.href} field={field} />}
-    nav={sidebar === "tree" ? <TreeNav nav={nav} query={q} /> : <SiteNav sections={sections} query={q} />}
+    nav={sidebar === "tree" ? <TreeNav nav={nav} query={q} docs={docs} /> : <SiteNav sections={sections} query={q} docs={docs} />}
     account={<Appearance />}
-    links={<>
+    links={links ?? <>
       <ButtonLink href="https://github.com/teamofsilicons/silicon-ui" variant="soft" size="xs" target="_blank" rel="noreferrer">GitHub</ButtonLink>
       <ButtonLink href="https://www.npmjs.com/package/@teamofsilicons/silicon-ui" variant="soft" size="xs" target="_blank" rel="noreferrer">npm</ButtonLink>
       <ButtonLink href="/llms.txt" variant="soft" size="xs">llms.txt</ButtonLink>
     </>}
     linksLabel="Elsewhere"
-    sidebarLabel="Silicon UI"
-    storageKey="silicon-ui-site-sidebar"
+    sidebarLabel={`Silicon ${product}`}
+    storageKey={storageKey}
   >
     {children}
   </AppShell>;

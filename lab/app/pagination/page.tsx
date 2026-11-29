@@ -20,7 +20,7 @@ import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Pagination } from "@/registry/components/pagination/pagination";
-import { PageBar } from "@/registry/components/page-bar/page-bar";
+import { LabPage } from "../../components/lab-page";
 import styles from "./page.module.css";
 
 const total = 472, perPage = 20, pageCount = Math.ceil(total / perPage);
@@ -132,14 +132,5 @@ const versions = [
 
 /** Pagination lab: every version side by side. Not linked from the site. */
 export default function PaginationLab() {
-  return <>
-  <PageBar title="Pagination" />
-  <main className={styles.page}>
-    {versions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
-      <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
-      <p>{note}</p>
-      <div className={styles.stage}><View /></div>
-    </section>)}
-  </main>
-  </>;
+  return <LabPage title="Pagination" group="Components" versions={versions} />;
 }

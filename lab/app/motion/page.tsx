@@ -26,7 +26,7 @@ import { Chip, ChipButton, type ChipTone } from "@/registry/components/chip/chip
 import { FilterToolbar, type FilterChip, type FilterField } from "@/registry/components/filter-toolbar/filter-toolbar";
 import { ListRow, ListRowText, SelectableList } from "@/registry/components/list-row/list-row";
 import { TextMorph } from "@/registry/components/text-morph/text-morph";
-import { PageBar } from "@/registry/components/page-bar/page-bar";
+import { LabPage, Stage } from "../../components/lab-page";
 import styles from "./page.module.css";
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
@@ -239,8 +239,8 @@ function Metrics() {
   const week = weeks[index]!;
   return <div className={styles.metrics}>
     <div className={styles.pair}>
-      <div className={styles.side}><span className={styles.sideHead}>Now</span><Metric week={week} /></div>
-      <div className={styles.side}><span className={styles.sideHead}>With motion</span><Metric week={week} moving /></div>
+      <div className={styles.side}><span className={styles.sideHead}>Now</span><Stage><Metric week={week} /></Stage></div>
+      <div className={styles.side}><span className={styles.sideHead}>With motion</span><Stage><Metric week={week} moving /></Stage></div>
     </div>
     <Button size="xs" variant="soft" onClick={() => setIndex(i => (i + 1) % weeks.length)}>Next week</Button>
   </div>;
@@ -250,8 +250,8 @@ function Metrics() {
 
 function Pair({ without, withMotion }: { without: ReactNode; withMotion: ReactNode }) {
   return <div className={styles.pair}>
-    <div className={styles.side}><span className={styles.sideHead}>Now</span><div className={styles.stage}>{without}</div></div>
-    <div className={styles.side}><span className={styles.sideHead}>With motion</span><div className={styles.stage}>{withMotion}</div></div>
+    <div className={styles.side}><span className={styles.sideHead}>Now</span><Stage>{without}</Stage></div>
+    <div className={styles.side}><span className={styles.sideHead}>With motion</span><Stage>{withMotion}</Stage></div>
   </div>;
 }
 
@@ -280,14 +280,10 @@ const sections: { title: string; note: string; body: ReactNode }[] = [
 
 /** Motion lab: each piece now, and with Silicon UI's motion. Not linked from the site. */
 export default function MotionLab() {
-  return <>
-  <PageBar title="Motion" />
-  <main className={styles.page}>
-    {sections.map(s => <section key={s.title} className={styles.section}>
-      <h2>{s.title}</h2>
-      <p>{s.note}</p>
-      {s.body}
-    </section>)}
-  </main>
-  </>;
+  return <LabPage title="Motion" group="Foundation">
+    {sections.map(section => <div key={section.title} className="example">
+      <h3>{section.title}</h3>
+      {section.body}
+    </div>)}
+  </LabPage>;
 }

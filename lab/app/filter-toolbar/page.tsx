@@ -8,7 +8,7 @@ import { ChipButton } from "@/registry/components/chip/chip";
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuSeparator, DropdownMenuTrigger } from "@/registry/components/dropdown-menu/dropdown-menu";
 import FilterToolbar, { FilterMenu, type FilterChip, type FilterField, type FilterOption } from "@/registry/components/filter-toolbar/filter-toolbar";
 import { people } from "@/lib/media";
-import { PageBar } from "@/registry/components/page-bar/page-bar";
+import { LabPage } from "../../components/lab-page";
 import styles from "./page.module.css";
 import { FieldChips, IconChips, OneButton, QuietLine, useCompactFilters } from "./compact";
 
@@ -121,7 +121,7 @@ const compactVersions = [
 ];
 
 const versions = [
-  { n: 1, title: "FilterToolbar, as it now ships", note: "The component from source (version 7).", View: Today },
+  { n: 1, title: "Shipped", note: "The component from source (version 7).", View: Today },
   { n: 2, title: "Workbench's line", note: "Tinted chips; pressing removes.", View: WorkbenchLine },
   { n: 3, title: "Split chip", note: "Value opens a menu; × removes.", View: SplitChip },
   { n: 4, title: "Chip opens a menu", note: "The chip opens its values.", View: MenuChip },
@@ -129,20 +129,5 @@ const versions = [
 
 /** Filter toolbar lab: every version side by side. Not linked from the site. */
 export default function FiltersLab() {
-  return <>
-  <PageBar title="Filter toolbar" />
-  <main className={styles.page}>
-    {versions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
-      <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
-      <p>{note}</p>
-      <div className={styles.stage}><View /></div>
-    </section>)}
-    <h2 className={styles.sub}>Compact</h2>
-    {compactVersions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
-      <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
-      <p>{note}</p>
-      <div className={styles.stage}><View /></div>
-    </section>)}
-  </main>
-  </>;
+  return <LabPage title="Filter toolbar" group="Components" versions={[...versions, ...compactVersions]} />;
 }

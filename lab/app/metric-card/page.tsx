@@ -20,7 +20,7 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import { Chip, type ChipTone } from "@/registry/components/chip/chip";
 import { MetricCard } from "@/registry/components/metric-card/metric-card";
-import { PageBar } from "@/registry/components/page-bar/page-bar";
+import { LabPage } from "../../components/lab-page";
 import styles from "./page.module.css";
 
 type Metric = { label: string; value: number; suffix?: string; prefix?: string; context: string; change?: string; good?: "up" | "down" };
@@ -98,14 +98,5 @@ const versions: { n: number; title: string; note: ReactNode; View: () => ReactNo
 
 /** Metric card lab: every version side by side. Not linked from the site. */
 export default function MetricsLab() {
-  return <>
-  <PageBar title="Metric card" />
-  <main className={styles.page}>
-    {versions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
-      <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
-      <p>{note}</p>
-      <div className={styles.stage}><View /></div>
-    </section>)}
-  </main>
-  </>;
+  return <LabPage title="Metric card" group="Components" versions={versions.map(v => ({ ...v, layout: "fill" as const }))} />;
 }
