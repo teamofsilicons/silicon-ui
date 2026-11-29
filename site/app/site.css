@@ -410,3 +410,8 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .code-stage[data-fullscreen] > .stage-toolbar { position: fixed; top: 10px; left: 10px; right: 10px; justify-content: space-between; }
 .code-stage[data-fullscreen] > section { padding-top: 50px; }
 .stage[data-fullscreen] .stage-canvas { padding-top: calc(50px + var(--space-section)); }
+/* Trial: the preview keeps its size when it shows a phone; the phone fills the stage's height (less a margin) and
+   scrolls inside, instead of growing the stage to 560px. Full screen still gives it its whole height. */
+.stage[data-frame="mobile"]:not([data-fullscreen]) { height: calc(var(--stage-height, 380px) + 2px); }
+.stage[data-frame="mobile"]:not([data-fullscreen]) .stage-canvas { min-height: 0; padding: var(--space-section); overflow: hidden; }
+.stage[data-frame="mobile"]:not([data-fullscreen]) .stage-content.stage-content { min-height: 0; height: 100%; margin-block: 0; overflow: auto; }

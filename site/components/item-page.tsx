@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
+import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 import { Badge } from "@/registry/components/badge/badge";
@@ -59,7 +59,7 @@ function ExampleView({ render }: { render: () => ReactNode }) {
 }
 
 function Stage({ children, layout = "center", minHeight, toolbar, frame = "full", fullscreen = false }: { children: ReactNode; layout?: "center" | "fill"; minHeight?: number; toolbar?: ReactNode; frame?: "full" | "mobile"; fullscreen?: boolean }) {
-  return <div className="stage" data-layout={layout} data-frame={frame} data-fullscreen={fullscreen || undefined} style={minHeight ? { minHeight } : undefined}>
+  return <div className="stage" data-layout={layout} data-frame={frame} data-fullscreen={fullscreen || undefined} style={minHeight ? { minHeight, "--stage-height": `${minHeight}px` } as CSSProperties : undefined}>
     {toolbar}
     <div className="stage-canvas"><div className="stage-content">{children}</div></div>
   </div>;
