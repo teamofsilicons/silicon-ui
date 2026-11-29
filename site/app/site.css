@@ -178,7 +178,7 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .deps dt { color: var(--text-muted); }
 .deps dd { display: flex; flex-wrap: wrap; gap: var(--space-tight); margin: 0; }
 .chip { display: inline-flex; text-decoration: none; }
-.chip:hover > * { background: color-mix(in oklab, var(--tone-neutral-tint), var(--foreground) 6%); }
+.chip:hover > * { background: var(--chip-hover); }
 
 .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-related); }
 .overview-category h3 { color: var(--text-secondary); }

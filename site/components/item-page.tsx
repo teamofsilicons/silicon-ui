@@ -5,6 +5,7 @@ import { Component as ReactComponent, useEffect, useMemo, useRef, useState, type
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 import { Badge } from "@/registry/components/badge/badge";
+import { Chip } from "@/registry/components/chip/chip";
 import { Button } from "@/registry/components/button/button";
 import { Card } from "@/registry/components/card/card";
 import { CodeBlock } from "@/registry/components/code-block/code-block";
@@ -314,9 +315,9 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
         <h2>Dependencies</h2>
         <dl className="deps">
           <dt>npm</dt>
-          <dd>{item.dependencies.length ? item.dependencies.map(name => <a key={name} className="chip" href={`https://www.npmjs.com/package/${name}`} target="_blank" rel="noreferrer"><Badge size="sm">{name}</Badge></a>) : <span className="muted">None</span>}</dd>
+          <dd>{item.dependencies.length ? item.dependencies.map(name => <a key={name} className="chip" href={`https://www.npmjs.com/package/${name}`} target="_blank" rel="noreferrer"><Chip variant="outline">{name}</Chip></a>) : <span className="muted">None</span>}</dd>
           <dt>Registry</dt>
-          <dd>{item.registryDependencies.length ? item.registryDependencies.map(name => <Link key={name} className="chip" href={`/${name}`}><Badge size="sm">{name}</Badge></Link>) : <span className="muted">None</span>}</dd>
+          <dd>{item.registryDependencies.length ? item.registryDependencies.map(name => <Link key={name} className="chip" href={`/${name}`}><Chip variant="outline">{name}</Chip></Link>) : <span className="muted">None</span>}</dd>
         </dl>
       </section>
 
