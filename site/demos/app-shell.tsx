@@ -8,7 +8,6 @@ import { Button } from "@/registry/components/button/button";
 import { ButtonLink } from "@/registry/components/button-link/button-link";
 import type { CommandItem } from "@/registry/components/command-palette/command-palette";
 import { NavItem, NavList, NavSection } from "@/registry/components/nav-list/nav-list";
-import { UserMenu } from "@/registry/components/user-menu/user-menu";
 import { defineDemo } from "../lib/demo";
 
 const sofia = people.find(person => person.id === "sofia-ramirez")!;
@@ -65,16 +64,11 @@ function Frame(props: Partial<AppShellProps>) {
         </NavSection>)}
       </NavSection> : null}
     </NavList>}
-    // Beside the page a menu that opens upward; in the phone menu its rows are listed in place.
-    account={props.rail ? place => <AccountMenu name={user.name} avatarSrc={user.avatarSrc} detail="c:sofia · Northwind" presentation={place === "menu" ? "list" : "menu"}>
+    // The sidebar's account row and its menu, opening upward; in the phone menu its rows are listed in place.
+    account={place => <AccountMenu name={user.name} avatarSrc={user.avatarSrc} detail="c:sofia · Northwind" presentation={place === "menu" ? "list" : "menu"}>
       <AccountMenuItem href="#settings" icon={<Settings {...ICON} />}>Settings</AccountMenuItem>
       <AccountMenuItem icon={<LogOut {...ICON} />}>Sign out</AccountMenuItem>
-    </AccountMenu> : place => place === "sidebar"
-      ? <UserMenu user={user} showName showTheme={false} align="start" onSignOut={() => {}} />
-      : <NavList label="Account">
-          <NavItem href="#settings" icon={<Settings {...ICON} />}>Settings</NavItem>
-          <NavItem onSelect={() => {}} icon={<LogOut {...ICON} />}>Sign out</NavItem>
-        </NavList>}
+    </AccountMenu>}
     links={<>
       <ButtonLink href="#developers" variant="soft" size="xs">Developers</ButtonLink>
       <ButtonLink href="#docs" variant="soft" size="xs">Docs</ButtonLink>
@@ -118,7 +112,9 @@ export default defineDemo<AppShellProps>({
   usage: `<AppShell
   brand={<a href="/">Northwind Console</a>}
   nav={<NavList label="Sections">…</NavList>}
-  account={place => place === "sidebar" ? <ProfileMenu /> : <ProfileList />}
+  account={place => <AccountMenu name="Sofia Ramirez" avatarSrc={photo} presentation={place === "menu" ? "list" : "menu"}>
+    <AccountMenuItem href="/settings">Settings</AccountMenuItem>
+  </AccountMenu>}
   links={<ButtonLink href="https://developers.example.com" variant="soft" size="xs">Developers</ButtonLink>}
   commands={commands}            // ⌘K, and a Search row at the sidebar's head
   onCommand={item => run(item)}
