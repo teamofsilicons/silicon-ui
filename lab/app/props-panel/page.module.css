@@ -32,18 +32,22 @@
 .flagRow { display: flex; flex-wrap: wrap; gap: var(--space-section); padding-top: var(--space-tight); }
 .flagRow .toggle { gap: var(--space-related); }
 
-/* 4: written as code. Values are buttons; a flag that is off is crossed out. */
-.code { position: relative; padding: var(--space-group) var(--space-inset); border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.9; color: var(--text-secondary); }
-.tag { color: var(--foreground); }
-.attr { padding-left: 2ch; }
-.attrName { color: var(--text-secondary); }
-.token { padding: 0 var(--space-hair); border: 0; border-radius: var(--radius-control); background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--accent); font: inherit; cursor: pointer; }
-.token:hover { background: color-mix(in oklab, var(--accent) 20%, transparent); }
-.flag { padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; text-decoration: line-through; cursor: pointer; }
-.flag[data-on] { color: var(--accent); text-decoration: none; }
-.words { min-width: 4ch; padding: 0 var(--space-hair); border: 0; border-radius: var(--radius-control); background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); font: inherit; }
-.words:focus { outline: 2px solid var(--accent); }
-.codeHint { position: absolute; right: var(--space-inset); bottom: var(--space-group); margin: 0; color: var(--text-muted); font: var(--hint); font-family: var(--font-body); letter-spacing: var(--hint-tracking); }
+/* 4: written as code, drawn as the site's code block draws a file. */
+.code { overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface); }
+.codeHead { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); padding: var(--space-tight) var(--space-tight) var(--space-tight) var(--space-inset); border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+.pre { margin: 0; padding: var(--space-comfort); color: var(--foreground); font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace; font-size: var(--text-sm); font-variant-ligatures: none; line-height: 1.7; white-space: pre; }
+.indent { padding-left: 2ch; }
+.tag { color: var(--syntax-type); }
+.prop { color: var(--syntax-property); }
+.punct { color: var(--text-secondary); }
+.string { color: var(--syntax-string); }
+.keyword { color: var(--syntax-keyword); }
+/* A value you can change: the code's own text, a dotted underline under it, a quiet wash on hover. Nothing moves. */
+.value { margin: 0; padding: 0; border: 0; border-radius: 3px; background: none; font: inherit; line-height: inherit; text-decoration: underline dotted color-mix(in oklab, currentColor 55%, transparent); text-decoration-thickness: 1px; text-underline-offset: 4px; cursor: pointer; transition: background-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard); }
+.value:hover, .value[data-state="open"] { background: var(--surface-muted); box-shadow: 0 0 0 2px var(--surface-muted); }
+.value:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.words { field-sizing: content; min-width: 2ch; color: var(--foreground); cursor: text; }
+.words:focus { outline: 0; background: var(--surface-muted); box-shadow: 0 0 0 2px var(--surface-muted); }
 
 /* 5: one row of pills under the stage. */
 .pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-tight); }

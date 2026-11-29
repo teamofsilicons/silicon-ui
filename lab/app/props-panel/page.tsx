@@ -14,6 +14,7 @@ import type { ButtonShape, ButtonSize, ButtonVariant } from "@/registry/componen
 import { DropdownMenuContent, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuTrigger } from "@/registry/components/dropdown-menu/dropdown-menu";
 import { Input } from "@/registry/components/input/input";
 import { Switch } from "@/registry/components/switch/switch";
+import { CopyButton } from "@/registry/components/copy-button/copy-button";
 import { Controls } from "../../../site/components/controls";
 import type { PropDoc } from "../../../site/lib/catalog";
 import { LabPage } from "../../components/lab-page";
@@ -108,9 +109,11 @@ function Pictures() {
 
 /* ─── 4: written as code ─────────────────────────────────────────────────────────────────────────── */
 
+/* The usage snippet as the site's code block draws it, where every value is a control: a string opens a menu, a
+   boolean flips between false and true, and the words are typed in place. A dotted underline marks what changes. */
 function Pick({ name, value, options, onPick }: { name: EnumName; value: string; options: string[]; onPick: (v: string) => void }) {
   return <DropdownMenuRoot>
-    <DropdownMenuTrigger asChild><button type="button" className={s.token}>{`"${value}"`}</button></DropdownMenuTrigger>
+    <DropdownMenuTrigger asChild><button type="button" className={`${s.value} ${s.string}`}>{`"${value}"`}</button></DropdownMenuTrigger>
     <DropdownMenuContent align="start">
       <DropdownMenuRadioGroup value={value} onValueChange={onPick}>{options.map(o => <DropdownMenuRadioItem key={o} value={o}>{optionWords(name, o)}</DropdownMenuRadioItem>)}</DropdownMenuRadioGroup>
     </DropdownMenuContent>
@@ -119,16 +122,19 @@ function Pick({ name, value, options, onPick }: { name: EnumName; value: string;
 
 function AsCode() {
   const b = useButton();
+  const attr = (name: string, value: ReactNode, last = false) => <div key={name} className={s.indent}><span className={s.prop}>{name}</span><span className={s.punct}>=</span>{value}{last && <span className={s.punct}>&gt;</span>}</div>;
+  const usage = `<Button ${enums.map(e => `${e.name}="${b.values[e.name]}"`).join(" ")}${flags.filter(f => b.values[f.name]).map(f => ` ${f.name}`).join("")}>${b.values.children}</Button>`;
   return <div className={s.frame}>
     <Stage>{b.view()}</Stage>
     <div className={s.code}>
-      <div><span className={s.tag}>&lt;Button</span></div>
-      {enums.map(e => <div key={e.name} className={s.attr}><span className={s.attrName}>{e.name}</span>=<Pick name={e.name} value={b.values[e.name]} options={e.options} onPick={v => b.set(e.name, v as never)} /></div>)}
-      {flags.map(f => <div key={f.name} className={s.attr}><button type="button" className={s.flag} data-on={b.values[f.name] || undefined} onClick={() => b.set(f.name, !b.values[f.name])} aria-pressed={b.values[f.name]}>{f.name}</button></div>)}
-      <div><span className={s.tag}>&gt;</span></div>
-      <div className={s.attr}><input className={s.words} aria-label="Label" value={b.values.children} onChange={e => b.set("children", e.target.value)} size={Math.max(4, b.values.children.length)} /></div>
-      <div><span className={s.tag}>&lt;/Button&gt;</span></div>
-      <p className={s.codeHint}>Click a value to change it; click a crossed-out word to turn it on.</p>
+      <header className={s.codeHead}><span>Click an underlined value to change it</span><CopyButton value={usage} label="Copy code" variant="soft" size="xs" shape="pill" /></header>
+      <div className={s.pre} role="group" aria-label="Usage">
+        <div><span className={s.punct}>&lt;</span><span className={s.tag}>Button</span></div>
+        {enums.map(e => attr(e.name, <Pick name={e.name} value={b.values[e.name]} options={e.options} onPick={v => b.set(e.name, v as never)} />))}
+        {flags.map((f, i) => attr(f.name, <><span className={s.punct}>{"{"}</span><button type="button" className={`${s.value} ${s.keyword}`} aria-pressed={b.values[f.name]} aria-label={f.words} onClick={() => b.set(f.name, !b.values[f.name])}>{String(b.values[f.name])}</button><span className={s.punct}>{"}"}</span></>, i === flags.length - 1))}
+        <div className={s.indent}><input className={`${s.value} ${s.words}`} aria-label="Label" value={b.values.children} onChange={e => b.set("children", e.target.value)} /></div>
+        <div><span className={s.punct}>&lt;/</span><span className={s.tag}>Button</span><span className={s.punct}>&gt;</span></div>
+      </div>
     </div>
   </div>;
 }
@@ -161,7 +167,7 @@ const versions = [
   { n: 3, title: "Pick by picture", View: Pictures },
   { n: 4, title: "Written as code", View: AsCode },
   { n: 5, title: "A row of pills", View: Pills },
-].map(v => ({ ...v, layout: "fill" as const }));
+].map(v => ({ ...v, bare: true }));
 
 export default function PropsPanelLab() {
   return <LabPage title="Props panel" group="Pages" versions={versions} />;
