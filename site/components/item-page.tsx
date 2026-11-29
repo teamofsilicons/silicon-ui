@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ErrorInfo, type ReactNode } from "react";
+import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 import { Badge } from "@/registry/components/badge/badge";
@@ -59,7 +59,7 @@ function ExampleView({ render }: { render: () => ReactNode }) {
 }
 
 function Stage({ children, layout = "center", minHeight, toolbar, frame = "full", fullscreen = false }: { children: ReactNode; layout?: "center" | "fill"; minHeight?: number; toolbar?: ReactNode; frame?: "full" | "mobile"; fullscreen?: boolean }) {
-  return <div className="stage" data-layout={layout} data-frame={frame} data-fullscreen={fullscreen || undefined} style={minHeight ? { minHeight, "--stage-height": `${minHeight}px` } as CSSProperties : undefined}>
+  return <div className="stage" data-layout={layout} data-frame={frame} data-fullscreen={fullscreen || undefined} style={minHeight ? { minHeight } : undefined}>
     {toolbar}
     <div className="stage-canvas"><div className="stage-content">{children}</div></div>
   </div>;
@@ -192,6 +192,26 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
     ...(related.length ? [{ id: "related", title: "Related" }] : []),
   ];
 
+  // The preview fills the window under the page's head: from the top of the page box to the end of the stage is one
+  // screen (at least the demo's own minimum), so a phone can be drawn at an iPhone's proportions.
+  const fitRef = useRef<HTMLDivElement>(null);
+  const demoMin = ready?.stage?.minHeight ?? 380;
+  useEffect(() => {
+    const box = fitRef.current;
+    if (!box) return;
+    const fit = () => {
+      let scroller: HTMLElement | null = box.parentElement;
+      while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+      const frame = scroller ? scroller.getBoundingClientRect() : { top: 0, height: window.innerHeight };
+      const top = box.getBoundingClientRect().top - frame.top + (scroller?.scrollTop ?? window.scrollY);
+      const room = (scroller?.clientHeight ?? window.innerHeight) - top - 16;
+      box.style.setProperty("--stage-fit", `${Math.max(demoMin, Math.round(room))}px`);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [demoMin, tab]);
+
   const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
   const widthSwitch = <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />;
   const actions = <div className="stage-toolbar">
@@ -229,9 +249,9 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
             {tab === "code" && !fullscreen && codeActions}
           </div>
           {tab === "preview" ? <div>
-            <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
+            <div className="preview-fit" ref={fitRef}><Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
               {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
-            </Stage>
+            </Stage></div>
             {ready && (controls.length > 0 || Object.keys(callbacks).length > 0) && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} events={events} hasCallbacks={Object.keys(callbacks).length > 0} onClearEvents={() => setEvents([])} />}
           </div> : file ? <div className="code-stage" data-fullscreen={fullscreen || undefined}>
             {fullscreen && <div className="stage-toolbar">{fileSwitch ?? <span />}{codeActions}</div>}
