@@ -59,9 +59,26 @@ function ExampleView({ render }: { render: () => ReactNode }) {
 }
 
 function Stage({ children, layout = "center", minHeight, toolbar, frame = "full", fullscreen = false }: { children: ReactNode; layout?: "center" | "fill"; minHeight?: number; toolbar?: ReactNode; frame?: "full" | "mobile"; fullscreen?: boolean }) {
+  // On Phone the screen is laid out at an iPhone's real size (393 × 852 CSS px) and zoomed to fit the stage, so the
+  // component is drawn at the size it would have on the phone, the screen being the reference.
+  const canvas = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element || frame !== "mobile") return;
+    const fit = () => {
+      const style = getComputedStyle(element);
+      const height = element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 16;
+      const width = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 16;
+      element.style.setProperty("--phone-scale", String(Math.min(1, height / 852, width / 393)));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [frame, fullscreen]);
   return <div className="stage" data-layout={layout} data-frame={frame} data-fullscreen={fullscreen || undefined} style={minHeight ? { minHeight } : undefined}>
     {toolbar}
-    <div className="stage-canvas"><div className="stage-content">{children}</div></div>
+    <div className="stage-canvas" ref={canvas}><div className="stage-content">{children}</div></div>
   </div>;
 }
 

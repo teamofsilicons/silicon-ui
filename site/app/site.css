@@ -410,10 +410,12 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .code-stage[data-fullscreen] > .stage-toolbar { position: fixed; top: 10px; left: 10px; right: 10px; justify-content: space-between; }
 .code-stage[data-fullscreen] > section { padding-top: 50px; }
 .stage[data-fullscreen] .stage-canvas { padding-top: calc(50px + var(--space-section)); }
-/* Trial: the preview is one screen tall (see ItemPage's fit) on Desktop and Phone alike. On Phone it shows an iPhone:
-   the screen at 393 × 852 (iPhone 15's points), its corners continuous like the iPhone's (a 1.4 superellipse, 16% of the width, close to the 55pt screen corner), in a 10px black bezel whose
-   outer corners follow the screen's, with a hairline round it. The content scrolls inside the screen. */
+/* Trial: the preview is one screen tall (see ItemPage's fit) on Desktop and Phone alike. On Phone it shows an iPhone's
+   screen at its real size, 393 × 852 CSS px, zoomed to fit (Stage sets --phone-scale), so a component is drawn at its
+   size on the phone. The screen's corners are continuous, about 55pt as on the iPhone; around it a double hairline
+   (a 6px gap between), not a device bezel. Sizes inside the zoom are divided by it to stay true on screen. */
 .preview-fit > .stage:not([data-fullscreen]) { box-sizing: border-box; height: var(--stage-fit, 380px); }
-.stage[data-frame="mobile"] .stage-canvas.stage-canvas { container-type: size; display: flex; align-items: center; justify-content: center; min-height: 0; padding: var(--space-block); overflow: hidden; }
-.stage[data-frame="mobile"] .stage-content.stage-content { flex: none; box-sizing: border-box; width: auto; max-width: none; height: calc(100cqh - 22px); min-height: 0; aspect-ratio: 393 / 852; margin: 0; border: 0; border-radius: 16% / 7.38%; corner-shape: superellipse(1.4); overflow: auto; box-shadow: 0 0 0 10px #111, 0 0 0 11px var(--border-strong); }
+.stage[data-frame="mobile"] .stage-canvas.stage-canvas { display: flex; align-items: center; justify-content: center; min-height: 0; padding: var(--space-block); overflow: hidden; }
+.stage[data-frame="mobile"] .stage-content.stage-content { --k: var(--phone-scale, .5); flex: none; box-sizing: border-box; width: 393px; max-width: none; height: 852px; min-height: 0; margin: 0; padding: 0; zoom: var(--k); border: 0; border-radius: 62px; corner-shape: superellipse(1.4); overflow: auto; background: var(--background); box-shadow: 0 0 0 calc(1px / var(--k)) var(--border-strong), 0 0 0 calc(7px / var(--k)) var(--surface), 0 0 0 calc(8px / var(--k)) var(--border-strong); }
+.stage[data-frame="mobile"][data-layout="center"] .stage-content.stage-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .stage[data-fullscreen][data-frame="mobile"] .stage-canvas.stage-canvas { padding-top: calc(50px + var(--space-section)); }
