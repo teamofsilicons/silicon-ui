@@ -142,21 +142,19 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .code-view { display: grid; gap: var(--space-related); }
 .code-view pre { max-height: 640px; }
 
-/* Installation's steps: a number in a small ring, a hairline down to the next, and each step's title and content in one
-   column beside it, so commands and files line up with the words above them. */
+/* Installation's steps: a number in a small ring and each step's title and content in one column beside it, so commands and files line up with the words above them. */
 .steps { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: step; }
 .steps > li { position: relative; display: grid; gap: var(--space-related); padding: 0 0 var(--space-section) calc(24px + var(--space-group)); counter-increment: step; }
 .steps > li:last-child { padding-bottom: 0; }
 .steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--background); color: var(--text-secondary); font: var(--hint); font-variant-numeric: tabular-nums; }
-.steps > li:not(:last-child)::after { content: ""; position: absolute; top: calc(24px + var(--space-tight)); bottom: var(--space-tight); left: 11.5px; width: 1px; background: var(--border); }
 .steps > li > p { display: flex; align-items: center; min-height: 24px; margin: 0; }
-/* The files to copy: one box of paths, each folder quiet and the file's name in full; shared files under a note. */
+/* The files to copy: one box of paths, each folder quiet and the file's name in full; shared files under a note, set apart by space. */
 .file-list { display: grid; gap: var(--space-related); padding: var(--space-group); border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
 .file-list ul { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--text-xs); }
 .file-list li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); }
 .file-list ul + p + ul li { color: var(--text-secondary); }
 .file-dir { color: var(--text-muted); }
-.file-list p { margin: var(--space-tight) 0 0; padding-top: var(--space-related); border-top: 1px dashed var(--border); color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+.file-list p { margin: var(--space-related) 0 0; color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-container); }
 .api-table { width: 100%; border-collapse: collapse; }
