@@ -177,8 +177,8 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .deps { display: grid; grid-template-columns: 90px 1fr; gap: var(--space-related) var(--space-inset); margin: 0; }
 .deps dt { color: var(--text-muted); }
 .deps dd { display: flex; flex-wrap: wrap; gap: var(--space-tight); margin: 0; }
-.chip { padding: var(--space-hair) var(--space-related); border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; font-family: var(--font-mono); font-size: var(--text-xs); text-decoration: none; }
-.chip:hover { border-color: var(--border-strong); }
+.chip { display: inline-flex; text-decoration: none; }
+.chip:hover > * { background: color-mix(in oklab, var(--tone-neutral-tint), var(--foreground) 6%); }
 
 .related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-related); }
 .overview-category h3 { color: var(--text-secondary); }
@@ -320,7 +320,6 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 
 .related-link { display: block; text-decoration: none; color: inherit; }
 .related-link > * { height: 100%; }
-.chip { text-decoration: none; }
 
 .command code { min-width: 0; }
 .steps > li, .file-list li { min-width: 0; }
