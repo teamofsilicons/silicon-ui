@@ -2,6 +2,13 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-29, 0.8.1
+
+### Added
+
+- **[List row](https://ui.teamofsilicons.com/list-row) (experimental, Anil).** A two-line row you pick one of, as in a mail inbox, designed in Silicon Workbench's Inbox. `SelectableList` holds the rows, 4px around and between them, and scrolls once its parent gives it a height. Each `ListRow` is one button: a first line (`meta`, any nodes such as chips and a sender, with `end` for the age in muted caption type), then the message, two lines at most. `selected` gives the row the muted fill and `aria-current`; hover is about half that fill. `unread` sets the message, the `ListRowText` and the end in semibold full-strength type and says "Unread." first to screen readers; read rows have their message in secondary text. `ListRowText` is the one item in the first line that takes the room left and ends in "…". The keyboard ring is drawn inside the row. To use it, opt in with `siliconUi({ allowExperimental: ["list-row"] })`.
+- **[Button](https://ui.teamofsilicons.com/button)'s `muted` (experimental, Anil).** On a `soft` or `secondary` button, the label rests in secondary text and comes to full strength on hover, press and keyboard focus, as `ghost` labels already do. Size, weight, fill and the disabled look are unchanged, and icons follow the label. For a bar of actions beside text, such as Silicon Workbench's triage bar, where full-strength labels outweighed the report. Like `soft` and `xs`, it needs `"button"` in `siliconUi({ allowExperimental })`.
+
 ## 2026-11-28, 0.8.0
 
 ### Fixed

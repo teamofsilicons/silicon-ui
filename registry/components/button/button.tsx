@@ -20,6 +20,12 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
   size?: ButtonSize;
   /** Shows a spinner in place of the label and sets aria-busy, keeping the button's width. */
   loading?: boolean;
+  /**
+   * A quieter label for `soft` and `secondary` (experimental): it rests in secondary text and turns full strength on
+   * hover, press and keyboard focus, like `ghost` already does. Size, weight, fill and the disabled look are unchanged;
+   * icons follow the label's colour. For a bar of actions beside text, where a full-strength label would outweigh it.
+   */
+  muted?: boolean;
 }
 
 /** Icon buttons press a little deeper, wide buttons a little less, so every size reads as the same push. */
@@ -84,7 +90,7 @@ function LabelPhase({ children, icon, reduced, ref }: { children: ReactNode; ico
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { className, variant = "primary", size = "md", loading = false, disabled, children, onClick, ...props },
+  { className, variant = "primary", size = "md", loading = false, muted = false, disabled, children, onClick, ...props },
   ref,
 ) {
   const reduceMotion = useReducedMotion() ?? false;
@@ -112,6 +118,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       className={classes}
       data-variant={variant}
       data-icon-only={iconOnly || undefined}
+      data-muted={muted || undefined}
       disabled={disabled}
       aria-busy={loading || undefined}
       custom={buttonRef}
