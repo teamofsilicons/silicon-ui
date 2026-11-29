@@ -193,13 +193,14 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   </div>;
 
   return <>
-    <PageBar title={item.title} trail={[item.kind === "block" ? "Blocks" : "Components", item.category, ...(item.group ? [item.group] : [])]} />
+    <PageBar heading={false} title={item.title} trail={[item.kind === "block" ? "Blocks" : "Components", item.category, ...(item.group ? [item.group] : [])]} />
     <div className="page">
     <article className="content">
+      <h1 className="item-title">{item.title}</h1>
       <p className="lede">{item.description}</p>
+      {item.tags.length > 0 && <div className="tags">{item.tags.map(tag => <Badge key={tag} size="sm">{tag[0]!.toUpperCase() + tag.slice(1)}</Badge>)}</div>}
       <div className="title-row">
         <CopyCommand command={install} />
-        {item.tags.length > 0 && <div className="tags">{item.tags.map(tag => <Badge key={tag} size="sm">{tag}</Badge>)}</div>}
       </div>
 
       <section id="preview" className="section">

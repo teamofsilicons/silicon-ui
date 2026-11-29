@@ -340,3 +340,6 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .variant:focus-within, .variant:has([data-state="open"], [aria-expanded="true"]) { z-index: 1; }
 .example .stage { min-height: 120px; }
 .example .stage-canvas { padding: var(--space-section) var(--space-inset); }
+/* The component's name heads the body, then its description, then its tags. */
+.item-title { margin: 0 0 var(--space-related); font: var(--h1); letter-spacing: var(--h1-tracking); }
+.content > .tags { margin: calc(var(--space-related) - var(--space-comfort)) 0 var(--space-comfort); }
