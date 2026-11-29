@@ -27,6 +27,8 @@
 }
 
 .fallback { animation: avatar-fallback-in var(--duration-standard) var(--ease-enter) both; }
+/* Optical centring: the initials are trimmed to the capitals and the baseline, so the circle centres them exactly. */
+.initials { text-box: trim-both cap alphabetic; }
 
 /* Initials below the smallest type step, so two letters fit 20px. */
 .xs { width: 20px; height: 20px; font-size: calc(var(--text-xs) * .8); }

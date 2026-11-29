@@ -49,3 +49,7 @@
   .item { transition: none; }
   .menu, .menu[data-state="closed"] { transform: none; transition: opacity var(--duration-instant) linear; }
 }
+
+/* Optical centring: words in their own box, trimmed to the capitals and the baseline, so a centred control centres its
+   capitals (and any icon beside them) whatever the font's ascent and descent. */
+.words { text-box: trim-both cap alphabetic; }

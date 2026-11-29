@@ -236,7 +236,7 @@ function Count({ value, reduced }: { value: number; reduced: boolean }) {
   const [last, setLast] = useState(value);
   const [dir, setDir] = useState(1);
   if (value !== last) { setDir(value > last ? 1 : -1); setLast(value); }
-  return <span className={styles.count}>
+  return <span className={`${styles.count} ${styles.words}`}>
     <AnimatePresence mode="popLayout" initial={false} custom={dir}>
       <motion.span key={value} custom={dir} variants={reduced ? rollReduced : roll} initial="hidden" animate="shown" exit="gone"
         transition={reduced ? { duration: 0 } : motionTokens.spring.snappy}>{value}</motion.span>
@@ -484,7 +484,7 @@ export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(functio
                         aria-label={t.reactionCount(reaction.emoji, reaction.users.length, pressed)} onClick={() => react(comment.id, reaction.emoji)}
                         initial={reduced ? { opacity: 0 } : { opacity: 0, scale: .7 }} animate={{ opacity: 1, scale: 1 }} exit={reduced ? { opacity: 0 } : { opacity: 0, scale: .7 }}
                         transition={reduced ? { duration: 0 } : motionTokens.spring.snappy}>
-                        <span aria-hidden="true">{reaction.emoji}</span><Count value={reaction.users.length} reduced={reduced} />
+                        <span className={styles.words} aria-hidden="true">{reaction.emoji}</span><Count value={reaction.users.length} reduced={reduced} />
                       </motion.button>;
                     })}
                   </AnimatePresence>
@@ -495,8 +495,8 @@ export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(functio
                     ? <motion.div key="confirm" className={styles.actions} data-open="" initial={reduced ? { opacity: 0 } : { opacity: 0, x: 6 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, transition: { duration: reduced ? 0 : motionTokens.duration.instant, ease: standard } }} transition={{ duration: reduced ? 0 : motionTokens.duration.fast, ease: enter }}
                       onKeyDown={event => { if (event.key === "Escape") { event.stopPropagation(); setUi(current => ({ ...current, confirming: null })); } }}>
                       <span className={styles.prompt}>{t.deleteConfirm}</span>
-                      <button type="button" className={styles.action} onClick={() => setUi(current => ({ ...current, confirming: null }))}>{t.cancel}</button>
-                      <button type="button" className={styles.action} data-tone="danger" autoFocus onClick={() => remove(comment.id)}>{t.delete}</button>
+                      <button type="button" className={styles.action} onClick={() => setUi(current => ({ ...current, confirming: null }))}><span className={styles.words}>{t.cancel}</span></button>
+                      <button type="button" className={styles.action} data-tone="danger" autoFocus onClick={() => remove(comment.id)}><span className={styles.words}>{t.delete}</span></button>
                     </motion.div>
                     : picking
                     ? <motion.div key="picker" role="group" aria-label={t.reactions} className={styles.actions} data-open=""
@@ -511,9 +511,9 @@ export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(functio
                       <button type="button" className={styles.iconAction} aria-label={t.addReaction} onClick={() => setUi(current => ({ ...current, picker: comment.id, confirming: null }))}>
                         <SmilePlus size={15} strokeWidth={1.75} aria-hidden="true" />
                       </button>
-                      <button type="button" className={styles.action} onClick={() => { setReplyTo({ id: comment.id, name: comment.author.name }); setFocusKey(key => key + 1); }}>{t.reply}</button>
-                      {mine && <button type="button" className={styles.action} onClick={() => setUi(current => ({ ...current, editing: comment.id, confirming: null, picker: null }))}>{t.edit}</button>}
-                      {mine && <button type="button" className={styles.action} onClick={() => setUi(current => ({ ...current, confirming: comment.id, editing: null, picker: null }))}>{t.delete}</button>}
+                      <button type="button" className={styles.action} onClick={() => { setReplyTo({ id: comment.id, name: comment.author.name }); setFocusKey(key => key + 1); }}><span className={styles.words}>{t.reply}</span></button>
+                      {mine && <button type="button" className={styles.action} onClick={() => setUi(current => ({ ...current, editing: comment.id, confirming: null, picker: null }))}><span className={styles.words}>{t.edit}</span></button>}
+                      {mine && <button type="button" className={styles.action} onClick={() => setUi(current => ({ ...current, confirming: comment.id, editing: null, picker: null }))}><span className={styles.words}>{t.delete}</span></button>}
                     </motion.div>}
                 </AnimatePresence>
               </div>
@@ -527,7 +527,7 @@ export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(functio
             <motion.span className={styles.toggleIcon} initial={false} animate={{ rotate: collapsed ? 0 : 90 }} transition={reduced ? { duration: 0 } : motionTokens.spring.snappy} aria-hidden="true">
               <ChevronRight size={13} strokeWidth={1.75} />
             </motion.span>
-            {collapsed ? t.showReplies(countTree(replies)) : t.hideReplies}
+            <span className={styles.words}>{collapsed ? t.showReplies(countTree(replies)) : t.hideReplies}</span>
             {collapsed && <span className={styles.stack} aria-hidden="true">{[...authorsOf(replies).values()].slice(0, 3).map(author => <Avatar key={author.id} author={author} size={18} />)}</span>}
           </button>}
         </div>
@@ -556,7 +556,7 @@ export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(functio
               <span className={styles.resolvedMeta}>{t.commentCount(total)} · {t.peopleCount(participants.length)}</span>
             </span>
             <span className={styles.stack} aria-hidden="true">{participants.slice(0, 3).map(author => <Avatar key={author.id} author={author} size={22} />)}</span>
-            <button type="button" className={styles.reopen} data-reopen onClick={() => setResolved(false)}><RotateCcw size={14} strokeWidth={1.75} aria-hidden="true" />{t.reopen}</button>
+            <button type="button" className={styles.reopen} data-reopen onClick={() => setResolved(false)}><RotateCcw size={14} strokeWidth={1.75} aria-hidden="true" /><span className={styles.words}>{t.reopen}</span></button>
           </motion.div>
           : <motion.div key="thread" className={styles.thread} {...face}>
             <header className={styles.header}>
@@ -564,7 +564,7 @@ export const CommentThread = forwardRef<HTMLElement, CommentThreadProps>(functio
                 {title && <h3 className={styles.title}>{title}</h3>}
                 <span className={styles.subtitle}>{t.commentCount(total)}</span>
               </div>
-              <button type="button" className={styles.resolve} data-resolve disabled={!total} onClick={() => setResolved(true)}><Check size={15} strokeWidth={1.75} aria-hidden="true" />{t.resolve}</button>
+              <button type="button" className={styles.resolve} data-resolve disabled={!total} onClick={() => setResolved(true)}><Check size={15} strokeWidth={1.75} aria-hidden="true" /><span className={styles.words}>{t.resolve}</span></button>
             </header>
 
             {list.length > 0

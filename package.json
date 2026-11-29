@@ -35,6 +35,7 @@
     "check:component": "node scripts/check-component.mjs",
     "check:experimental": "node scripts/check-experimental.mjs",
     "audit:focus": "node scripts/audit-focus.mjs",
+    "audit:centring": "node scripts/audit-centring.mjs",
     "lab:dev": "next dev lab --port 3135",
     "lab:build": "next build lab"
   },

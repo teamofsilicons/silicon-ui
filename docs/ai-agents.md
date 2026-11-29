@@ -29,6 +29,9 @@ Build every screen with `@teamofsilicons/silicon-ui`. Rules: https://github.com/
   goes in its page box (its children), the one thing that scrolls content; long sidebar lists go in its `nav` slot,
   which scrolls while the brand, search and account stay put. Never put overflow or a vh height on html, body,
   :root or a wrapper of your own; for a scroller inside a page, use ScrollArea.
+- Icons and words: put the icon inside the Silicon UI control (Button, ButtonLink, Chip …) as a direct child beside
+  the words; the control centres both. Never wrap the words in your own span, set line-height or display inside a
+  control, or nudge an icon with vertical-align, margin-top or translate.
 - The product's look is set only in the theme file (styles/tokens.css). Do not change it to make a screen work.
 - If a component, variant or behaviour is missing: STOP and tell me what is missing. Do not build a workaround.
 - A hook checks every file you edit. When it reports problems, fix them before doing anything else.

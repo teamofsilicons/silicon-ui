@@ -6,6 +6,8 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Added
 
+- **`npm run audit:centring`.** Opens every page of the docs site and measures each one-line control (buttons, links styled as buttons, tabs, segments, menu rows, chips, badges): the middle of its capitals against the control's middle, and each icon against the capitals. It fails anything more than half a pixel off. It passes on every page.
+- **`silicon-ui-check` flags a hand nudge.** `vertical-align` by a plain length (`-2px`, `-.125em`) fails, with a pointer to the rule: put the icon in the control beside the words and let it centre them ([rules.md](docs/rules.md), "Icons and words").
 - **[Segmented control](https://ui.teamofsilicons.com/segmented-control)'s options take an `icon` (Anil).** Drawn before the label, 14px at `xs` and 16px at `sm`, in the label's colour, as in the docs site's Preview/Code and Desktop/Phone switches.
 
 ### Changed
@@ -14,6 +16,7 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Fixed
 
+- **Words and icons sit on the middle of every control (Anil).** At 12px, words laid out on a line of text sat up to 0.8px above a control's middle (1.4px in Badge), and icons beside them followed. Words are now trimmed to the capitals' top and the baseline (`text-box: trim-both cap alphabetic`) and centred with flex in [Button](https://ui.teamofsilicons.com/button) (plain-text children, fragments included, are wrapped for you), [Button link](https://ui.teamofsilicons.com/button-link), [Badge](https://ui.teamofsilicons.com/badge), [Avatar](https://ui.teamofsilicons.com/avatar)'s initials, [Split button](https://ui.teamofsilicons.com/split-button), [Multi-select](https://ui.teamofsilicons.com/multi-select)'s chips, [Money input](https://ui.teamofsilicons.com/money-input)'s quick-add chips, [Pagination](https://ui.teamofsilicons.com/pagination), [Comment thread](https://ui.teamofsilicons.com/comment-thread)'s actions and reactions, and [Code block](https://ui.teamofsilicons.com/code-block)'s expand row; [Chip group](https://ui.teamofsilicons.com/chip-group)'s tick is centred on its chip. Sizes are unchanged.
 - **[Chip](https://ui.teamofsilicons.com/chip)'s words sit on its middle at 28 and 32px.** They sat 0.4px low; the words are now trimmed to the capitals and the baseline, as in Segmented control, with room kept for descenders inside the clip. Measured across the docs: Button, Tabs and menu rows were already within 0.12px, so they are unchanged.
 - **[Segmented control](https://ui.teamofsilicons.com/segmented-control)'s words sit on the option's middle.** They sat 1.5px above it (the label sat on the line's baseline, which keeps room for descenders). The words are now trimmed to the capitals' top and the baseline (`text-box: trim-both cap alphabetic`) and centred with flex, so the capitals and an icon beside them are centred exactly. Heights are unchanged.
 - **[Account menu](https://ui.teamofsilicons.com/account-menu)'s list fills its container.** With `presentation="list"` inside a flex box (a sidebar's foot, a sheet laid out in a row), the rows shrank to their longest name and left a gap at the end; the list now takes the container's whole width, so the current row's fill and the separator reach its edge.

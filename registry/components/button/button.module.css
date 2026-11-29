@@ -11,6 +11,9 @@
 .labelContent { display: inline-flex; flex: none; align-items: center; }
 .labelPhase { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-related); white-space: nowrap; }
 .labelPhase svg { flex: none; }
+/* Optical centring: the words are trimmed to the capitals' top and the baseline, so the button centres its capitals
+   (and the icons beside them) whatever the font's ascent and descent. */
+.text { text-box: trim-both cap alphabetic; }
 .primary { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); }
 .secondary { color: var(--foreground); background: var(--surface); border-color: var(--border); }
 .ghost { color: var(--text-secondary); background: transparent; border-color: transparent; }

@@ -10,6 +10,9 @@
 .swapStack { display: grid; min-width: 0; }
 .swapText { display: block; overflow: hidden; text-overflow: ellipsis; }
 .reserve { visibility: hidden; }
+/* Optical centring: the words are trimmed to the capitals and the baseline, so the row centres them beside the chevron;
+   the padding and negative margin keep descenders inside the clip without moving anything. */
+.swapText, .reserve { text-box: trim-both cap alphabetic; padding-block: .35em; margin-block: -.35em; }
 .sizer { position: absolute; top: 0; left: 0; white-space: nowrap; visibility: hidden; pointer-events: none; }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .language { flex: none; color: var(--text-muted); font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: var(--text-xs); font-weight: var(--weight-regular); }
