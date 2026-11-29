@@ -383,7 +383,7 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .controls.controls { margin-top: var(--space-related); }
 
 /* Trial: Replay and Full screen sit in circles the segmented control's height, on its track and hairline. */
-.stage-toolbar .stage-icon.stage-icon { --bar-height: calc(var(--control-height-sm) + var(--space-hair) * 2 + 2px); box-sizing: border-box; width: var(--bar-height); height: var(--bar-height); min-height: 0; padding: 0; justify-content: center; border: 1px solid var(--border); border-radius: 50%; corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); }
+.stage-toolbar .stage-icon.stage-icon { --bar-height: calc(var(--control-height-xs) + var(--space-hair) * 2 + 2px); box-sizing: border-box; width: var(--bar-height); height: var(--bar-height); min-height: 0; padding: 0; justify-content: center; border: 1px solid var(--border); border-radius: 50%; corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); }
 .stage-toolbar .stage-icon.stage-icon:hover { background: var(--surface-pressed, var(--surface-muted)); color: var(--foreground); }
 .view-switches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); min-width: 0; }
 
@@ -399,7 +399,7 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .code-stage[data-fullscreen] { position: fixed; inset: 0; z-index: 1000; overflow: auto; background: var(--background); }
 .code-stage[data-fullscreen] > section { min-height: 100%; border: 0; border-radius: 0; }
 .code-stage[data-fullscreen] > .stage-toolbar { position: fixed; top: 10px; right: 10px; z-index: 1; }
-.stage-toolbar .stage-copy.stage-copy { height: calc(var(--control-height-sm) + var(--space-hair) * 2 + 2px); min-height: 0; padding: 0 var(--space-inset) 0 var(--space-group); border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); font: var(--label); }
+.stage-toolbar .stage-copy.stage-copy { height: calc(var(--control-height-xs) + var(--space-hair) * 2 + 2px); min-height: 0; padding: 0 var(--space-group) 0 var(--space-related); border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); font: var(--caption); }
 .stage-toolbar .stage-copy.stage-copy:hover { color: var(--foreground); }
 /* Full screen: the actions sit inside the stage's toolbar, beside Desktop/Phone, not on top of it. */
 .stage-toolbar .stage-toolbar { position: static; }
