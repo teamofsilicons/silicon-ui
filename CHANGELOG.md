@@ -10,6 +10,7 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Fixed
 
+- **[Account menu](https://ui.teamofsilicons.com/account-menu)'s list fills its container.** With `presentation="list"` inside a flex box (a sidebar's foot, a sheet laid out in a row), the rows shrank to their longest name and left a gap at the end; the list now takes the container's whole width, so the current row's fill and the separator reach its edge.
 - **The rail's tip beside a flyout's icon.** Hovering or focusing a section's icon in [App shell](https://ui.teamofsilicons.com/app-shell)'s rail (Components, Blocks) showed its name in the top-left corner of the window, over the brand: the button named itself as the flyout's anchor, which replaced the tip's. It now carries both names, so the tip sits beside the icon like every other row's.
 
 ## 2026-11-29, 0.9.0

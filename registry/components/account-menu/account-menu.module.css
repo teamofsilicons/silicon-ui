@@ -54,7 +54,7 @@
 .label { padding: var(--space-tight) var(--space-related) 0; color: var(--text-muted); font: var(--caption); letter-spacing: var(--caption-tracking); }
 
 /* presentation="list": the rows in place, the current one marked as NavList marks its page. */
-.list { display: grid; gap: var(--space-hair); font-family: var(--font-body); letter-spacing: var(--tracking-body); }
+.list { display: grid; inline-size: 100%; gap: var(--space-hair); font-family: var(--font-body); letter-spacing: var(--tracking-body); }
 .list .item { border-radius: var(--radius-control); }
 .list .item[aria-current="true"] { background: var(--surface-pressed); }
 
