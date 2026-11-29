@@ -20,7 +20,7 @@ export function LabPage({ title, group, versions, children }: { title: string; g
     <div className="page">
       <article className="content">
         {versions?.map(({ n, title, View, layout, production }) => <div key={n} className="example">
-          <h3 className="lab-title">{n} · {title}{production && <Chip size={20} tone="green">In production</Chip>}</h3>
+          <h3 className="lab-title">{n} · {title}{production && <Chip size={20} tone="green">In Production</Chip>}</h3>
           <Stage layout={layout}><View /></Stage>
         </div>)}
         {children}

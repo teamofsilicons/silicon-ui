@@ -8,5 +8,5 @@
 .example .stage[data-layout="fill"] .stage-canvas.stage-canvas { padding: var(--space-inset); }
 .example .stage[data-layout="fill"] .stage-content { background: transparent; }
 
-/* A version's title, with "In production" beside it when it is the component as it ships. */
+/* A version's title, with "In Production" beside it when it is the component as it ships. */
 .lab-title { display: flex; align-items: center; gap: var(--space-related); }
