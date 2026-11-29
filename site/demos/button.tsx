@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, ChevronLeft, ChevronRight, Copy, Ellipsis, FileText, Plus, Search, Upload } from "lucide-react";
+import { ArrowRight, Ban, ChevronDown, ChevronLeft, ChevronRight, Copy, Ellipsis, FileText, Link, MailOpen, Plus, Search, Upload, X } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { Button } from "@/registry/components/button/button";
@@ -18,6 +18,17 @@ export default defineDemo({
         <Button variant="soft" size="sm" aria-label="Next"><ChevronRight size={16} aria-hidden="true" /></Button>
         <Button variant="soft" size="xs" aria-label="Add a page"><Plus aria-hidden="true" /></Button>
         <Button variant="soft" size="sm" disabled>Disabled</Button>
+      </div>,
+    },
+    {
+      title: "Muted labels, for a bar beside text (experimental)",
+      description: "muted on a soft or secondary button rests its label in secondary text and brings it to full strength on hover, press and focus, as ghost buttons already do; size, weight and fill stay. Here a triage bar floats over a report, so its labels sit back from the report's words.",
+      render: () => <div role="toolbar" aria-label="Triage" style={{ display: "flex", alignItems: "center", gap: "var(--space-tight)", padding: "var(--space-tight)", borderRadius: "calc(var(--radius-control) + var(--space-tight))", cornerShape: "var(--corner-shape)", background: "var(--surface-raised)", boxShadow: "var(--shadow-floating)" } as CSSProperties}>
+        <Button variant="soft" size="xs" muted><Plus aria-hidden="true" /> New item</Button>
+        <Button variant="soft" size="xs" muted><Link aria-hidden="true" /> Link to WB-2</Button>
+        <Button variant="ghost" size="xs" aria-label="Close"><X aria-hidden="true" /></Button>
+        <Button variant="ghost" size="xs" aria-label="Spam"><Ban aria-hidden="true" /></Button>
+        <Button variant="ghost" size="xs" aria-label="Mark as unread"><MailOpen aria-hidden="true" /></Button>
       </div>,
     },
     {

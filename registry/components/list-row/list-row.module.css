@@ -1,0 +1,87 @@
+/*
+ * SelectableList and ListRow (designed in Silicon Workbench's Inbox).
+ *
+ * - The list: 4px (--space-tight) around and between rows, so the picked and hovered fills never touch. It scrolls on
+ *   its own once its parent gives it a height.
+ * - A row: two lines 8px apart (--space-related), 12px above and below (--space-group) and 16px at the sides
+ *   (--space-inset). One column that never grows past the list, so a long sender ends in "…" instead of widening it.
+ * - Picked is the muted fill; hover is about half of it, so the two never read alike. The keyboard ring is drawn
+ *   inside, so the list's clipping never cuts it.
+ */
+.list {
+  display: grid;
+  align-content: start;
+  gap: var(--space-tight);
+  min-height: 0;
+  max-height: 100%;
+  margin: 0;
+  padding: var(--space-tight);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.item { display: block; min-width: 0; }
+
+.row {
+  --focus-outline-offset: -2px;
+  display: grid;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-related);
+  width: 100%;
+  margin: 0;
+  padding: var(--space-group) var(--space-inset);
+  border: 0;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
+  background: transparent;
+  color: var(--foreground);
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+@media (hover: hover) and (pointer: fine) {
+  .row:hover { background: color-mix(in oklab, var(--surface-muted) 55%, transparent); }
+}
+.row[aria-current="true"] { background: var(--surface-muted); }
+
+.meta {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-related);
+  font: var(--small);
+  letter-spacing: var(--small-tracking);
+}
+
+/* The one item that takes the room left before the end, and truncates there: its words end in "…", and a shrinking
+   chip inside (Chip's shrink) ends its own words. */
+.text { display: flex; min-width: 0; overflow: hidden; }
+.words { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.end {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+  font: var(--caption);
+  letter-spacing: var(--caption-tracking);
+  color: var(--text-muted);
+}
+
+.body {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  font: var(--small);
+  letter-spacing: var(--small-tracking);
+  color: var(--text-secondary);
+}
+
+/* Unread, the way mail does it: the message, the text and the end in semibold full-strength type. */
+.row[data-unread] :is(.body, .text, .text span, .end) { font-weight: var(--weight-title); color: var(--foreground); }
+
+.hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
