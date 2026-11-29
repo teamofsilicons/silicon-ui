@@ -11,8 +11,9 @@
 .line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); min-height: var(--control-height-sm); }
 .field { color: var(--text-muted); }
 .field::after { content: "·"; margin: 0 var(--space-tight); }
-.x { margin-inline-start: var(--space-tight); color: var(--text-muted); transition: color var(--duration-fast) var(--ease-standard); }
-.tag:hover .x { color: var(--foreground); }
+.tag:hover .chev { color: var(--foreground); }
+/* Chips in 2 to 4 draw text at the body line height, so their capitals sit on the box's middle like the buttons'. */
+.tag, .splitValue { line-height: var(--leading-body); }
 
 /* Version 3: two chips joined into one, 1px apart, their inner corners square. */
 .split { display: inline-flex; gap: 1px; }
@@ -22,7 +23,25 @@
 
 /* ---- Compact versions (5 to 8): 24px controls, 4px apart, 12px type ---- */
 .compact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-tight); min-height: var(--control-height-xs); }
-.chev { display: inline-block; width: 12px; height: 12px; margin-inline-start: 2px; vertical-align: middle; color: var(--text-muted); }
+/*
+ * Every chevron and × after a chip's words, in every version, from the text it follows:
+ * - a box the text's size + 2px (14px beside 12px text, 16px beside 14px), so Lucide's V is half of that;
+ * - a line as thick as the medium text's stems, the text size / 9.6 (1.25px at 12px, 1.46px at 14px), kept on screen by
+ *   a non-scaling stroke whatever the box;
+ * - its middle on the capitals' middle: an inline box rests on the baseline, so lift it by half a cap height less half
+ *   its own height.
+ */
+.chev {
+  display: inline-block;
+  width: calc(1em + 2px);
+  height: calc(1em + 2px);
+  margin-inline-start: calc(.25em + 1px);
+  vertical-align: calc(.5cap - .5em - 1px);
+  stroke-width: calc(1em / 9.6);
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.chev * { vector-effect: non-scaling-stroke; }
 .count { margin-inline-start: var(--space-tight); }
 
 /* A native popover menu, placed under its trigger by anchor positioning; it flips up when there is no room below. */
@@ -85,7 +104,6 @@
 .roomy { gap: var(--space-related); }
 .roomy .chipR.chipR { --pr: 10px; line-height: var(--leading-body); }
 .roomy .label { margin-inline-end: 5px; }
-.roomy .chev { margin-inline-start: 5px; vertical-align: calc(.5cap - 6px); }
 .roomy .addR.addR { gap: 6px; padding-inline: 8px 10px; }
 .roomy .addR.addR svg { width: 14px; height: 14px; }
 .roomy .clearR.clearR { padding-inline: 10px; }
@@ -105,8 +123,6 @@
 .refined .menuItem:hover, .refined .menuItem:focus-visible { background: color-mix(in oklab, var(--surface-muted) 55%, transparent); }
 .refined .menuItem[aria-pressed="true"] { background: var(--surface-muted); }
 .refined .menuItem[aria-pressed="true"] .menuLabel { font-weight: var(--weight-title); }
-.refined .chev { width: 14px; height: 14px; margin-inline-start: 4px; vertical-align: calc(.5cap - 7px); stroke-width: 1.25px; }
-.refined .chev * { vector-effect: non-scaling-stroke; }
 
 /* 8 · The Filter button with its count: the count is a 20px pill inside the 24px button, 2px in from the top and
    bottom, so it sits 2px from the end too and the two shapes nest. */

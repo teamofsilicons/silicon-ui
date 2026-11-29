@@ -57,7 +57,7 @@ function WorkbenchLine() {
   return <div className={styles.line} role="group" aria-label="Filters">
     <Add f={f} />
     {f.filters.map(chip => <ChipButton key={chip.id} size={32} className={styles.tag} aria-label={`Remove ${chip.label}: ${chip.value}`} onClick={() => f.remove(chip.id)}>
-      <span className={styles.field}>{chip.label}</span>{chip.value}<X size={14} strokeWidth={1.75} aria-hidden className={styles.x} />
+      <span className={styles.field}>{chip.label}</span>{chip.value}<X aria-hidden className={styles.chev} />
     </ChipButton>)}
     <ClearAll f={f} />
   </div>;
@@ -98,7 +98,7 @@ function MenuChip() {
   return <div className={styles.line} role="group" aria-label="Filters">
     <Add f={f} />
     {f.filters.map(chip => <ValueMenu key={chip.id} chip={chip} f={f} remove trigger={<ChipButton size={32} className={styles.tag} aria-label={`${chip.label}: ${chip.value}`}>
-      <span className={styles.field}>{chip.label}</span>{chip.value}<ChevronDown size={14} strokeWidth={1.75} aria-hidden className={styles.x} />
+      <span className={styles.field}>{chip.label}</span>{chip.value}<ChevronDown aria-hidden className={styles.chev} />
     </ChipButton>} />)}
     <ClearAll f={f} />
   </div>;
@@ -113,7 +113,7 @@ const compactVersions = [
   { n: 5, title: "Quiet line", note: "Version 4 at the compact size: 24px tinted chips with 12px type, \"Status Escalated ▾\"; + Filter first and quiet, Clear last. Menus are native HTML popovers.", View: compact(QuietLine) },
   { n: "5b", title: "Quiet line, roomier", note: "5 with its type on one baseline, the chevron centred on the capitals, the plus's own blank space taken out of + Filter's start, and more room: 8px between controls, 10px at a chip's ends, 32px menu rows.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy roomyMenu />) },
   { n: "5c", title: "Roomier chips, 5's menus", note: "5b's line (one baseline, the chevron centred on the capitals, + Filter optically centred, 8px between controls, 10px at a chip's ends, 5px between field, value and chevron) with 5's menus: 24px rows.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy />) },
-  { n: "5d", title: "No tick, a weightier chevron", note: "5c with the picked value shown by its row's fill and semibold label instead of a tick at the end, so no count moves; and the chevron at 14px (a 7 × 3.5px V) drawn 1.25px thick, the thickness of the medium text beside it.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy refined />) },
+  { n: "5d", title: "No tick", note: "5c with the picked value shown by its row's fill and semibold label instead of a tick at the end, so no count moves; the chevron is now the same in every version: the text's size + 2px, as thick as the medium text, centred on the capitals.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy refined />) },
   { n: 6, title: "Icons for fields", note: "The densest: hairline chips with the field's icon and the value alone (the field is the chip's name and tooltip). Filter is an icon. With 5d's line, chips and menus.", View: compact(IconChips) },
   { n: 7, title: "Every field, always there", note: "No Add filter: one chip per field, a hairline \"Status ▾\" until it has a value, then tinted \"Status Escalated ▾\". The menu starts with Any status. As Gmail's search chips and Vercel's toolbars. With 5d's line, chips and menus.", View: compact(FieldChips) },
   { n: 8, title: "One button", note: "One soft \"Filter 2\" button; its panel shows every field with its values as chips. For pages where the line has no room. As Notion's and most phone apps' filter panels. With 5d's spacing; the count nests in the button, 2px from its end.", View: compact(OneButton) },
