@@ -148,13 +148,13 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .steps > li:last-child { padding-bottom: 0; }
 .steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--background); color: var(--text-secondary); font: var(--hint); font-variant-numeric: tabular-nums; }
 .steps > li > p { display: flex; align-items: center; min-height: 24px; margin: 0; }
-/* The files to copy: one box of paths, each folder quiet and the file's name in full; shared files under a note, set apart by space. */
+/* The files to copy: one box of paths, each folder quiet and the file's name in full; shared files under a dashed rule and a note. */
 .file-list { display: grid; gap: var(--space-related); padding: var(--space-group); border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
 .file-list ul { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--text-xs); }
 .file-list li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); }
 .file-list ul + p + ul li { color: var(--text-secondary); }
 .file-dir { color: var(--text-muted); }
-.file-list p { margin: var(--space-related) 0 0; color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+.file-list p { margin: var(--space-tight) 0 0; padding-top: var(--space-related); border-top: 1px dashed var(--border); color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-container); }
 .api-table { width: 100%; border-collapse: collapse; }
