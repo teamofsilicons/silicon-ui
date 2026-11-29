@@ -12,6 +12,8 @@ import styles from "./button.module.css";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "soft" | "link";
 /** `xs` (24px) is for dense UI such as tree rows and toolbars, usually icon-only with an aria-label. */
 export type ButtonSize = "xs" | "sm" | "md" | "lg";
+/** `soft` (default) has the control radius; `pill` is fully round: a pill with words, a circle when icon-only (experimental). */
+export type ButtonShape = "soft" | "pill";
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onDrag" | "onDragEnd" | "onDragStart" | "onAnimationStart"> {
   /** The look: `primary` (default) for the main action, `secondary` bordered, `ghost` quiet, `danger` destructive, `soft` filled for bars, `link` underlined text. */
@@ -26,6 +28,12 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
    * icons follow the label's colour. For a bar of actions beside text, where a full-strength label would outweigh it.
    */
   muted?: boolean;
+  /**
+   * The corners (experimental): `soft` (default) has the control radius, as Chip's `soft` does; `pill` is fully round, a
+   * pill with words and a circle when the button is icon-only, at every size and variant. For a round action beside
+   * other round controls (Replay and Full screen beside a stage's switches).
+   */
+  shape?: ButtonShape;
 }
 
 /** Icon buttons press a little deeper, wide buttons a little less, so every size reads as the same push. */
@@ -98,7 +106,7 @@ function LabelPhase({ children, icon, reduced, ref }: { children: ReactNode; ico
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { className, variant = "primary", size = "md", loading = false, muted = false, disabled, children, onClick, ...props },
+  { className, variant = "primary", size = "md", loading = false, muted = false, shape = "soft", disabled, children, onClick, ...props },
   ref,
 ) {
   const reduceMotion = useReducedMotion() ?? false;
@@ -127,6 +135,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-variant={variant}
       data-icon-only={iconOnly || undefined}
       data-muted={muted || undefined}
+      data-shape={shape === "soft" ? undefined : shape}
       disabled={disabled}
       aria-busy={loading || undefined}
       custom={buttonRef}

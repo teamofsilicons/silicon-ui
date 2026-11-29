@@ -13,6 +13,8 @@ export interface CopyButtonProps {
   className?: string;
   iconOnly?: boolean;
   variant?: "outline" | "plain";
+  /** The corners (experimental): `soft` (default) has the control radius; `pill` is fully round, a circle when `iconOnly`, as Button's `shape`. */
+  shape?: "soft" | "pill";
   disabled?: boolean;
   onCopied?: () => void;
 }
@@ -75,7 +77,7 @@ function MorphText({ text, reduced }: { text: string; reduced: boolean }) {
   </motion.span>;
 }
 
-export function CopyButton({ value, label = "Copy", className, iconOnly = false, variant = "outline", disabled, onCopied }: CopyButtonProps) {
+export function CopyButton({ value, label = "Copy", className, iconOnly = false, variant = "outline", shape = "soft", disabled, onCopied }: CopyButtonProps) {
   const { state, copy } = useCopyFeedback();
   const reduced = useReducedMotion() ?? false;
   const text = state === "copied" ? "Copied" : state === "error" ? "Failed" : label;
@@ -90,6 +92,7 @@ export function CopyButton({ value, label = "Copy", className, iconOnly = false,
     onClick={() => void handleCopy()}
     aria-label={label}
     data-copy-state={state}
+    data-shape={shape === "soft" ? undefined : shape}
     disabled={disabled}
   >
     <span className={styles.icon} aria-hidden="true">

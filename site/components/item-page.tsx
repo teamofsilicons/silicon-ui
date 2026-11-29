@@ -233,12 +233,12 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
   const widthSwitch = <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />;
   const actions = <div className="stage-toolbar">
-    <Tooltip content="Replay"><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
-    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
+    <Tooltip content="Replay"><Button variant="soft" size="xs" shape="pill" muted className="stage-action" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
+    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="soft" size="xs" shape="pill" muted className="stage-action" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
   </div>;
   // The code view's actions: Copy code (an icon and its words) and the same full screen as the preview's.
-  const fullscreenButton = <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>;
-  const codeActions = file ? <div className="stage-toolbar"><CopyButton value={file.content} label="Copy code" className="stage-copy" />{fullscreenButton}</div> : null;
+  const fullscreenButton = <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="soft" size="xs" shape="pill" muted className="stage-action" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>;
+  const codeActions = file ? <div className="stage-toolbar"><CopyButton value={file.content} label="Copy code" shape="pill" className="stage-action" />{fullscreenButton}</div> : null;
   const fileSwitch = files.length > 1 ? <SegmentedControl size="xs" label="File" value={file?.path ?? ""} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} options={files.map(entry => ({ value: entry.path, label: entry.target.split("/").pop() ?? entry.path }))} /> : null;
   // In full screen the stage covers the page, so it carries both.
   const toolbar = <div className="stage-toolbar">{widthSwitch}{actions}</div>;

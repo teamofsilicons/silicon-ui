@@ -93,6 +93,9 @@
             ],
             "muted": [
               "*"
+            ],
+            "shape": [
+              "pill"
             ]
           }
         }
@@ -552,7 +555,14 @@
           "action",
           "utility"
         ],
-        "status": "stable"
+        "status": "stable",
+        "experimentalProps": {
+          "CopyButton": {
+            "shape": [
+              "pill"
+            ]
+          }
+        }
       }
     },
     {

@@ -48,6 +48,13 @@
 .sm { min-height: var(--control-height-sm); padding-inline: var(--space-group); font-size: var(--text-sm); }
 .md { min-height: var(--control-height-md); }
 .lg { min-height: var(--control-height-lg); padding-inline: var(--space-comfort); font-size: var(--text-sm); }
+/* pill: fully round. With words, a pill; icon-only, a circle the size's height across. */
+.button[data-shape="pill"] { border-radius: var(--radius-full); corner-shape: round; }
+.button[data-shape="pill"][data-icon-only] { padding-inline: 0; }
+.xs[data-shape="pill"][data-icon-only] { min-width: var(--control-height-xs); }
+.sm[data-shape="pill"][data-icon-only] { min-width: var(--control-height-sm); }
+.md[data-shape="pill"][data-icon-only] { min-width: var(--control-height-md); }
+.lg[data-shape="pill"][data-icon-only] { min-width: var(--control-height-lg); }
 /* link: text with an underline, no box. The underline is light at rest (--button-link-underline, default --border-strong;
    transparent shows it on hover only) and takes the text's colour on hover and focus. After the sizes, so it drops their
    height and padding but keeps their font size. */

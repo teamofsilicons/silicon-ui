@@ -2,8 +2,8 @@
   "name": "avatar",
   "title": "Avatar",
   "status": "stable",
-  "checkedAt": "2026-10-14T06:49:16.448Z",
-  "scope": "changes since npm-package",
+  "checkedAt": "2026-11-29T16:56:26.742Z",
+  "scope": "changes since e5d47b89b04bbc89e17f24131c0ddc017e212220",
   "passed": true,
   "checks": [
     {
@@ -63,13 +63,6 @@
       "detail": [
         "Undocumented: AvatarProps.name, AvatarProps.src, AvatarProps.size, AvatarProps.status"
       ]
-    },
-    {
-      "id": "renders",
-      "title": "Its 2 stories render without errors",
-      "required": true,
-      "ok": true,
-      "detail": []
     }
   ]
 }

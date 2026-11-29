@@ -17,6 +17,14 @@ export default defineDemo<CopyButtonProps>({
       </div>,
     },
     {
+      title: "Pill (experimental)",
+      description: "shape=\"pill\" rounds the corners fully, a circle when icon-only, to sit beside Button's pills.",
+      render: () => <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+        <CopyButton value="npm i @teamofsilicons/silicon-ui" label="Copy code" shape="pill" />
+        <CopyButton value="npm i @teamofsilicons/silicon-ui" label="Copy command" shape="pill" iconOnly />
+      </div>,
+    },
+    {
       title: "Disabled",
       render: () => <CopyButton value="" label="Copy API reference" disabled />,
     },

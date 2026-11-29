@@ -2,7 +2,7 @@
   "name": "nav-list",
   "title": "Nav list",
   "status": "experimental",
-  "checkedAt": "2026-10-14T13:31:39.030Z",
+  "checkedAt": "2026-11-29T16:56:27.979Z",
   "scope": "whole component",
   "passed": true,
   "checks": [
@@ -33,7 +33,7 @@
       "required": false,
       "ok": false,
       "detail": [
-        "Raw <button> (1). Reviewer: is a Silicon UI component the better choice here?"
+        "Raw <button> (3). Reviewer: is a Silicon UI component the better choice here?"
       ]
     },
     {
@@ -61,13 +61,6 @@
       "id": "docs",
       "title": "Every prop has a doc comment",
       "required": false,
-      "ok": true,
-      "detail": []
-    },
-    {
-      "id": "renders",
-      "title": "Its 3 stories render without errors",
-      "required": true,
       "ok": true,
       "detail": []
     }

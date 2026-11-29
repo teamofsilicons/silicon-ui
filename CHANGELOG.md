@@ -8,6 +8,7 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 - **`npm run audit:centring`.** Opens every page of the docs site and measures each one-line control (buttons, links styled as buttons, tabs, segments, menu rows, chips, badges): the middle of its capitals against the control's middle, and each icon against the capitals. It fails anything more than half a pixel off. It passes on every page.
 - **`silicon-ui-check` flags a hand nudge.** `vertical-align` by a plain length (`-2px`, `-.125em`) fails, with a pointer to the rule: put the icon in the control beside the words and let it centre them ([rules.md](docs/rules.md), "Icons and words").
+- **[Button](https://ui.teamofsilicons.com/button) and [Copy button](https://ui.teamofsilicons.com/copy-button) take `shape="pill"` (experimental, Anil).** Fully round corners, as [Chip](https://ui.teamofsilicons.com/chip)'s `shape` has: a pill with words, a circle when icon-only, at every size and variant. The docs site's Replay, Full screen and Copy code use it. Add `"button"` or `"copy-button"` to `siliconUi({ allowExperimental })` to use it.
 - **[Segmented control](https://ui.teamofsilicons.com/segmented-control)'s options take an `icon` (Anil).** Drawn before the label, 14px at `xs` and 16px at `sm`, in the label's colour, as in the docs site's Preview/Code and Desktop/Phone switches.
 
 ### Changed
