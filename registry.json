@@ -90,6 +90,9 @@
             "variant": [
               "soft",
               "link"
+            ],
+            "muted": [
+              "*"
             ]
           }
         }
