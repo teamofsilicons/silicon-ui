@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
-import { Code2, Eye, Maximize2, Minimize2, RotateCcw } from "lucide-react";
+import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 import { Badge } from "@/registry/components/badge/badge";
 import { Button } from "@/registry/components/button/button";
@@ -194,10 +194,9 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
 
   const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
   const toolbar = <div className="stage-toolbar">
-    <span className="stage-status">{demo === null ? "Loading…" : demo === "missing" ? "No demo yet" : "Live"}</span>
     <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />
-    <Tooltip content="Replay"><Button variant="ghost" size="sm" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
-    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="sm" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
+    <Tooltip content="Replay"><Button variant="ghost" size="xs" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
+    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
   </div>;
 
   return <>
@@ -212,31 +211,26 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
       </div>
 
       <section id="preview" className="section">
-        <Tabs value={tab} onValueChange={value => setTab(value as "preview" | "code")} className="view-tabs">
+        {/* One kind of switch for both choices: what you see (Preview, Code) and how wide (Desktop, Phone). */}
+        <div className="view-tabs">
           <div className="view-bar">
-            <TabsList aria-label="View">
-              <TabsTrigger value="preview"><span className="tab-label"><Eye size={15} aria-hidden="true" />Preview</span></TabsTrigger>
-              <TabsTrigger value="code"><span className="tab-label"><Code2 size={15} aria-hidden="true" />Code</span></TabsTrigger>
-            </TabsList>
+            <SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]} />
             {tab === "preview" && !fullscreen && toolbar}
           </div>
-          <TabsContent value="preview">
+          {tab === "preview" ? <div>
             <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
               {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
             </Stage>
             {ready && (controls.length > 0 || Object.keys(callbacks).length > 0) && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} events={events} hasCallbacks={Object.keys(callbacks).length > 0} onClearEvents={() => setEvents([])} />}
-          </TabsContent>
-          <TabsContent value="code">
-            <Tabs value={file?.path} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} className="file-tabs">
-              <TabsList aria-label="Files">
-                {files.map(entry => <TabsTrigger key={entry.path} value={entry.path}>{entry.target.split("/").pop()}</TabsTrigger>)}
-              </TabsList>
-              {files.map(entry => <TabsContent key={entry.path} value={entry.path}>
-                <CodeBlock code={entry.content} filename={entry.target} language={entry.path.split(".").pop() === "css" ? "css" : "tsx"} />
-              </TabsContent>)}
-            </Tabs>
-          </TabsContent>
-        </Tabs>
+          </div> : <Tabs value={file?.path} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} className="file-tabs">
+            <TabsList aria-label="Files">
+              {files.map(entry => <TabsTrigger key={entry.path} value={entry.path}>{entry.target.split("/").pop()}</TabsTrigger>)}
+            </TabsList>
+            {files.map(entry => <TabsContent key={entry.path} value={entry.path}>
+              <CodeBlock code={entry.content} filename={entry.target} language={entry.path.split(".").pop() === "css" ? "css" : "tsx"} />
+            </TabsContent>)}
+          </Tabs>}
+        </div>
       </section>
 
       {hasExamples && ready && <section id="examples" className="section">
