@@ -1,11 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useId, useLayoutEffect, useRef, useState } from "react";
-import type { FocusEvent, KeyboardEvent, MouseEvent, ReactNode, RefObject } from "react";
-import { Check, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
-import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useReducedMotion, useTransform, type HTMLMotionProps, type MotionValue, type Variants } from "motion/react";
+import type { CSSProperties, FocusEvent, KeyboardEvent, MouseEvent, ReactNode } from "react";
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Plus, X } from "lucide-react";
+import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useReducedMotion, useTransform, type MotionValue, type Variants } from "motion/react";
 import { motionTokens } from "@/lib/motion-tokens";
 import { useNearestItem } from "@/lib/fluid-hover";
+import { Button } from "@/registry/components/button/button";
+import { ChipButton } from "@/registry/components/chip/chip";
 import styles from "./filter-toolbar.module.css";
 
 export interface FilterChip { id: string; label: string; value?: string; }
@@ -23,12 +25,20 @@ export interface FilterMenuProps {
   align?: "start" | "end";
 }
 export interface FilterToolbarProps {
+  /** The applied filters, one per field: `id` is the field's id, `label` its name, `value` the value's label. */
   filters: FilterChip[];
+  /** Called with a field's id when its filter is removed (Any in its menu, or pressing a chip with no field). */
   onRemove: (id: string) => void;
+  /** Called by Clear, which shows once anything is set. Leave it out to hide Clear. */
   onClearAll?: () => void;
+  /** More controls at the end of the line, before Clear (a sort, a view switch). */
   children?: ReactNode;
+  /** The line's name for screen readers. Defaults to "Active filters". */
   label?: string;
-  /** Adds an Add filter trigger that morphs into a two step field and value menu. */
+  /**
+   * The fields, each shown as a chip that opens its values; `onAdd` receives the picked value as a chip whose id is
+   * the field's id, so a second pick replaces the first. `label` and `align` are for FilterMenu and do nothing here.
+   */
   addFilter?: { fields: FilterField[]; onAdd: (filter: FilterChip, field: FilterField) => void; label?: string; align?: "start" | "end" };
 }
 
@@ -46,83 +56,6 @@ const textMotion = (reduced: boolean) => ({
   exit: reduced ? { opacity: 0, transition: still } : { opacity: 0, y: "-0.3em", filter: blur(motionTokens.blur.subtle), transition: leave },
   transition: reduced ? fade : enter,
 });
-
-/** Text that swaps with a rise and blur while its box springs to the new width, so nothing beside it snaps. */
-function MorphText({ text }: { text: string }) {
-  const reduced = useReducedMotion() ?? false;
-  const measure = useRef<HTMLSpanElement>(null);
-  const width = useMotionValue<number | "auto">("auto");
-  useLayoutEffect(() => {
-    const node = measure.current;
-    if (!node || typeof ResizeObserver === "undefined") return;
-    let last: string | null = null;
-    // The observer reports the layout size, so an entering chip's scale never shrinks the measurement.
-    const observer = new ResizeObserver(([entry]) => {
-      if (!entry) return;
-      const next = Math.ceil(entry.borderBoxSize?.[0]?.inlineSize ?? node.offsetWidth), changed = last !== null && last !== node.textContent;
-      last = node.textContent;
-      // Only a new value morphs; the first measure and font swaps settle at once.
-      if (changed && !reduced) animate(width as MotionValue<number>, next, motionTokens.spring.morph); else width.jump(next);
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [reduced, width]);
-  return <motion.span className={styles.morphText} style={{ width }}>
-    <span ref={measure} className={styles.measure} aria-hidden="true">{text}</span>
-    <AnimatePresence mode="popLayout" initial={false}><motion.span key={text} className={styles.morphValue} {...textMotion(reduced)}>{text}</motion.span></AnimatePresence>
-  </motion.span>;
-}
-
-/** Springs a wrapper to the height of its content while filters change; other resizes follow at once. */
-function useFollowHeight(list: RefObject<HTMLElement | null>, armed: RefObject<number>, reduced: boolean) {
-  const height = useMotionValue<number | "auto">("auto");
-  useLayoutEffect(() => {
-    const node = list.current;
-    if (!node || typeof ResizeObserver === "undefined") return;
-    let known = false;
-    const observer = new ResizeObserver(() => {
-      const next = node.offsetHeight;
-      if (!known || reduced || performance.now() > armed.current) { known = true; height.jump(next); return; }
-      animate(height as MotionValue<number>, next, motionTokens.spring.smooth);
-    });
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [armed, height, list, reduced]);
-  return height;
-}
-
-/** Chips glide with the slot widths, but a chip that wraps to another line would teleport. Resize observers run after
- *  layout and before paint, so each jump is offset in the same frame and springs back to zero from where it was seen. */
-function useReflowGlide(list: RefObject<HTMLElement | null>, armed: RefObject<number>, reduced: boolean) {
-  useLayoutEffect(() => {
-    const node = list.current;
-    if (!node || typeof ResizeObserver === "undefined") return;
-    type Track = { x: number; y: number; dx: number; dy: number; stop?: () => void };
-    const tracks = new Map<Element, Track>();
-    const check = () => {
-      const now = performance.now();
-      for (const child of Array.from(node.children) as HTMLElement[]) {
-        const x = child.offsetLeft, y = child.offsetTop, track = tracks.get(child);
-        if (!track) { tracks.set(child, { x, y, dx: 0, dy: 0 }); continue; }
-        const jx = track.x - x, jy = track.y - y;
-        track.x = x; track.y = y;
-        if (reduced || now > armed.current || (Math.abs(jy) < 1 && Math.abs(jx) < 40)) continue;
-        track.stop?.();
-        const fromX = track.dx + jx, fromY = track.dy + jy;
-        const apply = (progress: number) => { track.dx = fromX * (1 - progress); track.dy = fromY * (1 - progress); child.style.translate = progress >= 1 ? "" : `${track.dx}px ${track.dy}px`; };
-        apply(0);
-        track.stop = animate(0, 1, { ...motionTokens.spring.smooth, onUpdate: apply, onComplete: () => apply(1) }).stop;
-      }
-      for (const child of tracks.keys()) if (child.parentElement !== node) tracks.delete(child);
-    };
-    const observer = new ResizeObserver(check);
-    const watch = () => { for (const child of Array.from(node.children)) observer.observe(child); };
-    const mutations = new MutationObserver(() => { watch(); check(); });
-    observer.observe(node); watch();
-    mutations.observe(node, { childList: true });
-    return () => { observer.disconnect(); mutations.disconnect(); for (const track of tracks.values()) track.stop?.(); };
-  }, [armed, list, reduced]);
-}
 
 function describeChange(before: FilterChip[], after: FilterChip[]) {
   const text = (filter: FilterChip) => filter.value ? `${filter.label}: ${filter.value}` : filter.label;
@@ -398,65 +331,87 @@ export function FilterMenu({ fields, onSelect, active = [], label = "Add filter"
   </div>;
 }
 
+/** Lucide's chevron, sized and weighted from the text it follows (see the CSS). */
+function Chevron() {
+  return <ChevronDown className={styles.chevron} aria-hidden="true" />;
+}
+
+/** Moves between a menu's rows with the arrow keys, Home and End; the browser does the rest (Escape, Tab, outside). */
+function onMenuKey(event: KeyboardEvent<HTMLDivElement>) {
+  const rows = [...event.currentTarget.querySelectorAll<HTMLButtonElement>("button")];
+  const at = rows.indexOf(document.activeElement as HTMLButtonElement);
+  const to = event.key === "ArrowDown" ? (at + 1) % rows.length : event.key === "ArrowUp" ? (at - 1 + rows.length) % rows.length : event.key === "Home" ? 0 : event.key === "End" ? rows.length - 1 : -1;
+  if (to < 0) return;
+  event.preventDefault();
+  rows[to]?.focus();
+}
+
+/**
+ * One field's chip and its menu. The chip is a native popover button and the menu a popover in the top layer, placed
+ * under it by CSS anchor positioning, so opening, Escape and clicking outside are the browser's. Picking a value is a
+ * button that hides the menu as it picks.
+ */
+function FieldChip({ field, value, onPick, onAny }: { field: FilterField; value?: string; onPick: (value: string) => void; onAny: () => void }) {
+  const id = `f${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const options = field.options.map(toOption);
+  const anchor = { anchorName: `--${id}` } as CSSProperties;
+  return <>
+    <ChipButton size={24} variant={value ? "tint" : "ring"} className={styles.fieldChip} popoverTarget={id} style={anchor} aria-label={`${field.label}: ${value ?? "any"}`}>
+      {value ? <><span className={styles.fieldName}>{field.label}</span>{value}</> : field.label}<Chevron />
+    </ChipButton>
+    <div
+      id={id}
+      popover="auto"
+      role="group"
+      aria-label={field.label}
+      className={styles.fieldMenu}
+      style={{ positionAnchor: `--${id}` } as CSSProperties}
+      onKeyDown={onMenuKey}
+      // Opening puts the keyboard on the current value (or Any), as a menu does.
+      onToggle={event => { if ((event as unknown as ToggleEvent).newState === "open") event.currentTarget.querySelector<HTMLButtonElement>("[aria-pressed=true]")?.focus(); }}
+    >
+      <div className={styles.fieldMenuHead}>{field.label}</div>
+      <MenuRow menu={id} pressed={!value} onClick={onAny}>Any {field.label.toLowerCase()}</MenuRow>
+      {options.map(option => {
+        const text = optionText(option);
+        return <MenuRow key={option.value} menu={id} pressed={value === text} icon={option.icon} hint={option.hint} onClick={() => onPick(text)}>{text}</MenuRow>;
+      })}
+    </div>
+  </>;
+}
+
+function MenuRow({ menu, pressed, icon, hint, onClick, children }: { menu: string; pressed: boolean; icon?: ReactNode; hint?: ReactNode; onClick: () => void; children: ReactNode }) {
+  return <button type="button" className={styles.fieldRow} popoverTarget={menu} popoverTargetAction="hide" aria-pressed={pressed} onClick={onClick}>
+    {icon ? <span className={styles.fieldRowIcon} aria-hidden="true">{icon}</span> : null}
+    <span className={styles.fieldRowLabel}>{children}</span>
+    {hint !== undefined ? <span className={styles.fieldRowHint}>{hint}</span> : null}
+  </button>;
+}
+
+/**
+ * Filters for a collection, every field always there (designed in the filter lab, version 7): one chip per field, a
+ * hairline "Status ▾" until it has a value, then tinted "Status Escalated ▾". Its menu starts with Any, which removes
+ * the filter. Filters set elsewhere (with no field here) show as tinted chips that remove themselves when pressed.
+ * Without `addFilter`, the line shows only the applied filters. Clear comes last once anything is set.
+ */
 export function FilterToolbar({ filters, onRemove, onClearAll, children, label = "Active filters", addFilter }: FilterToolbarProps) {
-  const reduced = useReducedMotion() ?? false;
-  const root = useRef<HTMLDivElement>(null), list = useRef<HTMLDivElement>(null);
-  const armed = useRef(0), pendingFocus = useRef<number | null>(null);
   const [seen, setSeen] = useState(filters);
   const [message, setMessage] = useState("");
   if (seen !== filters) { setSeen(filters); const next = describeChange(seen, filters); if (next) setMessage(next); }
-  const signature = filters.map(filter => `${filter.id}:${filter.value ?? ""}`).join("|");
-  // Layout motion runs only for a moment after the filters change, so window resizes and font swaps settle at once.
-  useLayoutEffect(() => { armed.current = performance.now() + 900; }, [signature]);
-  const frameHeight = useFollowHeight(list, armed, reduced);
-  useReflowGlide(list, armed, reduced);
-  // A removed chip hands focus to its neighbor, or to the Add filter trigger once the list is empty.
-  useLayoutEffect(() => {
-    const index = pendingFocus.current, node = root.current;
-    if (index === null || !node) return;
-    pendingFocus.current = null;
-    const next = filters[Math.min(index, filters.length - 1)];
-    const target = next ? node.querySelector<HTMLElement>(`[data-chip-remove="${CSS.escape(next.id)}"]`) : node.querySelector<HTMLElement>("[data-filter-trigger]");
-    target?.focus({ preventScroll: true });
-  }, [filters]);
-  const still = { duration: 0 };
-  // Each chip sits in a slot whose width grows or collapses, so the chips beside it, the toolbar, and its
-  // actions all follow in the normal flow. While the slot moves it clips, and the chip keeps its natural width.
-  // (Popping chips out of the flow would glide the chips but snap the width of a content-sized toolbar.)
-  const slot = (gap: number): HTMLMotionProps<"span"> => ({
-    initial: reduced ? false : { width: 0, marginRight: -gap, overflow: "clip", "--slot-moving": 1 },
-    animate: { width: "auto", marginRight: 0, transitionEnd: { overflow: "visible", "--slot-moving": 0 } },
-    exit: reduced ? { opacity: 0, transition: still } : { width: 0, marginRight: -gap, overflow: "clip", "--slot-moving": 1, pointerEvents: "none", transition: { ...motionTokens.spring.smooth, "--slot-moving": still } },
-    transition: reduced ? still : motionTokens.spring.smooth,
-  });
-  const chip = {
-    initial: reduced ? false as const : { opacity: 0, scale: .9, filter: blur(motionTokens.blur.soft) },
-    animate: { opacity: 1, scale: 1, filter: blur(0) },
-    exit: reduced ? { opacity: 0, transition: still } : { opacity: 0, scale: .9, filter: blur(motionTokens.blur.subtle), transition: leave },
-    transition: reduced ? still : { ...enter, scale: motionTokens.spring.snappy },
-  };
-  const text = reduced ? { ...textMotion(true), initial: false as const } : textMotion(false);
-  // The note waits for the leaving chips to fade before it rises in.
-  const emptyText = reduced ? text : { ...text, transition: { ...enter, delay: motionTokens.duration.instant * .75 } };
-  return <div ref={root} className={styles.toolbar} role="group" aria-label={label}>
-    <motion.div className={styles.frame} style={{ height: frameHeight }}>
-      <div ref={list} className={styles.chips}>
-        <AnimatePresence initial={false}>
-          {filters.map((filter, index) => <motion.span className={styles.slot} key={filter.id} {...slot(8)}><motion.span className={styles.chip} {...chip}><span className={styles.chipLabel}>{filter.label}{filter.value ? <span className={styles.value}><span className={styles.separator}> · </span><MorphText text={filter.value} /></span> : null}</span><button type="button" data-chip-remove={filter.id} aria-label={`Remove ${filter.label}${filter.value ? `: ${filter.value}` : ""}`} onClick={event => { if (document.activeElement === event.currentTarget) pendingFocus.current = index; onRemove(filter.id); }}><X size={14} strokeWidth={1.8} aria-hidden="true" /></button></motion.span></motion.span>)}
-        </AnimatePresence>
-        {/* The empty note sits over the leading edge instead of in the flow, so it fades in where the chips were rather than riding their collapsing slots across the row. */}
-        <AnimatePresence initial={false}>
-          {filters.length ? null : <motion.span key="empty" className={styles.empty} {...emptyText}>No filters applied</motion.span>}
-        </AnimatePresence>
-      </div>
-    </motion.div>
-    <div className={styles.actions}>
-      {addFilter ? <FilterMenu fields={addFilter.fields} onSelect={addFilter.onAdd} active={filters} label={addFilter.label} align={addFilter.align} /> : null}
-      {children}
-      <AnimatePresence initial={false}>
-        {filters.length > 0 ? <motion.span key="clear" className={styles.slot} {...slot(12)}><button className={styles.clear} type="button" onClick={() => { pendingFocus.current = -1; onClearAll?.(); }}><motion.span className={styles.clearText} {...text}>Clear all</motion.span></button></motion.span> : null}
-      </AnimatePresence>
-    </div>
+  const fields = addFilter?.fields ?? [];
+  const loose = filters.filter(filter => !fields.some(field => field.id === filter.id));
+  return <div className={styles.toolbar} role="group" aria-label={label}>
+    {fields.map(field => {
+      const value = filters.find(filter => filter.id === field.id)?.value;
+      return <FieldChip key={field.id} field={field} value={value}
+        onPick={next => addFilter?.onAdd({ id: field.id, label: field.label, value: next }, field)}
+        onAny={() => { if (value !== undefined) onRemove(field.id); }} />;
+    })}
+    {loose.map(filter => <ChipButton key={filter.id} size={24} className={styles.fieldChip} aria-label={`Remove ${filter.label}${filter.value ? `: ${filter.value}` : ""}`} onClick={() => onRemove(filter.id)}>
+      {filter.value ? <><span className={styles.fieldName}>{filter.label}</span>{filter.value}</> : filter.label}<X className={styles.chevron} aria-hidden="true" />
+    </ChipButton>)}
+    {children}
+    {filters.length && onClearAll ? <Button size="xs" variant="ghost" className={styles.clearAll} onClick={onClearAll}>Clear</Button> : null}
     <span className={styles.srOnly} role="status">{message}</span>
   </div>;
 }
