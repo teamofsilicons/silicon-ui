@@ -119,19 +119,20 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 /* ─── Controls ──────────────────────────────────────────────────────── */
 
 /* The props panel, a compact inspector: one 40px row per prop, its name on the left in plain words ("Show icons", muted) and a small
-   control on the right, hairlines between, two columns where there is room. Fields use the small heights. The fields'
+   control on the right, two columns where there is room. One outline around it and no lines inside: the controls draw
+   enough edges of their own, so rows are set apart by space alone. Fields use the small heights. The fields'
    own labels stay for screen readers; the row already names the prop. */
 .controls { --control-height-md: var(--control-height-sm); --control-height-sm: 28px; margin-top: var(--space-related); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
-.controls-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: 0 var(--space-related) 0 var(--space-group); border-bottom: 1px solid var(--border); color: var(--text-secondary); font: var(--caption); letter-spacing: var(--caption-tracking); }
-.controls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-bottom: -1px; }
-.control { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: var(--space-group); min-width: 0; min-height: 40px; padding: var(--space-tight) var(--space-group); border-bottom: 1px solid var(--border); }
+.controls-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: var(--space-tight) var(--space-related) 0 var(--space-group); color: var(--text-secondary); font: var(--caption); letter-spacing: var(--caption-tracking); }
+.controls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); padding-bottom: var(--space-tight); }
+.control { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: var(--space-group); min-width: 0; min-height: 40px; padding: var(--space-hair) var(--space-group); }
 .control-name { overflow: hidden; color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); text-overflow: ellipsis; white-space: nowrap; }
 .control-value { display: flex; min-width: 0; }
 .control-value > * { flex: 1 1 auto; min-width: 0; }
 .control-value[data-fit] > * { flex: 0 0 auto; }
 .control-value label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .events { padding: 0 var(--space-group) var(--space-group); }
-.controls-grid + .events { position: relative; border-top: 1px solid var(--border); }
+.controls-grid + .events { margin-top: var(--space-tight); }
 .events .controls-head { margin: 0 calc(var(--space-group) * -1) var(--space-related); }
 .event-list { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; }
 .event-list li { display: flex; gap: var(--space-related); min-width: 0; color: var(--text-secondary); animation: event-in var(--duration-standard) var(--ease-enter); }
