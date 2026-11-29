@@ -107,3 +107,9 @@
 .refined .menuItem[aria-pressed="true"] .menuLabel { font-weight: var(--weight-title); }
 .refined .chev { width: 14px; height: 14px; margin-inline-start: 4px; vertical-align: calc(.5cap - 7px); stroke-width: 1.25px; }
 .refined .chev * { vector-effect: non-scaling-stroke; }
+
+/* 8 · The Filter button with its count: the count is a 20px pill inside the 24px button, 2px in from the top and
+   bottom, so it sits 2px from the end too and the two shapes nest. */
+.roomy .countBtn.countBtn { padding-inline-end: 1px; } /* + the 1px border = 2px */
+.roomy .count { margin-inline-start: 2px; }
+.roomy .panel { gap: var(--space-group); }

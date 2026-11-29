@@ -82,6 +82,9 @@ function FieldRow({ field, f, parent }: { field: FilterField; f: Filters; parent
   </>;
 }
 
+/** Versions 6 to 8 take 5d's line: one baseline, roomier chips, 8px gaps, the fill marker and the weightier chevron. */
+const refinedLine = [styles.compact, styles.roomy, styles.refined].join(" ");
+
 function Clear({ f, min = 2, className }: { f: Filters; min?: number; className?: string }) {
   return f.filters.length >= min ? <Button size="xs" variant="ghost" className={className} onClick={f.clear}>Clear</Button> : null;
 }
@@ -117,30 +120,30 @@ function ChipMenu({ field, f, any, children }: { field: FilterField; f: Filters;
 
 /** 6 · Icons for fields: hairline chips with the field's icon and the value alone, the densest; the field is its name. */
 export function IconChips({ fields, f }: { fields: FilterField[]; f: Filters }) {
-  return <div className={styles.compact} role="group" aria-label="Filters">
+  return <div className={refinedLine} role="group" aria-label="Filters">
     <AddFilter fields={fields} f={f} iconOnly />
     {f.filters.map(chip => {
       const field = fields.find(x => x.id === chip.id)!;
       return <ChipMenu key={chip.id} field={field} f={f}>
-        {props => <ChipButton size={24} variant="ring" icon={field.icon} {...props} aria-label={`${chip.label}: ${chip.value}`} title={chip.label}>{chip.value}</ChipButton>}
+        {props => <ChipButton size={24} variant="ring" icon={field.icon} {...props} className={styles.chipR} aria-label={`${chip.label}: ${chip.value}`} title={chip.label}>{chip.value}</ChipButton>}
       </ChipMenu>;
     })}
-    <Clear f={f} />
+    <Clear f={f} className={styles.clearR} />
   </div>;
 }
 
 /** 7 · Every field, always there: one chip per field, quiet until it has a value, then tinted with it. No Add filter. */
 export function FieldChips({ fields, f }: { fields: FilterField[]; f: Filters }) {
-  return <div className={styles.compact} role="group" aria-label="Filters">
+  return <div className={refinedLine} role="group" aria-label="Filters">
     {fields.map(field => {
       const value = f.valueOf(field.id);
       return <ChipMenu key={field.id} field={field} f={f} any>
-        {props => <ChipButton size={24} variant={value ? "tint" : "ring"} {...props} aria-label={value ? `${field.label}: ${value}` : `${field.label}: any`}>
-          {value ? <><span className={styles.label}>{field.label}</span> {value}</> : field.label}<ChevronDown className={styles.chev} aria-hidden="true" />
+        {props => <ChipButton size={24} variant={value ? "tint" : "ring"} {...props} className={styles.chipR} aria-label={value ? `${field.label}: ${value}` : `${field.label}: any`}>
+          {value ? <><span className={styles.label}>{field.label}</span>{value}</> : field.label}<ChevronDown className={styles.chev} aria-hidden="true" />
         </ChipButton>}
       </ChipMenu>;
     })}
-    <Clear f={f} min={1} />
+    <Clear f={f} min={1} className={styles.clearR} />
   </div>;
 }
 
@@ -148,9 +151,9 @@ export function FieldChips({ fields, f }: { fields: FilterField[]; f: Filters })
 export function OneButton({ fields, f }: { fields: FilterField[]; f: Filters }) {
   const a = useAnchor();
   const count = f.filters.length;
-  return <div className={styles.compact}>
-    <Button size="xs" variant="soft" {...a.trigger}>
-      <ListFilter aria-hidden="true" /> Filter{count ? <Chip size={20} tone="blue" className={styles.count}>{String(count)}</Chip> : null}
+  return <div className={refinedLine}>
+    <Button size="xs" variant="soft" className={count ? `${styles.addR} ${styles.countBtn}` : styles.addR} {...a.trigger}>
+      <ListFilter aria-hidden="true" /> Filter{count ? <Chip size={20} tone="blue" shape="pill" className={styles.count}>{String(count)}</Chip> : null}
     </Button>
     <div {...a.menu} className={`${styles.menu} ${styles.panel}`} aria-label="Filters">
       {fields.map(field => <div key={field.id} className={styles.panelField} role="group" aria-label={field.label}>
@@ -158,12 +161,12 @@ export function OneButton({ fields, f }: { fields: FilterField[]; f: Filters }) 
         <div className={styles.panelValues}>
           {optionsOf(field).map(option => {
             const on = f.valueOf(field.id) === option.value;
-            return <ChipButton key={option.value} size={24} variant={on ? "tint" : "ring"} tone={on ? "blue" : "neutral"} aria-pressed={on}
+            return <ChipButton key={option.value} size={24} variant={on ? "tint" : "ring"} tone={on ? "blue" : "neutral"} aria-pressed={on} className={styles.chipR}
               onClick={() => on ? f.remove(field.id) : f.set(field, option.value)}>{option.label ?? option.value}</ChipButton>;
           })}
         </div>
       </div>)}
-      {count ? <div className={styles.panelFoot}><Button size="xs" variant="ghost" onClick={f.clear}>Clear all</Button></div> : null}
+      {count ? <div className={styles.panelFoot}><Button size="xs" variant="ghost" className={styles.clearR} onClick={f.clear}>Clear all</Button></div> : null}
     </div>
   </div>;
 }
