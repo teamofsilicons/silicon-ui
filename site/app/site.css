@@ -330,3 +330,13 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .install-field { --field: min(var(--space-screen), max(0px, (100cqw - var(--home-measure)) / 2) + var(--gutter)); position: absolute; z-index: -1; inset: calc(var(--field) * -1); width: calc(100% + var(--field) * 2); height: calc(100% + var(--field) * 2); color: var(--accent); image-rendering: pixelated; pointer-events: none;
   mask-image: linear-gradient(to right, transparent, black var(--field), black calc(100% - var(--field)), transparent), linear-gradient(to bottom, transparent, black var(--field), black calc(100% - var(--field)), transparent);
   mask-composite: intersect; }
+
+/* Silicon UI Lab's format, on trial: a barely-there dot grid on the page's own background, so the canvas never
+   competes with the component; menus that live in the page open past their stage, over the next one. */
+.stage { background-color: var(--background); background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px); }
+.example .stage, .example .stage-canvas, .variant .stage, .variant .stage-canvas { overflow: visible; }
+.example, .variant { position: relative; }
+.example:focus-within, .example:has([data-state="open"], [aria-expanded="true"]),
+.variant:focus-within, .variant:has([data-state="open"], [aria-expanded="true"]) { z-index: 1; }
+.example .stage { min-height: 120px; }
+.example .stage-canvas { padding: var(--space-section) var(--space-inset); }

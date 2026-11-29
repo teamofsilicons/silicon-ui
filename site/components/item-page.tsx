@@ -229,8 +229,8 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
 
       {hasExamples && ready && <section id="examples" className="section">
         <h2>Examples</h2>
-        {variantProps.map(doc => <div key={doc.name} className="example">
-          <h3><code>{doc.name}</code></h3>
+        {variantProps.map((doc, i) => <div key={doc.name} className="example">
+          <h3>{i + 1} · <code>{doc.name}</code></h3>
           <div className="variant-grid">
             {(doc.control?.kind === "enum" ? doc.control.options : []).map(option => {
               const value = doc.control?.kind === "enum" && doc.control.numeric ? Number(option) : option;
@@ -241,10 +241,10 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
             })}
           </div>
         </div>)}
-        {ready.examples?.map(example => {
+        {ready.examples?.map((example, i) => {
+          // As in Silicon UI Lab: each example is a number, a short title and its stage; the words are its tip.
           return <div key={example.title} className="example">
-            <h3>{example.title}</h3>
-            {example.description && <p className="muted">{example.description}</p>}
+            <h3 title={example.description}>{variantProps.length + i + 1} · {example.title}</h3>
             <Stage layout={example.stage?.layout ?? layout} minHeight={example.stage?.minHeight}><Boundary resetKey={`${item.name}:${example.title}`}><ExampleView render={example.render} /></Boundary></Stage>
           </div>;
         })}
