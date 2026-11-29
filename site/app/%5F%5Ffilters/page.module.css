@@ -89,7 +89,9 @@
 .roomy .addR.addR { gap: 6px; padding-inline: 8px 10px; }
 .roomy .addR.addR svg { width: 14px; height: 14px; }
 .roomy .clearR.clearR { padding-inline: 10px; }
-.roomy .menu { min-width: 14rem; padding: 6px; }
-.roomy .menuHead { padding: 6px 10px 4px; }
-.roomy .menuItem { height: var(--control-height-sm); gap: 10px; padding: 0 10px; line-height: var(--leading-body); }
-.roomy .menuRule { margin: 6px 4px; }
+.roomy .menuItem { line-height: var(--leading-body); }
+/* 5b only: roomier menus too (5c keeps 5's). */
+.roomyMenu .menu { min-width: 14rem; padding: 6px; }
+.roomyMenu .menuHead { padding: 6px 10px 4px; }
+.roomyMenu .menuItem { height: var(--control-height-sm); gap: 10px; padding: 0 10px; }
+.roomyMenu .menuRule { margin: 6px 4px; }
