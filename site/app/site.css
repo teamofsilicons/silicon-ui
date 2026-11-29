@@ -385,3 +385,4 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 /* Trial: Replay and Full screen sit in circles the segmented control's height, on its track and hairline. */
 .stage-toolbar .stage-icon.stage-icon { box-sizing: border-box; width: 30px; height: 30px; min-height: 0; padding: 0; justify-content: center; border: 1px solid var(--border); border-radius: 50%; corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); }
 .stage-toolbar .stage-icon.stage-icon:hover { background: var(--surface-pressed, var(--surface-muted)); color: var(--foreground); }
+.view-switches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); min-width: 0; }

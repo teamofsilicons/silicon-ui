@@ -192,11 +192,13 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   ];
 
   const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
-  const toolbar = <div className="stage-toolbar">
-    <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />
+  const widthSwitch = <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />;
+  const actions = <div className="stage-toolbar">
     <Tooltip content="Replay"><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
     <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
   </div>;
+  // In full screen the stage covers the page, so it carries both.
+  const toolbar = <div className="stage-toolbar">{widthSwitch}{actions}</div>;
 
   return <>
     <PageBar heading={false} title={item.title} trail={[item.kind === "block" ? "Blocks" : "Components", item.category, ...(item.group ? [item.group] : [])]} />
@@ -213,9 +215,12 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
         {/* One kind of switch for both choices: what you see (Preview, Code) and how wide (Desktop, Phone). */}
         <div className="view-tabs">
           <div className="view-bar">
-            <SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]} />
-            {tab === "preview" && !fullscreen && toolbar}
-            {tab === "code" && files.length > 1 && <SegmentedControl size="xs" label="File" value={file?.path ?? ""} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} options={files.map(entry => ({ value: entry.path, label: entry.target.split("/").pop() ?? entry.path }))} />}
+            <div className="view-switches">
+              <SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]} />
+              {tab === "preview" && !fullscreen && widthSwitch}
+              {tab === "code" && files.length > 1 && <SegmentedControl size="xs" label="File" value={file?.path ?? ""} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} options={files.map(entry => ({ value: entry.path, label: entry.target.split("/").pop() ?? entry.path }))} />}
+            </div>
+            {tab === "preview" && !fullscreen && actions}
           </div>
           {tab === "preview" ? <div>
             <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
