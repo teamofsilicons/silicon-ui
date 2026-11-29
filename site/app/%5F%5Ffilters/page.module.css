@@ -22,7 +22,7 @@
 
 /* ---- Compact versions (5 to 8): 24px controls, 4px apart, 12px type ---- */
 .compact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-tight); min-height: var(--control-height-xs); }
-.chev { width: 12px; height: 12px; margin-inline-start: 2px; color: var(--text-muted); }
+.chev { display: inline-block; width: 12px; height: 12px; margin-inline-start: 2px; vertical-align: middle; color: var(--text-muted); }
 .count { margin-inline-start: var(--space-tight); }
 
 /* A native popover menu, placed under its trigger by anchor positioning; it flips up when there is no room below. */
