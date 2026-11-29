@@ -1,0 +1,51 @@
+/* Props panel lab. Every version: the dotted stage, then a way to change the props, all in plain words. */
+.frame { display: grid; gap: var(--space-related); width: 100%; }
+.stage { display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape);
+  background: radial-gradient(color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px) 0 0 / 16px 16px, var(--background); }
+
+/* 2: a column beside the stage, grouped. */
+.beside { display: grid; grid-template-columns: minmax(0, 1fr) 248px; gap: var(--space-related); width: 100%; }
+.column { display: grid; align-content: start; border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface); }
+.group { display: grid; gap: var(--space-related); padding: var(--space-group); }
+.group + .group { border-top: 1px solid var(--border); }
+.group h4 { margin: 0; color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+.field { display: grid; gap: var(--space-tight); color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+.field label, .toggle > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.field :global(input) { --control-height-md: var(--control-height-sm); }
+.wrap { display: flex; flex-wrap: wrap; gap: var(--space-hair); }
+.option { min-height: var(--control-height-xs); padding: 0 var(--space-related); border: 1px solid var(--border); border-radius: var(--radius-full); background: var(--background); color: var(--text-secondary); font: var(--hint); letter-spacing: var(--hint-tracking); cursor: pointer; }
+.option:hover { color: var(--foreground); }
+.option[data-on] { border-color: var(--foreground); background: var(--foreground); color: var(--background); }
+.toggle { display: flex; align-items: center; justify-content: space-between; color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+
+/* 3: pick by picture. Each option is a tile with the component drawn in it. */
+.pictures { display: grid; gap: var(--space-group); }
+.pictureRow { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: var(--space-group); align-items: start; }
+.rowName { padding-top: var(--space-related); color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: var(--space-tight); }
+.tile { display: grid; gap: var(--space-tight); justify-items: center; padding: var(--space-related) var(--space-tight) var(--space-tight); border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); cursor: pointer; }
+.tile:hover { border-color: var(--border-strong); }
+.tile[data-on] { box-shadow: 0 0 0 1px var(--foreground); border-color: var(--foreground); }
+.tileView { display: flex; align-items: center; justify-content: center; height: 44px; pointer-events: none; }
+.tileName { color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+.tile[data-on] .tileName { color: var(--foreground); }
+.flagRow { display: flex; flex-wrap: wrap; gap: var(--space-section); padding-top: var(--space-tight); }
+.flagRow .toggle { gap: var(--space-related); }
+
+/* 4: written as code. Values are buttons; a flag that is off is crossed out. */
+.code { position: relative; padding: var(--space-group) var(--space-inset); border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface); font-family: var(--font-mono); font-size: var(--text-sm); line-height: 1.9; color: var(--text-secondary); }
+.tag { color: var(--foreground); }
+.attr { padding-left: 2ch; }
+.attrName { color: var(--text-secondary); }
+.token { padding: 0 var(--space-hair); border: 0; border-radius: var(--radius-control); background: color-mix(in oklab, var(--accent) 12%, transparent); color: var(--accent); font: inherit; cursor: pointer; }
+.token:hover { background: color-mix(in oklab, var(--accent) 20%, transparent); }
+.flag { padding: 0; border: 0; background: none; color: var(--text-muted); font: inherit; text-decoration: line-through; cursor: pointer; }
+.flag[data-on] { color: var(--accent); text-decoration: none; }
+.words { min-width: 4ch; padding: 0 var(--space-hair); border: 0; border-radius: var(--radius-control); background: color-mix(in oklab, var(--foreground) 6%, transparent); color: var(--foreground); font: inherit; }
+.words:focus { outline: 2px solid var(--accent); }
+.codeHint { position: absolute; right: var(--space-inset); bottom: var(--space-group); margin: 0; color: var(--text-muted); font: var(--hint); font-family: var(--font-body); letter-spacing: var(--hint-tracking); }
+
+/* 5: one row of pills under the stage. */
+.pills { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-tight); }
+.pillName { color: var(--text-muted); }
+.pillRule { width: 1px; height: 16px; margin: 0 var(--space-tight); background: var(--border); }
