@@ -1,0 +1,19 @@
+/* Silicon UI Lab's chrome: compact, the tokens' defaults, and the docs site's wordmark. */
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--background); color: var(--foreground); font: var(--small); letter-spacing: var(--small-tracking); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+/* Content starts where the page bar's title does. */
+:root { --lab-inset: calc(var(--space-inset) + var(--space-hair)); }
+
+.brand { display: inline-flex; min-width: 0; align-items: center; gap: var(--space-group); margin: calc(var(--space-related) * -1); padding: var(--space-related); border-radius: var(--radius-container); color: var(--foreground); font: var(--label); letter-spacing: var(--tracking-body); text-decoration: none; }
+.brand:focus-visible { --focus-outline-offset: -2px; background: var(--surface-muted); }
+.brand-mark { display: grid; width: 18px; height: 18px; flex: none; place-items: center; }
+.brand-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.brand-text b { color: var(--text-muted); font-weight: var(--weight-medium); }
+
+/* The index: one row per experiment. */
+.index { display: grid; max-width: 40rem; padding: var(--space-group) calc(var(--lab-inset) - var(--space-group)); gap: var(--space-tight); }
+.index a { display: grid; gap: var(--space-hair, 2px); padding: var(--space-related) var(--space-group); border-radius: var(--radius-control); corner-shape: var(--corner-shape); text-decoration: none; }
+.index a:hover { background: var(--surface-muted); }
+.index b { font: var(--label); letter-spacing: var(--label-tracking); }
+.index span { color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }

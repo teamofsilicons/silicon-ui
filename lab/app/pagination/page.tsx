@@ -20,6 +20,7 @@ import { useId, useState, type CSSProperties, type ReactNode } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { Pagination } from "@/registry/components/pagination/pagination";
+import { PageBar } from "@/registry/components/page-bar/page-bar";
 import styles from "./page.module.css";
 
 const total = 472, perPage = 20, pageCount = Math.ceil(total / perPage);
@@ -122,24 +123,23 @@ function MenuRow({ menu, current, hint, onClick, children }: { menu: string; cur
 }
 
 const versions = [
-  { n: 1, title: "Today", note: "Pagination as it ships: 32px buttons, the current page a raised card with a border and a shadow that slides between pages, numbers that slide like a belt when the window moves, 16px arrows beside 12px numbers, and no sign of how many pages there are.", View: Today },
-  { n: 2, title: "Quiet window", note: "The same five numbers, quiet: 24px, the current page a muted fill and a semibold number, no shadow and no sliding, numbers tabular and centred on their capitals, arrows by the chevron rule and grey until reached.", View: QuietWindow },
-  { n: 3, title: "With ends", note: "As 2, with the first and last page always there and … for the pages between, so you see how far it goes: 1 … 6 7 8 9 10 … 24. A gap of one page shows the page instead of …. Starts on page 8.", View: WithEnds },
-  { n: 4, title: "Range", note: "No page numbers: what you are looking at and how many there are, then the arrows. The densest, for the foot of a table, as mail and issue trackers do. The range is announced when it changes.", View: Range },
-  { n: 5, title: "Page menu", note: "\"Page 3 of 24 ▾\" opens every page in a native popover, each with the invoices it holds, the current one a row fill (the Filter toolbar's menu); the arrows step one page.", View: PageMenu },
+  { n: 1, title: "Today", note: "As shipped.", View: Today },
+  { n: 2, title: "Quiet window", note: "24px, a fill for the current page.", View: QuietWindow },
+  { n: 3, title: "With ends", note: "First and last always there.", View: WithEnds },
+  { n: 4, title: "Range", note: "41–60 of 472, and arrows.", View: Range },
+  { n: 5, title: "Page menu", note: "Every page in a native menu.", View: PageMenu },
 ];
 
 /** Pagination lab: every version side by side. Not linked from the site. */
 export default function PaginationLab() {
-  return <main className={styles.page}>
-    <header className={styles.head}>
-      <h1>Pagination lab</h1>
-      <p>Silicon UI&apos;s Pagination redesigned with the patterns from the last two months: quieter, compact but not cramped, measured, calm motion, native HTML, and context. Each version pages through the docs demo&apos;s 472 invoices, 20 a page.</p>
-    </header>
+  return <>
+  <PageBar title="Pagination" />
+  <main className={styles.page}>
     {versions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
       <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
       <p>{note}</p>
       <div className={styles.stage}><View /></div>
     </section>)}
-  </main>;
+  </main>
+  </>;
 }

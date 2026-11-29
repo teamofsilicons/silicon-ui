@@ -20,6 +20,7 @@ import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 
 import { Chip, type ChipTone } from "@/registry/components/chip/chip";
 import { MetricCard } from "@/registry/components/metric-card/metric-card";
+import { PageBar } from "@/registry/components/page-bar/page-bar";
 import styles from "./page.module.css";
 
 type Metric = { label: string; value: number; suffix?: string; prefix?: string; context: string; change?: string; good?: "up" | "down" };
@@ -88,24 +89,23 @@ function ByMeaning() {
 }
 
 const versions: { n: number; title: string; note: ReactNode; View: () => ReactNode }[] = [
-  { n: 1, title: "Today", note: "MetricCard as it ships: a bordered card with a shadow, large corners and roomy padding; the number counts up when it scrolls into view and the words blur in; the change is a tinted pill, green or red by its sign, so \"Spend −4%\" is red.", View: Today },
-  { n: 2, title: "Quiet card", note: "A hairline and no shadow, 16px inside. The label is 12px grey, the number the loudest thing (tabular, its unit on the number's baseline), the change a 20px Chip beside it, the context a muted caption. The number is simply there: no counting, no blur. A real minus sign, so changes line up.", View: Quiet },
-  { n: 3, title: "One strip", note: "The same metrics in one hairline box, parted by hairlines: a dashboard's header reads as one thing, not four cards.", View: Strip },
-  { n: 4, title: "Rows", note: "The densest: a metric per 32px row, the label left, the number and its change right. The context is left out; for a sidebar or a panel beside a list.", View: Rows },
-  { n: 5, title: "Change by meaning", note: "As 2, but the change is coloured by whether it is better: Spend −4% is green because spending less is good, with an arrow for the direction. It needs one new prop, good: \"up\" | \"down\"; a change without it stays neutral. Screen readers hear \"−4%, better\".", View: ByMeaning },
+  { n: 1, title: "Today", note: "As shipped.", View: Today },
+  { n: 2, title: "Quiet card", note: "Hairline, no shadow, the number loudest.", View: Quiet },
+  { n: 3, title: "One strip", note: "One box, hairlines between.", View: Strip },
+  { n: 4, title: "Rows", note: "One 32px row each.", View: Rows },
+  { n: 5, title: "Change by meaning", note: "Coloured by better or worse.", View: ByMeaning },
 ];
 
 /** Metric card lab: every version side by side. Not linked from the site. */
 export default function MetricsLab() {
-  return <main className={styles.page}>
-    <header className={styles.head}>
-      <h1>Metric card lab</h1>
-      <p>Silicon UI&apos;s MetricCard redesigned with the patterns: quieter, compact but not cramped, measured, calm motion, and changes coloured by meaning. Each version shows the docs demo&apos;s four metrics.</p>
-    </header>
+  return <>
+  <PageBar title="Metric card" />
+  <main className={styles.page}>
     {versions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
       <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
       <p>{note}</p>
       <div className={styles.stage}><View /></div>
     </section>)}
-  </main>;
+  </main>
+  </>;
 }

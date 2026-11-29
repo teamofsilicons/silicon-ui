@@ -34,7 +34,9 @@
     "build:inventory": "node scripts/build-inventory.mjs",
     "check:component": "node scripts/check-component.mjs",
     "check:experimental": "node scripts/check-experimental.mjs",
-    "audit:focus": "node scripts/audit-focus.mjs"
+    "audit:focus": "node scripts/audit-focus.mjs",
+    "lab:dev": "next dev lab --port 3135",
+    "lab:build": "next build lab"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.0",

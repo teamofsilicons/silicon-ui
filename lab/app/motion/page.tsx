@@ -26,13 +26,14 @@ import { Chip, ChipButton, type ChipTone } from "@/registry/components/chip/chip
 import { FilterToolbar, type FilterChip, type FilterField } from "@/registry/components/filter-toolbar/filter-toolbar";
 import { ListRow, ListRowText, SelectableList } from "@/registry/components/list-row/list-row";
 import { TextMorph } from "@/registry/components/text-morph/text-morph";
+import { PageBar } from "@/registry/components/page-bar/page-bar";
 import styles from "./page.module.css";
 
 const cx = (...names: (string | false | undefined)[]) => names.filter(Boolean).join(" ");
 
 /** A motion span over `rect` inside a position: relative box. It appears in place (initial={false}) and springs to each
  *  new rect after that. */
-function Fill({ rect, className }: { rect: FluidRect | null; className: string }) {
+function Fill({ rect, className }: { rect: FluidRect | null; className?: string }) {
   const reduced = useReducedMotion() ?? false;
   const glide = !reduced;
   if (!rect) return null;
@@ -257,37 +258,36 @@ function Pair({ without, withMotion }: { without: ReactNode; withMotion: ReactNo
 const sections: { title: string; note: string; body: ReactNode }[] = [
   {
     title: "Filter toolbar",
-    note: "Pick a value, then pick another. With motion: the value morphs letter by letter as the chip springs to its new width (TextMorph); a hairline chip eases to its tint when it gets a value; the menu rises 4px and fades in (CSS on the native popover); one highlight glides between the menu's rows for the pointer and jumps for the keyboard (fluid hover, as every Silicon UI menu); Clear springs in and out.",
+    note: "Pick a value, then another.",
     body: <Pair without={<FilterToday />} withMotion={<FilterMoving />} />,
   },
   {
     title: "List row",
-    note: "Move the pointer down the list, then pick rows. With motion: one hover fill glides between rows (fluid hover, the fast tier), and the selected fill springs from the old row to the new one (the moderate tier), instead of each row lighting up on its own.",
+    note: "Move down the list, then pick rows.",
     body: <Pair without={<ListToday />} withMotion={<ListMoving />} />,
   },
   {
     title: "Pagination",
-    note: "Step through the pages with the arrows. With motion: the current page's fill springs to the new page; when the window of numbers moves, the numbers slide 8px and fade, a calm version of today's belt.",
+    note: "Step with the arrows.",
     body: <Pair without={<Pages />} withMotion={<Pages moving />} />,
   },
   {
     title: "Metric card",
-    note: "Press Next week. With motion: the number counts to its new value on the expressive spring (the tier Silicon UI keeps for counters) and the change morphs letter by letter; no blur, and nothing moves when you first arrive.",
+    note: "Press Next week.",
     body: <Metrics />,
   },
 ];
 
 /** Motion lab: each piece now, and with Silicon UI's motion. Not linked from the site. */
 export default function MotionLab() {
-  return <main className={styles.page}>
-    <header className={styles.head}>
-      <h1>Motion lab</h1>
-      <p>Today&apos;s redesigns shipped or were drawn with no motion. Silicon UI&apos;s history adds and refines motion, so each piece is shown as it is now and with Silicon UI&apos;s motion: its spring tiers, the gliding highlight, morphing text and counters. Reduced motion turns it off, as everywhere.</p>
-    </header>
+  return <>
+  <PageBar title="Motion" />
+  <main className={styles.page}>
     {sections.map(s => <section key={s.title} className={styles.section}>
       <h2>{s.title}</h2>
       <p>{s.note}</p>
       {s.body}
     </section>)}
-  </main>;
+  </main>
+  </>;
 }
