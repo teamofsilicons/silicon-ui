@@ -22,9 +22,9 @@ export const experiments = [
 
 const groups = ["Foundation", "Components", "Pages"] as const;
 
-/** The sidebar's catalogue: only the lab's experiments. */
-export const labNav: NavCategory[] = [{
-  title: "Lab",
+/** The sidebar's catalogue: Foundation, Components and Pages, each a top-level section. */
+export const labNav: NavCategory[] = groups.map(title => ({
+  title,
   kind: "component",
-  groups: groups.map(title => ({ title, items: experiments.filter(e => e.group === title).map(({ name, title, description }) => ({ name, title, description })) })),
-}];
+  groups: [{ title: "", items: experiments.filter(e => e.group === title).map(({ name, title, description }) => ({ name, title, description })) }],
+}));

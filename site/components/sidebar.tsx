@@ -108,7 +108,7 @@ function SiteNav({ sections, query, docs }: { sections: Section[]; query: string
  * The index: Docs, then Components and Blocks with their counts, each category and group a collapsible NavSection.
  * A search opens every section that has a match.
  */
-function TreeNav({ nav, query, docs }: { nav: NavCategory[]; query: string; docs: Doc[] }) {
+function TreeNav({ nav, query, docs, roots = true }: { nav: NavCategory[]; query: string; docs: Doc[]; roots?: boolean }) {
   const pathname = usePathname();
   const active = pathname.replace(/\/$/, "") || "/";
   const { closeMenu, place } = useAppShell();
@@ -140,8 +140,9 @@ function TreeNav({ nav, query, docs }: { nav: NavCategory[]; query: string; docs
   return <SiliconProvider link={Link}>
     <NavList label="Silicon UI" onNavigate={closeMenu}>
       {!searching && docs.map(doc => <NavItem key={doc.href} href={doc.href} icon={doc.icon} active={active === doc.href}>{doc.title}</NavItem>)}
-      {components.length > 0 && <NavSection label="Components" icon={<Component {...ICON} />} trailing={count(components)}>{categories(components)}</NavSection>}
-      {blocks.length > 0 && <NavSection label="Blocks" icon={<LayoutTemplate {...ICON} />} trailing={count(blocks)}>{categories(blocks)}</NavSection>}
+      {!roots && categories(visible)}
+      {roots && components.length > 0 && <NavSection label="Components" icon={<Component {...ICON} />} trailing={count(components)}>{categories(components)}</NavSection>}
+      {roots && blocks.length > 0 && <NavSection label="Blocks" icon={<LayoutTemplate {...ICON} />} trailing={count(blocks)}>{categories(blocks)}</NavSection>}
     </NavList>
   </SiliconProvider>;
 }
@@ -187,7 +188,7 @@ function Appearance() {
 }
 
 /** The site's frame: Silicon UI's AppShell, with a search field that filters the catalogue in its sidebar. */
-export function SiteShell({ nav, children, product = "UI", docs = siteDocs, links, storageKey = "silicon-ui-site-sidebar" }: {
+export function SiteShell({ nav, children, product = "UI", docs = siteDocs, links, storageKey = "silicon-ui-site-sidebar", roots = true }: {
   nav: NavCategory[];
   children: ReactNode;
   /** The product after "Team of Silicons" in the wordmark: "UI" for the docs, "Lab" for Silicon UI Lab. */
@@ -197,6 +198,8 @@ export function SiteShell({ nav, children, product = "UI", docs = siteDocs, link
   /** The foot's links; defaults to GitHub, npm and llms.txt. */
   links?: ReactNode;
   storageKey?: string;
+  /** The tree's Components and Blocks roots. Off, the categories are the top level (Silicon UI Lab: Foundation, Components, Pages). */
+  roots?: boolean;
 }) {
   const [query, setQuery] = useState("");
   const { sidebar } = useAppearance();
@@ -225,7 +228,7 @@ export function SiteShell({ nav, children, product = "UI", docs = siteDocs, link
     brandMark={brandMarkOf(product)}
     rail
     search={<Search query={query} onQuery={setQuery} first={sections[0]?.entries[0]?.href} field={field} />}
-    nav={sidebar === "tree" ? <TreeNav nav={nav} query={q} docs={docs} /> : <SiteNav sections={sections} query={q} docs={docs} />}
+    nav={sidebar === "tree" ? <TreeNav nav={nav} query={q} docs={docs} roots={roots} /> : <SiteNav sections={sections} query={q} docs={docs} />}
     account={<Appearance />}
     links={links ?? <>
       <ButtonLink href="https://github.com/teamofsilicons/silicon-ui" variant="soft" size="xs" target="_blank" rel="noreferrer">GitHub</ButtonLink>

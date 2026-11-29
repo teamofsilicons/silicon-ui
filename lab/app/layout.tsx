@@ -31,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en" className={allo.variable} data-theme="light" data-accent="tos" data-corners="squircle" suppressHydrationWarning>
     <head><script dangerouslySetInnerHTML={{ __html: appearance }} /></head>
     <body>
-      <SiteShell nav={labNav} product="Lab" docs={[]} links={links} storageKey="silicon-ui-lab-sidebar">{children}</SiteShell>
+      <SiteShell nav={labNav} product="Lab" docs={[]} links={links} storageKey="silicon-ui-lab-sidebar" roots={false}>{children}</SiteShell>
     </body>
   </html>;
 }
