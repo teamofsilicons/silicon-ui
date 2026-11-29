@@ -1,10 +1,15 @@
+import { createElement } from "react";
+import { Spline, SwatchBook, Type, type LucideIcon } from "lucide-react";
+
 import type { NavCategory } from "../../site/lib/catalog";
+
+const icon = (Icon: LucideIcon) => createElement(Icon, { size: 16, strokeWidth: 2 });
 
 /** The components iterated on in the lab, as the docs site's sidebar groups them. */
 export const experiments = [
-  { name: "typography", title: "Typography", group: "Foundation", description: "Allo, nine roles." },
-  { name: "colors", title: "Colors", group: "Foundation", description: "Accounts' colours and the tones." },
-  { name: "motion", title: "Motion", group: "Foundation", description: "Today's redesigns, now and with Silicon UI's motion." },
+  { name: "typography", title: "Typography", group: "Foundation", icon: icon(Type), description: "Allo, nine roles." },
+  { name: "colors", title: "Colors", group: "Foundation", icon: icon(SwatchBook), description: "Accounts' colours and the tones." },
+  { name: "motion", title: "Motion", group: "Foundation", icon: icon(Spline), description: "Today's redesigns, now and with Silicon UI's motion." },
   { name: "account-menu", title: "Account menu", group: "Components", description: "The sidebar's account row." },
   { name: "app-shell", title: "App shell", group: "Components", description: "Sidebar, page box and rail." },
   { name: "badge", title: "Badge", group: "Components", description: "Drawn as a chip." },
@@ -26,5 +31,5 @@ const groups = ["Foundation", "Components", "Pages"] as const;
 export const labNav: NavCategory[] = groups.map(title => ({
   title,
   kind: "component",
-  groups: [{ title: "", items: experiments.filter(e => e.group === title).map(({ name, title, description }) => ({ name, title, description })) }],
+  groups: [{ title: "", items: experiments.filter(e => e.group === title).map(e => ({ name: e.name, title: e.title, description: e.description, icon: "icon" in e ? e.icon : undefined })) }],
 }));

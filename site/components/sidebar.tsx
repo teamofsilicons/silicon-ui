@@ -40,13 +40,13 @@ const brandOf = (product: string) => <Link href="/" className="brand" aria-label
 /** The glyph alone, for the sidebar's rail. */
 const brandMarkOf = (product: string) => <Link href="/" className="brand" aria-label={`Team of Silicons ${product}, home`}><span className="brand-mark"><Glyph /></span></Link>;
 
-type Entry = { href: string; title: string; keywords: string };
+type Entry = { href: string; title: string; keywords: string; icon?: ReactNode };
 type Section = { title: string; entries: Entry[] };
 
 /** The sidebar's sections: each component group (Buttons, Text fields, Charts…), then every block in one list. */
 function sectionsOf(nav: NavCategory[]): Section[] {
   const entry = (item: NavCategory["groups"][number]["items"][number], ...more: (string | null | undefined)[]) =>
-    ({ href: `/${item.name}`, title: item.title, keywords: [item.title, item.name, item.description, ...more].filter(Boolean).join(" ").toLowerCase() });
+    ({ href: `/${item.name}`, title: item.title, icon: item.icon, keywords: [item.title, item.name, item.description, ...more].filter(Boolean).join(" ").toLowerCase() });
   const components = nav.filter(category => category.kind === "component").flatMap(category => category.groups.map(group => ({
     title: group.title || category.title,
     entries: group.items.map(item => entry(item, group.title, category.title)),
@@ -98,7 +98,7 @@ function SiteNav({ sections, query, docs }: { sections: Section[]; query: string
     <NavList label="Silicon UI" onNavigate={closeMenu}>
       {!searching && docs.map(doc => <NavItem key={doc.href} href={doc.href} icon={doc.icon} active={active === doc.href}>{doc.title}</NavItem>)}
       {sections.map(section => <NavSection key={section.title} label={section.title}>
-        {section.entries.map(entry => <NavItem key={entry.href} href={entry.href} active={active === entry.href}>{entry.title}</NavItem>)}
+        {section.entries.map(entry => <NavItem key={entry.href} href={entry.href} icon={entry.icon} active={active === entry.href}>{entry.title}</NavItem>)}
       </NavSection>)}
     </NavList>
   </SiliconProvider>;
@@ -125,7 +125,7 @@ function TreeNav({ nav, query, docs, roots = true }: { nav: NavCategory[]; query
   const count = (categories: NavCategory[]) => categories.reduce((n, c) => n + c.groups.reduce((m, g) => m + g.items.length, 0), 0);
   // While searching every section with a match is open; otherwise each keeps its own state.
   const open = searching ? true : undefined;
-  const rows = (items: NavCategory["groups"][number]["items"]) => items.map(item => <NavItem key={item.name} href={`/${item.name}`} active={active === `/${item.name}`}>{item.title}</NavItem>);
+  const rows = (items: NavCategory["groups"][number]["items"]) => items.map(item => <NavItem key={item.name} href={`/${item.name}`} icon={item.icon} active={active === `/${item.name}`}>{item.title}</NavItem>);
   const categories = (list: NavCategory[]) => list.map(category => <NavSection key={category.title} label={category.title} trailing={count([category])} collapsible open={open}>
     {category.groups.map(group => group.title
       ? <NavSection key={group.title} label={group.title} trailing={group.items.length} collapsible open={open}>{rows(group.items)}</NavSection>

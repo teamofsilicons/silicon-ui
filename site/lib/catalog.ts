@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import data from "../generated/catalog.json";
 
 export type ControlKind =
@@ -51,7 +52,7 @@ export interface Item {
   files: ItemFile[];
 }
 
-export interface NavEntry { name: string; title: string; description: string }
+export interface NavEntry { name: string; title: string; description: string; icon?: ReactNode }
 export interface NavGroup { title: string | null; items: NavEntry[] }
 export interface NavCategory { title: string; kind: "component" | "block"; groups: NavGroup[] }
 
