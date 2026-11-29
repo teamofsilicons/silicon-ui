@@ -97,6 +97,14 @@ function describeExtends(text: string) {
   return <><code>{omit[1]}</code>, except {omit[2]!.split(" | ").map((name, index) => <span key={name}>{index ? ", " : ""}<code>{name.replace(/"/g, "")}</code></span>)}</>;
 }
 
+/** A tag's colour: one of Chip's tones, the same for a tag on every page. */
+const tagTones = ["blue", "violet", "green", "amber", "orange", "coral", "rose"] as const;
+function toneOf(tag: string) {
+  let hash = 0;
+  for (const char of tag) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return tagTones[hash % tagTones.length];
+}
+
 export function ItemPage({ item, related }: { item: Item; related: NavEntry[] }) {
   const demo = useDemo(item.name);
   const [tab, setTab] = useState<"preview" | "code">("preview");
@@ -187,7 +195,7 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
   const toolbar = <div className="stage-toolbar">
     <span className="stage-status">{demo === null ? "Loading…" : demo === "missing" ? "No demo yet" : "Live"}</span>
-    <SegmentedControl label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />
+    <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />
     <Tooltip content="Replay"><Button variant="ghost" size="sm" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
     <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="sm" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
   </div>;
@@ -197,20 +205,23 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
     <div className="page">
     <article className="content">
       <h1 className="item-title">{item.title}</h1>
-      <p className="lede">{item.description}</p>
-      {item.tags.length > 0 && <div className="tags">{item.tags.map(tag => <Badge key={tag} size="sm">{tag[0]!.toUpperCase() + tag.slice(1)}</Badge>)}</div>}
+      <p className="lede item-lede">{item.description}</p>
+      {item.tags.length > 0 && <div className="tags">{item.tags.map(tag => <Badge key={tag} size="sm" tone={toneOf(tag)}>{tag[0]!.toUpperCase() + tag.slice(1)}</Badge>)}</div>}
       <div className="title-row">
         <CopyCommand command={install} />
       </div>
 
       <section id="preview" className="section">
         <Tabs value={tab} onValueChange={value => setTab(value as "preview" | "code")} className="view-tabs">
-          <TabsList aria-label="View">
-            <TabsTrigger value="preview"><span className="tab-label"><Eye size={15} aria-hidden="true" />Preview</span></TabsTrigger>
-            <TabsTrigger value="code"><span className="tab-label"><Code2 size={15} aria-hidden="true" />Code</span></TabsTrigger>
-          </TabsList>
+          <div className="view-bar">
+            <TabsList aria-label="View">
+              <TabsTrigger value="preview"><span className="tab-label"><Eye size={15} aria-hidden="true" />Preview</span></TabsTrigger>
+              <TabsTrigger value="code"><span className="tab-label"><Code2 size={15} aria-hidden="true" />Code</span></TabsTrigger>
+            </TabsList>
+            {tab === "preview" && !fullscreen && toolbar}
+          </div>
           <TabsContent value="preview">
-            <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={toolbar} frame={frame} fullscreen={fullscreen}>
+            <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
               {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
             </Stage>
             {ready && (controls.length > 0 || Object.keys(callbacks).length > 0) && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} events={events} hasCallbacks={Object.keys(callbacks).length > 0} onClearEvents={() => setEvents([])} />}
@@ -230,22 +241,22 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
 
       {hasExamples && ready && <section id="examples" className="section">
         <h2>Examples</h2>
-        {variantProps.map((doc, i) => <div key={doc.name} className="example">
-          <h3>{i + 1} · <code>{doc.name}</code></h3>
+        {variantProps.map(doc => <div key={doc.name} className="example">
+          <h3>{doc.name[0]!.toUpperCase() + doc.name.slice(1)}</h3>
           <div className="variant-grid">
             {(doc.control?.kind === "enum" ? doc.control.options : []).map(option => {
               const value = doc.control?.kind === "enum" && doc.control.numeric ? Number(option) : option;
               return <figure key={option} className="variant">
                 <Stage layout={layout}><Boundary resetKey={`${item.name}:${doc.name}:${option}`}><Render demo={ready} props={{ ...merged, [doc.name]: value }} /></Boundary></Stage>
-                <figcaption><code>{option}</code></figcaption>
+                <figcaption>{option}</figcaption>
               </figure>;
             })}
           </div>
         </div>)}
-        {ready.examples?.map((example, i) => {
-          // As in Silicon UI Lab: each example is a number, a short title and its stage; the words are its tip.
+        {ready.examples?.map(example => {
+          // As in Silicon UI Lab: each example is a short title and its stage; the words are its tip.
           return <div key={example.title} className="example">
-            <h3 title={example.description}>{variantProps.length + i + 1} · {example.title}</h3>
+            <h3 title={example.description}>{example.title}</h3>
             <Stage layout={example.stage?.layout ?? layout} minHeight={example.stage?.minHeight}><Boundary resetKey={`${item.name}:${example.title}`}><ExampleView render={example.render} /></Boundary></Stage>
           </div>;
         })}

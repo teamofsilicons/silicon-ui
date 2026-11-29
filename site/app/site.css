@@ -343,3 +343,29 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 /* The component's name heads the body, then its description, then its tags. */
 .item-title { margin: 0 0 var(--space-related); font: var(--h1); letter-spacing: var(--h1-tracking); }
 .content > .tags { margin: calc(var(--space-related) - var(--space-comfort)) 0 var(--space-comfort); }
+
+/* Trial: the description at 14px; no line above the preview; the view tabs as wide as their tabs, with the preview's
+   controls beside them instead of inside the stage. */
+.item-lede { font: var(--small); line-height: var(--leading-read); letter-spacing: var(--small-tracking); margin-bottom: var(--space-group); }
+.content > .tags { margin: 0 0 var(--space-comfort); }
+#preview.section { margin-top: var(--space-section); padding-top: 0; border-top: 0; }
+.view-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); flex-wrap: wrap; }
+.view-bar > :first-child { flex: 0 0 auto; width: auto; }
+.view-bar .stage-toolbar { position: static; }
+
+/* Trial: the props panel as a compact inspector. One row per prop, its name on the left (12px mono, muted) and a
+   small control on the right, 32px rows with a hairline between, two columns where there is room. */
+.controls.controls { --control-height-md: var(--control-height-sm); --control-height-sm: 28px; margin-top: var(--space-related); padding: 0; background: transparent; }
+.controls .controls-head { min-height: 32px; margin: 0; padding: 0 var(--space-related) 0 var(--space-group); border-bottom: 1px solid var(--border); color: var(--text-secondary); font: var(--caption); letter-spacing: var(--caption-tracking); text-transform: none; }
+.controls .controls-grid { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0; align-items: stretch; }
+.controls .control { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: var(--space-group); min-height: 40px; padding: var(--space-tight) var(--space-group); border-bottom: 1px solid var(--border); }
+.controls .control-name { overflow: hidden; color: var(--text-secondary); font: var(--hint); font-family: var(--font-mono); text-overflow: ellipsis; white-space: nowrap; }
+.controls .control-value { display: flex; justify-content: flex-start; min-width: 0; }
+.controls .control-value > * { flex: 1 1 auto; min-width: 0; }
+.controls .control-value[data-fit] > * { flex: 0 0 auto; }
+.controls.controls { overflow: hidden; }
+.controls .controls-grid { margin-bottom: -1px; }
+.controls .control-value label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.controls .events { margin: 0; padding: 0 var(--space-group) var(--space-group); border-top: 0; }
+.controls .events .controls-head { margin: 0 calc(var(--space-group) * -1) var(--space-related); }
+.variant figcaption { font: var(--hint); letter-spacing: var(--hint-tracking); }
