@@ -401,3 +401,5 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .code-stage[data-fullscreen] > .stage-toolbar { position: fixed; top: 10px; right: 10px; z-index: 1; }
 .stage-toolbar .stage-copy.stage-copy { height: 30px; min-height: 0; padding: 0 var(--space-group) 0 var(--space-related); border: 1px solid var(--border); border-radius: 15px; corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); font: var(--caption); }
 .stage-toolbar .stage-copy.stage-copy:hover { color: var(--foreground); }
+/* Full screen: the actions sit inside the stage's toolbar, beside Desktop/Phone, not on top of it. */
+.stage-toolbar .stage-toolbar { position: static; }
