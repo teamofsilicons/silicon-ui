@@ -4,6 +4,10 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ## Unreleased
 
+### Added
+
+- **[Segmented control](https://ui.teamofsilicons.com/segmented-control)'s options take an `icon` (Anil).** Drawn before the label, 14px at `xs` and 16px at `sm`, in the label's colour, as in the docs site's Preview/Code and Desktop/Phone switches.
+
 ### Changed
 
 - **[App shell](https://ui.teamofsilicons.com/app-shell)'s rail leaves out what has no icon (Anil).** A [Nav list](https://ui.teamofsilicons.com/nav-list) row without an icon used to show its initials in the rail, and so did a section without an icon that opens in a flyout; letters like "B" or "FB" stood for nothing. Both are now left out of the rail: give a row or section an `icon` to keep it there. Unfolding the sidebar (or search) still reaches every row, and phones always get the whole sidebar.

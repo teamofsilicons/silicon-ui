@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
-import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
+import { Code2, Eye, Maximize2, Minimize2, Monitor, RotateCcw, Smartphone } from "lucide-react";
 
 import { Badge } from "@/registry/components/badge/badge";
 import { Button } from "@/registry/components/button/button";
@@ -231,7 +231,7 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   }, [demoMin, tab]);
 
   const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
-  const widthSwitch = <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />;
+  const widthSwitch = <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop", icon: <Monitor strokeWidth={2} /> }, { value: "mobile", label: "Phone", icon: <Smartphone strokeWidth={2} /> }]} />;
   const actions = <div className="stage-toolbar">
     <Tooltip content="Replay"><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
     <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="xs" className="stage-icon" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
@@ -259,7 +259,7 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
         <div className="view-tabs">
           <div className="view-bar">
             <div className="view-switches">
-              <SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]} />
+              <SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview", icon: <Eye strokeWidth={2} /> }, { value: "code", label: "Code", icon: <Code2 strokeWidth={2} /> }]} />
               {tab === "preview" && !fullscreen && widthSwitch}
               {tab === "code" && fileSwitch}
             </div>

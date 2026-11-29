@@ -19,3 +19,7 @@
 .root[data-size="xs"] .button { min-height: var(--control-height-xs); padding: 0 var(--space-related); font-size: var(--text-xs); }
 @media (max-width: 380px) { .button { padding: 0 var(--space-group); } }
 @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+/* An option's icon: before the label, a step closer than the label's other parts, its colour the label's. */
+.icon { display: inline-flex; margin-inline-end: calc(var(--space-tight) - var(--space-related)); }
+.icon svg { width: 16px; height: 16px; }
+.root[data-size="xs"] .icon svg { width: 14px; height: 14px; }
