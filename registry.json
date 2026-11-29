@@ -2634,7 +2634,7 @@
       "name": "filter-toolbar",
       "type": "registry:ui",
       "title": "Filter toolbar",
-      "description": "Keep collection filters close and easy to reset.",
+      "description": "Every field of a collection as a chip that opens its values, with Clear at the end.",
       "categories": [
         "data"
       ],
@@ -2643,7 +2643,9 @@
         "motion"
       ],
       "registryDependencies": [
-        "https://ui.teamofsilicons.com/r/silicon-motion-tokens.json"
+        "https://ui.teamofsilicons.com/r/silicon-motion-tokens.json",
+        "https://ui.teamofsilicons.com/r/chip.json",
+        "https://ui.teamofsilicons.com/r/button.json"
       ],
       "files": [
         {

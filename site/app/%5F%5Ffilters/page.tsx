@@ -120,7 +120,7 @@ const compactVersions = [
 ];
 
 const versions = [
-  { n: 1, title: "Today", note: "FilterToolbar as it ships: outlined pills in a box, Add filter and Clear all at the end.", View: Today },
+  { n: 1, title: "FilterToolbar, as it now ships", note: "This renders Silicon UI's FilterToolbar from source, which is now version 7 below (0.9.0). Before 0.9.0 it was outlined pills in a box with Add filter and Clear all at the end.", View: Today },
   { n: 2, title: "Workbench's line", note: "Add filter first, a tinted chip per filter (Field · Value ×), no box, Clear all from two filters. Pressing a chip removes it.", View: WorkbenchLine },
   { n: 3, title: "Split chip", note: "As 2, but the chip has two parts: the value opens its menu to change it in place, the × removes it.", View: SplitChip },
   { n: 4, title: "Chip opens a menu", note: "As 2, but pressing the chip opens its values, with Remove filter at the foot; a chevron says it opens.", View: MenuChip },

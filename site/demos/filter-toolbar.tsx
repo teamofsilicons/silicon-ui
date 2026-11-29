@@ -44,13 +44,13 @@ export default defineDemo<FilterToolbarProps>({
       />
     </div>;
   },
-  stage: { layout: "fill", minHeight: 340 },
+  stage: { minHeight: 280 },
   examples: [
     {
-      title: "Without a menu",
-      description: "Leave out addFilter to show only the applied chips, for filters set elsewhere on the page.",
+      title: "Without fields",
+      description: "Leave out addFilter to show only the applied filters, for filters set elsewhere on the page: each is a chip that removes itself when pressed.",
       render: () => <AppliedOnly />,
-      stage: { layout: "fill" },
+
     },
   ],
   usage: `const [filters, setFilters] = useState<FilterChip[]>([]);

@@ -2,6 +2,16 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-11-29, 0.9.0
+
+### Changed
+
+- **[Filter toolbar](https://ui.teamofsilicons.com/filter-toolbar) is redesigned: every field, always there (Anil).** Chosen in the filter lab from eight versions. Each field is a 24px chip: a hairline "Status ▾" until it has a value, then tinted "Status Escalated ▾", with the field's name muted. Pressing a chip opens its values; the menu starts with "Any status", which removes the filter. There is no Add filter step and no box; Clear comes last once anything is set. Filters with no field in `addFilter` (set elsewhere on the page) show as tinted chips that remove themselves when pressed, and without `addFilter` the line shows only those.
+  - **Native menus.** Each chip is a `<button popovertarget>` and its menu a popover in the top layer, placed under the chip with CSS anchor positioning: opening, Escape, clicking outside and flipping up when there is no room are the browser's. Picking a value is a `popovertargetaction="hide"` button. Script is left for the filter state and the arrow keys.
+  - **Measured, not eyeballed.** Every label is at the body line height, so chips' and Clear's capitals sit on the box's middle. The chevron is the text's size + 2px with a line as thick as the medium text (1.25px at 12px), centred on the capitals. The current value is its row's fill and a semibold label instead of a check at the end, so no count moves. Chips have 10px at their ends and 8px between them.
+  - The props are the same (`filters`, `onRemove`, `onClearAll`, `addFilter`, `label`, `children`); `addFilter.label` and `addFilter.align` no longer do anything here. `FilterMenu`, the two-step Add filter menu, is unchanged.
+- **Releasing as 0.9.0, a minor release**, because Filter toolbar looks and works differently. Apps that use it (Silicon Accounts' kitchen) should look at it after upgrading.
+
 ## 2026-11-28, 0.8.0
 
 ### Fixed

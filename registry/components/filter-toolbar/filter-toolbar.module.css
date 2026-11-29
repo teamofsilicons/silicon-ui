@@ -1,25 +1,83 @@
-.toolbar { position: relative; display: flex; min-height: var(--control-height-lg); align-items: flex-start; justify-content: space-between; gap: var(--space-inset); padding: var(--space-group) var(--space-inset); border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface); }
-/* The frame springs to the chip list height, so a new line of chips opens the toolbar instead of snapping it. */
-.frame { min-width: 0; flex: 1; }
-.chips { position: relative; display: flex; min-width: 0; min-height: var(--control-height-sm); flex-wrap: wrap; align-items: center; gap: var(--space-related); }
-/* The slot clips with a pill radius while it opens, so a growing chip reads as a pill stretching out, never as a hard cut. */
-.slot { display: inline-flex; max-width: 100%; min-width: 0; flex: none; border-radius: var(--radius-full); corner-shape: round; }
-/* --slot-moving is 1 while the slot animates: the chip then ignores the slot width instead of squeezing. */
-.chip { display: inline-flex; max-width: calc(100% + var(--slot-moving, 0) * 100vw); flex: none; min-height: var(--control-height-sm); align-items: center; gap: var(--space-related); padding: 0 var(--space-related) 0 var(--space-group); border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--surface-muted); color: var(--text-secondary); font-size: var(--text-xs); }
-.chipLabel { overflow-x: clip; overflow-y: visible; text-overflow: ellipsis; white-space: nowrap; }
-.value { color: var(--foreground); font-weight: var(--weight-medium); }
-.separator { color: var(--text-secondary); font-weight: var(--weight-regular); }
-.morphText { position: relative; display: inline-flex; overflow-x: clip; overflow-y: visible; white-space: nowrap; vertical-align: bottom; }
-.morphValue { display: inline-block; flex: none; white-space: nowrap; }
-.measure { position: absolute; top: 0; left: 0; visibility: hidden; white-space: nowrap; pointer-events: none; }
-.chip button { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; border: 0; border-radius: var(--radius-full); corner-shape: round; background: transparent; color: var(--text-muted); cursor: pointer; transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-spring) var(--ease-spring); }
-.chip button:active { transform: scale(.96); transition-duration: var(--duration-fast), var(--duration-fast), var(--duration-instant); transition-timing-function: var(--ease-standard), var(--ease-standard), var(--ease-standard); }
-.empty { position: absolute; top: 0; bottom: 0; left: 0; display: flex; max-width: 100%; align-items: center; overflow: hidden; color: var(--text-muted); font-size: var(--text-sm); white-space: nowrap; pointer-events: none; }
-.actions { display: inline-flex; flex: 0 0 auto; align-items: center; gap: var(--space-group); }
-.clear { min-height: var(--control-height-sm); padding: 0 var(--space-group); border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: transparent; color: var(--text-muted); font: inherit; font-size: var(--text-sm); line-height: var(--leading-body); letter-spacing: var(--tracking-body); white-space: nowrap; cursor: pointer; transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard), transform var(--duration-spring) var(--ease-spring); }
-.clearText { display: block; }
-.clear:active { transform: scale(.97); transition-duration: var(--duration-fast), var(--duration-fast), var(--duration-instant); transition-timing-function: var(--ease-standard), var(--ease-standard), var(--ease-standard); }
+/*
+ * The line (filter lab, version 7): one 24px chip per field, 8px apart, with no box around them.
+ * - Chips are Chip's 24px size with 10px at their ends, and their words at the body line height, so the capitals sit on
+ *   the box's middle like Clear's beside them. The field's name is muted, 5px before the value.
+ * - The chevron is the text's size + 2px (14px), its line the medium text's thickness (text size / 9.6, 1.25px) kept
+ *   on screen by a non-scaling stroke, and its middle on the capitals' middle.
+ * - The 10px ends and the 5px after the field's name are this line's own measures (Chip's table steps), not the spacing
+ * scale's, so they are local custom properties as in Chip.
+ */
+.toolbar { --end: 10px; --after-name: 5px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); min-height: var(--control-height-xs); }
+.fieldChip.fieldChip { --pr: var(--end); line-height: var(--leading-body); }
+.fieldName { margin-inline-end: var(--after-name); color: var(--text-muted); }
+.chevron {
+  display: inline-block;
+  width: calc(1em + 2px);
+  height: calc(1em + 2px);
+  margin-inline-start: calc(.25em + 1px);
+  vertical-align: calc(.5cap - .5em - 1px);
+  stroke-width: calc(1em / 9.6);
+  color: var(--text-muted);
+  transition: color var(--duration-fast) var(--ease-standard);
+}
+.chevron * { vector-effect: non-scaling-stroke; }
+.clearAll.clearAll { padding-inline: var(--end); }
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* A field's menu: a native popover under its chip, flipping when there is no room. 24px rows, 12px type. The current
+   value is its row's muted fill and a semibold label (no check at the end, so no count moves); hover is about half that
+   fill. */
+.fieldMenu {
+  position: fixed;
+  inset: auto;
+  margin: var(--space-tight) 0 0;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  min-width: 12rem;
+  max-height: min(20rem, 55vh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-tight);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-container);
+  corner-shape: var(--corner-shape);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+  color: var(--foreground);
+}
+.fieldMenu:popover-open { display: grid; }
+.fieldMenuHead { padding: var(--space-tight) var(--space-related); font: var(--caption); letter-spacing: var(--caption-tracking); color: var(--text-muted); }
+.fieldRow {
+  --focus-outline-offset: -2px;
+  display: flex;
+  height: var(--control-height-xs);
+  align-items: center;
+  gap: var(--space-related);
+  padding: 0 var(--space-related);
+  border: 0;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
+  background: transparent;
+  color: var(--foreground);
+  font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body);
+  letter-spacing: var(--tracking-body);
+  text-align: start;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fieldRow:focus-visible { background: color-mix(in oklab, var(--surface-muted) 55%, transparent); }
+.fieldRow[aria-pressed="true"] { background: var(--surface-muted); }
+.fieldRow[aria-pressed="true"] .fieldRowLabel { font-weight: var(--weight-title); }
+.fieldRowIcon { display: inline-flex; width: 14px; height: 14px; flex: none; color: var(--text-secondary); }
+.fieldRowIcon > svg { width: 100%; height: 100%; }
+.fieldRowLabel { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fieldRowHint { flex: none; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+@media (hover: hover) and (pointer: fine) {
+  .fieldChip:hover .chevron { color: var(--foreground); }
+  .fieldRow:hover { background: color-mix(in oklab, var(--surface-muted) 55%, transparent); }
+  .fieldRow[aria-pressed="true"]:hover { background: var(--surface-muted); }
+}
+@media (prefers-reduced-motion: reduce) { .chevron { transition: none; } }
 
 /* Add filter: the trigger is transparent and the surface behind it is the button's rounded rectangle.
    Opening springs that same surface to the panel size, so the button itself becomes the menu. */
@@ -61,10 +119,6 @@
 .check { display: inline-flex; width: 15px; color: var(--foreground); opacity: 0; }
 .check[data-on] { opacity: 1; }
 @media (hover: hover) and (pointer: fine) {
-  .chip button:hover { background: var(--border); color: var(--foreground); }
-  .clear:hover { background: var(--surface-muted); color: var(--foreground); }
   .back:hover { background: var(--surface-muted); color: var(--foreground); }
 }
-/* In a column the frame must size from its height, not a zero flex basis, or its spring is ignored and a new line of chips snaps. */
-@media (max-width: 520px) { .toolbar { align-items: stretch; flex-direction: column; } .frame { flex: none; } .actions { justify-content: flex-end; } }
-@media (prefers-reduced-motion: reduce) { .chip button, .clear, .surface, .back { transition: none; } .chip button:active, .clear:active { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .surface, .back { transition: none; } }
