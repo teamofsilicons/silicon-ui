@@ -74,3 +74,22 @@
 .panelFoot { display: flex; justify-content: flex-end; }
 .sub { margin: var(--space-block) 0 0; font: var(--title); }
 .label { color: var(--text-muted); }
+
+/* ---- 5b · Quiet line, roomier ----
+ * One baseline: chips draw text at line-height 1 and buttons at the body line height, which puts a chip's capitals half
+ * a pixel above the middle. At the body line height everywhere the capitals sit on the box's middle.
+ * The chevron's middle sits on the capitals' middle: an inline box rests on the baseline, so lift it by half a cap
+ * height less half its own 12px.
+ * + Filter: Lucide's plus leaves about 3px of blank space at 14px, so the start loses 2px against the end and the two
+ * read the same. */
+.roomy { gap: var(--space-related); }
+.roomy .chipR.chipR { --pr: 10px; line-height: var(--leading-body); }
+.roomy .label { margin-inline-end: 5px; }
+.roomy .chev { margin-inline-start: 5px; vertical-align: calc(.5cap - 6px); }
+.roomy .addR.addR { gap: 6px; padding-inline: 8px 10px; }
+.roomy .addR.addR svg { width: 14px; height: 14px; }
+.roomy .clearR.clearR { padding-inline: 10px; }
+.roomy .menu { min-width: 14rem; padding: 6px; }
+.roomy .menuHead { padding: 6px 10px 4px; }
+.roomy .menuItem { height: var(--control-height-sm); gap: 10px; padding: 0 10px; line-height: var(--leading-body); }
+.roomy .menuRule { margin: 6px 4px; }

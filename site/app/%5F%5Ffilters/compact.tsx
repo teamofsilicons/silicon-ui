@@ -56,10 +56,10 @@ function MenuButton({ menuId, checked, hint, icon, onClick, children }: { menuId
 }
 
 /** Add filter as a native menu: the fields, each opening its values in a second popover beside it. */
-function AddFilter({ fields, f, iconOnly }: { fields: FilterField[]; f: Filters; iconOnly?: boolean }) {
+function AddFilter({ fields, f, iconOnly, className }: { fields: FilterField[]; f: Filters; iconOnly?: boolean; className?: string }) {
   const a = useAnchor();
   return <>
-    <Button size="xs" variant="ghost" {...a.trigger} aria-label={iconOnly ? "Add filter" : undefined}>
+    <Button size="xs" variant="ghost" className={className} {...a.trigger} aria-label={iconOnly ? "Add filter" : undefined}>
       {iconOnly ? <ListFilter aria-hidden="true" /> : <><Plus aria-hidden="true" /> Filter</>}
     </Button>
     <div {...a.menu} className={styles.menu}>
@@ -82,20 +82,25 @@ function FieldRow({ field, f, parent }: { field: FilterField; f: Filters; parent
   </>;
 }
 
-function Clear({ f, min = 2 }: { f: Filters; min?: number }) {
-  return f.filters.length >= min ? <Button size="xs" variant="ghost" onClick={f.clear}>Clear</Button> : null;
+function Clear({ f, min = 2, className }: { f: Filters; min?: number; className?: string }) {
+  return f.filters.length >= min ? <Button size="xs" variant="ghost" className={className} onClick={f.clear}>Clear</Button> : null;
 }
 
-/** 5 · Quiet line: 24px tinted chips, "Field Value ▾"; + Filter first, Clear last. */
-export function QuietLine({ fields, f }: { fields: FilterField[]; f: Filters }) {
-  return <div className={styles.compact} role="group" aria-label="Filters">
-    <AddFilter fields={fields} f={f} />
+/**
+ * 5 · Quiet line: 24px tinted chips, "Field Value ▾"; + Filter first, Clear last.
+ * 5b (`roomy`): the same line with its type on one baseline (every label at the body line height, so the caps sit on
+ * the box's middle), the chevron centred on the caps, the plus's own blank space taken out of the button's start, and
+ * more room: 8px between controls, 10px at a chip's ends, 32px menu rows.
+ */
+export function QuietLine({ fields, f, roomy }: { fields: FilterField[]; f: Filters; roomy?: boolean }) {
+  return <div className={roomy ? `${styles.compact} ${styles.roomy}` : styles.compact} role="group" aria-label="Filters">
+    <AddFilter fields={fields} f={f} className={roomy ? styles.addR : undefined} />
     {f.filters.map(chip => <ChipMenu key={chip.id} field={fields.find(x => x.id === chip.id)!} f={f}>
-      {props => <ChipButton size={24} {...props} aria-label={`${chip.label}: ${chip.value}`}>
-        <span className={styles.label}>{chip.label}</span> {chip.value}<ChevronDown className={styles.chev} aria-hidden="true" />
+      {props => <ChipButton size={24} {...props} className={roomy ? styles.chipR : undefined} aria-label={`${chip.label}: ${chip.value}`}>
+        <span className={styles.label}>{chip.label}</span>{roomy ? null : " "}{chip.value}<ChevronDown className={styles.chev} aria-hidden="true" />
       </ChipButton>}
     </ChipMenu>)}
-    <Clear f={f} />
+    <Clear f={f} className={roomy ? styles.clearR : undefined} />
   </div>;
 }
 

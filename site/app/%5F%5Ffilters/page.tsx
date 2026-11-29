@@ -111,6 +111,7 @@ function compact(View: typeof QuietLine) {
 
 const compactVersions = [
   { n: 5, title: "Quiet line", note: "Version 4 at the compact size: 24px tinted chips with 12px type, \"Status Escalated ▾\"; + Filter first and quiet, Clear last. Menus are native HTML popovers.", View: compact(QuietLine) },
+  { n: "5b", title: "Quiet line, roomier", note: "5 with its type on one baseline, the chevron centred on the capitals, the plus's own blank space taken out of + Filter's start, and more room: 8px between controls, 10px at a chip's ends, 32px menu rows.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy />) },
   { n: 6, title: "Icons for fields", note: "The densest: hairline chips with the field's icon and the value alone (the field is the chip's name and tooltip). Filter is an icon.", View: compact(IconChips) },
   { n: 7, title: "Every field, always there", note: "No Add filter: one chip per field, a hairline \"Status ▾\" until it has a value, then tinted \"Status Escalated ▾\". The menu starts with Any status. As Gmail's search chips and Vercel's toolbars.", View: compact(FieldChips) },
   { n: 8, title: "One button", note: "One soft \"Filter 2\" button; its panel shows every field with its values as chips. For pages where the line has no room. As Notion's and most phone apps' filter panels.", View: compact(OneButton) },
