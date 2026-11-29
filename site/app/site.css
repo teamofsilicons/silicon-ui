@@ -105,7 +105,6 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .stage[data-frame="mobile"] .stage-content.stage-content { --k: var(--phone-scale, .5); flex: none; box-sizing: border-box; width: 393px; height: 852px; margin: 0; zoom: var(--k); border: 0; border-radius: 62px; corner-shape: superellipse(1.4); overflow: auto; background: var(--background); box-shadow: 0 0 0 calc(1px / var(--k)) var(--border-strong), 0 0 0 calc(7px / var(--k)) var(--surface), 0 0 0 calc(8px / var(--k)) var(--border-strong); }
 .stage[data-frame="mobile"][data-layout="center"] .stage-content.stage-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
 .code-stage[data-fullscreen] { position: fixed; inset: 0; z-index: 1000; overflow: auto; padding: 50px 10px 10px; background: var(--background); }
-.stage:not(.variant .stage) { min-height: 380px; }
 .variant .stage { min-height: 120px; border-radius: var(--radius-container); }
 .example .stage { min-height: 120px; }
 :is(.variant, .example) .stage-canvas { padding: var(--space-section) var(--space-inset); }

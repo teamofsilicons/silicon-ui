@@ -24,7 +24,7 @@ type AnyProps = Record<string, unknown>;
 type LoadedDemo = Demo<AnyProps>;
 
 const alwaysHidden = new Set(["className", "style", "id", "name", "ref", "key"]);
-const autoVariantNames = ["variant", "tone", "size", "appearance", "layout"];
+const autoVariantNames = ["variant", "tone", "size", "shape", "appearance", "layout"];
 
 class Boundary extends ReactComponent<{ children: ReactNode; resetKey: string }, { error: Error | null; key: string }> {
   state = { error: null as Error | null, key: this.props.resetKey };
