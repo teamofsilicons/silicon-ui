@@ -341,7 +341,7 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .example .stage { min-height: 120px; }
 .example .stage-canvas { padding: var(--space-section) var(--space-inset); }
 /* The component's name heads the body, then its description, then its tags. */
-.item-title { margin: 0 0 var(--space-related); font: var(--h1); letter-spacing: var(--h1-tracking); }
+.item-title { margin: var(--space-section) 0 var(--space-related); font: var(--h1); letter-spacing: var(--h1-tracking); }
 .content > .tags { margin: calc(var(--space-related) - var(--space-comfort)) 0 var(--space-comfort); }
 
 /* Trial: the description at 14px; no line above the preview; the view tabs as wide as their tabs, with the preview's
