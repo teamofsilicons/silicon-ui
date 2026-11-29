@@ -64,7 +64,7 @@ function Inspector() {
   const changes = Object.fromEntries(Object.entries(b.values).filter(([k, v]) => initial[k as keyof Values] !== v));
   return <div className={s.frame}>
     <Stage>{b.view()}</Stage>
-    <Controls docs={docs} base={initial} values={changes} onChange={v => { b.reset(); for (const [k, x] of Object.entries(v)) if (x !== undefined) b.set(k as keyof Values, x as never); }} events={[]} hasCallbacks={false} onClearEvents={() => {}} />
+    <Controls docs={docs} base={initial} values={changes} onChange={v => { b.reset(); for (const [k, x] of Object.entries(v)) if (x !== undefined) b.set(k as keyof Values, x as never); }} />
   </div>;
 }
 

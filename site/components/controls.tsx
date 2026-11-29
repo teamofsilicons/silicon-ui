@@ -32,13 +32,10 @@ interface ControlsProps {
   base: Record<string, unknown>;
   values: ControlValues;
   onChange: (values: ControlValues) => void;
-  events: { id: number; name: string; detail: string }[];
-  hasCallbacks: boolean;
-  onClearEvents: () => void;
 }
 
 /** The props panel, built from Silicon UI's own controls: one per simple prop the component declares. */
-export function Controls({ docs, base, values, onChange, events, hasCallbacks, onClearEvents }: ControlsProps) {
+export function Controls({ docs, base, values, onChange }: ControlsProps) {
   const current = (doc: PropDoc) => doc.name in values && values[doc.name] !== undefined ? values[doc.name] : base[doc.name] !== undefined ? base[doc.name] : parseDefault(doc.default);
   const set = (name: string, value: unknown) => onChange({ ...values, [name]: value });
   const changed = Object.values(values).some(value => value !== undefined);
@@ -46,11 +43,11 @@ export function Controls({ docs, base, values, onChange, events, hasCallbacks, o
   // A compact inspector: one row per prop, its name on the left and a small control on the right. The controls keep
   // their own labels for screen readers; the panel hides them, since the row already names the prop.
   return <div className="controls">
-    {docs.length > 0 && <div className="controls-head">
+    <div className="controls-head">
       <span>Props</span>
       {changed && <Button variant="ghost" size="xs" onClick={() => onChange({})}><RotateCcw size={12} aria-hidden="true" />Reset</Button>}
-    </div>}
-    {docs.length > 0 && <div className="controls-grid">
+    </div>
+    <div className="controls-grid">
       {docs.map(doc => {
         const value = current(doc);
         const control = doc.control;
@@ -76,10 +73,6 @@ export function Controls({ docs, base, values, onChange, events, hasCallbacks, o
           <div className="control-value" data-fit={fit || undefined}>{input}</div>
         </div>;
       })}
-    </div>}
-    {hasCallbacks && <div className="events">
-      <div className="controls-head"><span>Events</span>{events.length > 0 && <Button variant="ghost" size="xs" onClick={onClearEvents}>Clear</Button>}</div>
-      {events.length ? <ol className="event-list">{events.map(event => <li key={event.id}><code>{event.name}</code><span>{event.detail}</span></li>)}</ol> : <p className="muted small">Interact with the preview to see its callbacks fire.</p>}
-    </div>}
+    </div>
   </div>;
 }

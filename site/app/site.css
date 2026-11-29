@@ -64,11 +64,13 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .command-prompt { margin-right: var(--space-related); color: var(--text-muted); user-select: none; }
 .command[data-block] { display: flex; width: 100%; }
 .command[data-block] code { flex: 1; }
-.command[data-inline] { height: 30px; margin-left: var(--space-tight); vertical-align: middle; }
 
 /* Sections as the Foundation's chapters: 56px apart, each under a hairline. */
 .section { margin-top: calc(var(--space-stage) - var(--space-related)); padding-top: var(--space-section); border-top: 1px solid var(--border); }
-.section > h2 { margin: 0 0 var(--space-inset); font: var(--h2); letter-spacing: var(--h2-tracking); }
+.section > h2, .section-head > h2 { margin: 0 0 var(--space-inset); font: var(--h2); letter-spacing: var(--h2-tracking); }
+/* A section's title with an action beside it, such as Usage's Copy code. */
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); margin-bottom: var(--space-inset); }
+.section-head > h2 { margin: 0; }
 .section h3 { margin: var(--space-section) 0 var(--space-related); font: var(--h3); letter-spacing: var(--h3-tracking); }
 .section > p { max-width: 70ch; line-height: var(--leading-read); }
 .lede a, .section p a { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
@@ -131,13 +133,6 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .control-value > * { flex: 1 1 auto; min-width: 0; }
 .control-value[data-fit] > * { flex: 0 0 auto; }
 .control-value label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.events { padding: 0 var(--space-group) var(--space-group); }
-.controls-grid + .events { margin-top: var(--space-tight); }
-.events .controls-head { margin: 0 calc(var(--space-group) * -1) var(--space-related); }
-.event-list { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; }
-.event-list li { display: flex; gap: var(--space-related); min-width: 0; color: var(--text-secondary); animation: event-in var(--duration-standard) var(--ease-enter); }
-.event-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
-@keyframes event-in { from { opacity: 0; transform: translateY(-4px); } }
 
 /* ─── Examples, code, API ───────────────────────────────────────────── */
 
@@ -147,10 +142,21 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .code-view { display: grid; gap: var(--space-related); }
 .code-view pre { max-height: 640px; }
 
-.steps { display: grid; gap: var(--space-group); margin: 0; padding-left: var(--space-comfort); }
-.steps li::marker { color: var(--text-muted); }
-.steps p { margin: 0 0 var(--space-related); }
-.file-list { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; }
+/* Installation's steps: a number in a small ring, a hairline down to the next, and each step's title and content in one
+   column beside it, so commands and files line up with the words above them. */
+.steps { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { position: relative; display: grid; gap: var(--space-related); padding: 0 0 var(--space-section) calc(24px + var(--space-group)); counter-increment: step; }
+.steps > li:last-child { padding-bottom: 0; }
+.steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--background); color: var(--text-secondary); font: var(--hint); font-variant-numeric: tabular-nums; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; top: calc(24px + var(--space-tight)); bottom: var(--space-tight); left: 11.5px; width: 1px; background: var(--border); }
+.steps > li > p { display: flex; align-items: center; min-height: 24px; margin: 0; }
+/* The files to copy: one box of paths, each folder quiet and the file's name in full; shared files under a note. */
+.file-list { display: grid; gap: var(--space-related); padding: var(--space-group); border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
+.file-list ul { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--text-xs); }
+.file-list li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); }
+.file-list ul + p + ul li { color: var(--text-secondary); }
+.file-dir { color: var(--text-muted); }
+.file-list p { margin: var(--space-tight) 0 0; padding-top: var(--space-related); border-top: 1px dashed var(--border); color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-container); }
 .api-table { width: 100%; border-collapse: collapse; }
@@ -316,8 +322,7 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .chip { text-decoration: none; }
 
 .command code { min-width: 0; }
-.command[data-inline] { display: flex; height: auto; min-height: 34px; margin: var(--space-related) 0 0; }
-.steps > li, .file-list > li { min-width: 0; }
+.steps > li, .file-list li { min-width: 0; }
 
 /* ─── Homepage ──────────────────────────────────────────────────────── */
 /* The name, the tagline, the install command and the idea behind it, well down the page. */

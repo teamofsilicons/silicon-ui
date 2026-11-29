@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
+import { Component as ReactComponent, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
 import { Badge } from "@/registry/components/badge/badge";
@@ -50,6 +50,19 @@ function Render({ demo, props }: { demo: LoadedDemo; props: AnyProps }) {
   if (demo.Preview) { const Preview = demo.Preview; return <Preview props={props} />; }
   if (demo.component) { const Component = demo.component as ComponentType<AnyProps>; return <Component {...props} />; }
   return null;
+}
+
+/** The files to copy: each path's folder quiet and its name in full; shared files apart, under a note. */
+function FileList({ files }: { files: Item["files"] }) {
+  const row = (file: Item["files"][number]) => {
+    const cut = file.target.lastIndexOf("/") + 1;
+    return <li key={file.path}><span className="file-dir">{file.target.slice(0, cut)}</span>{file.target.slice(cut)}</li>;
+  };
+  const own = files.filter(file => file.own), shared = files.filter(file => !file.own);
+  return <div className="file-list">
+    <ul>{own.map(row)}</ul>
+    {shared.length > 0 && <><p>Shared with other components. Skip any you already have.</p><ul>{shared.map(row)}</ul></>}
+  </div>;
 }
 
 /** Renders an example's `render` as a component of its own, so hooks inside it keep a stable identity. */
@@ -129,8 +142,6 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   const [fullscreen, setFullscreen] = useState(false);
   const [replay, setReplay] = useState(0);
   const [values, setValues] = useState<ControlValues>({});
-  const [events, setEvents] = useState<{ id: number; name: string; detail: string }[]>([]);
-  const eventId = useRef(0);
   const ready = demo && demo !== "missing" ? demo : null;
 
   useEffect(() => {
@@ -153,33 +164,13 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
     return [...extra, ...declared];
   }, [ready, item.props, baseProps]);
 
-  const log = useCallback((name: string, args: unknown[]) => {
-    const detail = args.map(arg => {
-      if (arg && typeof arg === "object" && "nativeEvent" in arg) return `${(arg as { type?: string }).type ?? "event"} event`;
-      if (arg instanceof Element) return `<${arg.tagName.toLowerCase()}>`;
-      try { const text = JSON.stringify(arg); return text && text.length > 60 ? text.slice(0, 57) + "…" : text ?? String(arg); } catch { return String(arg); }
-    }).join(", ");
-    setEvents(list => [{ id: ++eventId.current, name, detail }, ...list].slice(0, 6));
-  }, []);
-
-  // Callbacks report to the event log, then call the demo's own handler. Without a demo handler only notifications are wrapped:
-  // some components change behaviour when a callback is present at all (an onUpload makes a dropzone upload).
-  const callbacks = useMemo(() => {
-    const wrapped: AnyProps = {};
-    for (const doc of item.props) {
-      if (doc.control?.kind !== "function" || !/^on[A-Z]/.test(doc.name)) continue;
-      const own = baseProps[doc.name];
-      if (typeof own !== "function" && !/(Change|Commit|Select|Click|Open|Close|Dismiss|Toggle|Intent|Focus|Blur)$/.test(doc.name)) continue;
-      wrapped[doc.name] = (...args: unknown[]) => { log(doc.name, args); return typeof own === "function" ? own(...args) : undefined; };
-    }
-    return wrapped;
-  }, [item.props, baseProps, log]);
-
   const merged = useMemo(() => {
-    const result: AnyProps = { ...baseProps, ...callbacks };
+    const result: AnyProps = { ...baseProps };
     for (const [name, value] of Object.entries(values)) if (value !== undefined) result[name] = value;
     return result;
-  }, [baseProps, callbacks, values]);
+  }, [baseProps, values]);
+
+  const usage = ready ? usageFor(item, ready, Object.fromEntries(Object.entries(merged).filter(([name]) => name in values || name === "children" || ["string", "number", "boolean"].includes(typeof baseProps[name]))), item.props) : importLine(item);
 
   // Props read only on mount (defaultValue, defaultOpen) need a fresh mount to show a change.
   const mountKey = `${item.name}:${replay}:${Object.entries(values).filter(([name]) => /^default[A-Z]/.test(name)).map(([, value]) => String(value)).join(",")}`;
@@ -264,7 +255,7 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
             <div className="preview-fit" ref={fitRef}><Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
               {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
             </Stage></div>
-            {ready && (controls.length > 0 || Object.keys(callbacks).length > 0) && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} events={events} hasCallbacks={Object.keys(callbacks).length > 0} onClearEvents={() => setEvents([])} />}
+            {ready && controls.length > 0 && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} />}
           </div> : file ? <div className="preview-fit" ref={fitRef}><div className="code-stage" data-fullscreen={fullscreen || undefined}>
             {fullscreen && <div className="stage-toolbar">{fileSwitch ?? <span />}{codeActions}</div>}
             {/* The preview's size on the page, fading at the foot; Full screen shows the whole file. */}
@@ -289,18 +280,18 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
         <h3>With the shadcn CLI</h3>
         <CopyCommand command={install} block />
         <h3>Manually</h3>
+        {/* Numbered steps down a line, each step's content in one column with its title: no nesting. */}
         <ol className="steps">
-          {item.dependencies.length > 0 && <li><p>Install the dependencies.</p><CopyCommand command={`npm install ${item.dependencies.join(" ")}`} block /></li>}
-          <li><p>Copy these files into your project. Shared files are skipped if you already have them.</p>
-            <ul className="file-list">{item.files.map(entry => <li key={entry.path}><code>{entry.target}</code>{!entry.own && <span className="muted"> shared</span>}</li>)}</ul>
-          </li>
-          <li><p>Install the foundation once per app for the design and motion tokens: <CopyCommand command={`npx shadcn@latest add ${registryNamespace}/silicon-foundation`} inline /></p></li>
+          {item.dependencies.length > 0 && <li><p>Install the dependencies</p><CopyCommand command={`npm install ${item.dependencies.join(" ")}`} block /></li>}
+          <li><p>Copy these files into your project</p><FileList files={item.files} /></li>
+          <li><p>Add the foundation, once per app, for the design and motion tokens</p><CopyCommand command={`npx shadcn@latest add ${registryNamespace}/silicon-foundation`} block /></li>
         </ol>
       </section>
 
       <section id="usage" className="section">
-        <h2>Usage</h2>
-        {ready ? <CodeBlock code={usageFor(item, ready, Object.fromEntries(Object.entries(merged).filter(([name]) => name in values || name === "children" || ["string", "number", "boolean"].includes(typeof baseProps[name]))), item.props)} language="tsx" /> : <CodeBlock code={importLine(item)} language="tsx" />}
+        {/* As the preview's code: a quiet path header over the code, Copy code as a pill beside the title. */}
+        <div className="section-head"><h2>Usage</h2><CopyButton value={usage} label="Copy code" variant="soft" size="xs" shape="pill" className="stage-action" /></div>
+        <CodeBlock code={usage} filename="usage.tsx" language="tsx" header="path" />
       </section>
 
       {hasApi && <section id="api" className="section">
