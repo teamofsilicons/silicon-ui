@@ -14,6 +14,7 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Fixed
 
+- **[Segmented control](https://ui.teamofsilicons.com/segmented-control)'s words sit on the option's middle.** They sat 1.5px above it (the label sat on the line's baseline, which keeps room for descenders). The words are now trimmed to the capitals' top and the baseline (`text-box: trim-both cap alphabetic`) and centred with flex, so the capitals and an icon beside them are centred exactly. Heights are unchanged.
 - **[Account menu](https://ui.teamofsilicons.com/account-menu)'s list fills its container.** With `presentation="list"` inside a flex box (a sidebar's foot, a sheet laid out in a row), the rows shrank to their longest name and left a gap at the end; the list now takes the container's whole width, so the current row's fill and the separator reach its edge.
 - **The rail's tip beside a flyout's icon.** Hovering or focusing a section's icon in [App shell](https://ui.teamofsilicons.com/app-shell)'s rail (Components, Blocks) showed its name in the top-left corner of the window, over the brand: the button named itself as the flyout's anchor, which replaced the tip's. It now carries both names, so the tip sits beside the icon like every other row's.
 

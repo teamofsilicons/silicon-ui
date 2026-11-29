@@ -77,6 +77,7 @@ shown on the component's Storybook page (the *Consistency* story) and fails if a
 | Motion from tokens | Yes | CSS transitions and animations use `--duration-*` and `--ease-*`; Motion code uses `motionTokens`, not typed numbers. |
 | Reduced motion | Yes, if it moves | A `prefers-reduced-motion` rule or `useReducedMotion()`. |
 | Fluid hover | Review | A set of hoverable items (a list, menu, tabs, a grid) lights the item nearest the pointer with `lib/fluid-hover` (`lib/menu-highlight` for Radix menus), not a highlight of its own. A list that keeps its own active option (aria-activedescendant, a roving list) picks it with `useNearestItem`. |
+| Optical centring | Review | A control's words (a button, chip, segment, tab, menu row) sit in their own element with `text-box: trim-both cap alphabetic`, and the control centres its content with flex (`align-items: center`), so the capitals, and an icon beside them, sit on the control's middle whatever the font's ascent and descent. Line height alone leaves them 1 to 2px off at small sizes. |
 | Built from the library | Warning | Raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>` where a Silicon UI component exists. Some primitives legitimately need them; the report lists them for the reviewer. |
 | Registered | Yes | A `registry.json` entry with title, description, category and `meta.status`. |
 | Demo | Yes | `site/demos/<name>.tsx`, which is also its Storybook story. |
