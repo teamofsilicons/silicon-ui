@@ -1,0 +1,95 @@
+.page { display: grid; gap: var(--space-block); max-width: 64rem; padding: var(--space-page); }
+.head { display: grid; gap: var(--space-related); }
+.head h1 { margin: 0; font: var(--title); }
+.head p, .section > p { margin: 0; color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+.section { display: grid; gap: var(--space-related); }
+.section h2 { margin: 0; font: var(--title); }
+.pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); gap: var(--space-related); }
+.side { display: grid; align-content: start; gap: var(--space-tight); min-width: 0; }
+.sideHead { color: var(--text-muted); font: var(--caption); letter-spacing: var(--caption-tracking); }
+.stage { display: grid; place-items: center; min-height: 6rem; padding: var(--space-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); }
+
+/* ---- Filter toolbar, with motion: 5d's line ---- */
+.line { --end: 10px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); }
+.chip.chip { --pr: var(--end); line-height: var(--leading-body); }
+.name { margin-inline-end: 5px; color: var(--text-muted); }
+.chev { display: inline-block; width: calc(1em + 2px); height: calc(1em + 2px); margin-inline-start: calc(.25em + 1px); vertical-align: calc(.5cap - .5em - 1px); stroke-width: calc(1em / 9.6); color: var(--text-muted); }
+.chev *, .chevSquare * { vector-effect: non-scaling-stroke; }
+.clearSlot { display: inline-flex; }
+.clear.clear { padding-inline: var(--end); }
+.menu {
+  position: fixed; inset: auto; margin: var(--space-tight) 0 0;
+  position-area: block-end span-inline-end; position-try-fallbacks: flip-block, flip-inline;
+  min-width: 12rem; padding: var(--space-tight);
+  border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape);
+  background: var(--surface-raised); box-shadow: var(--shadow-floating); color: var(--foreground);
+}
+.menu:popover-open { display: grid; }
+/* The native popover rises 4px and fades in, and fades out on close, with no script: display and overlay are kept
+   until the fade ends (allow-discrete), and @starting-style gives the first frame. */
+.menuMoving {
+  opacity: 0;
+  translate: 0 calc(var(--space-tight) * -1);
+  transition: opacity var(--duration-fast) var(--ease-enter), translate var(--duration-fast) var(--ease-enter), display var(--duration-fast) allow-discrete, overlay var(--duration-fast) allow-discrete;
+}
+.menuMoving:popover-open { opacity: 1; translate: 0 0; }
+@starting-style { .menuMoving:popover-open { opacity: 0; translate: 0 calc(var(--space-tight) * -1); } }
+.menuHead { padding: var(--space-tight) var(--space-related); color: var(--text-muted); font: var(--caption); letter-spacing: var(--caption-tracking); }
+.row {
+  --focus-outline-offset: -2px;
+  position: relative;
+  display: flex; align-items: center; gap: var(--space-related);
+  height: var(--control-height-xs); padding: 0 var(--space-related);
+  border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape);
+  background: transparent; color: var(--foreground);
+  font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body);
+  text-align: start; cursor: pointer;
+}
+.row[aria-pressed="true"] { background: var(--surface-muted); font-weight: var(--weight-title); }
+.row:focus-visible { outline-offset: -2px; }
+.rowLabel { flex: 1; }
+.rowHint { color: var(--text-muted); font-weight: var(--weight-medium); font-variant-numeric: tabular-nums; }
+/* The gliding highlight: half the selected fill, under the rows (rows are positioned so they paint above it). */
+.glide { border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: color-mix(in oklab, var(--surface-muted) 55%, transparent); }
+
+/* ---- List row ---- */
+.listBox { position: relative; width: min(100%, 26rem); }
+.clip { display: inline-flex; align-items: center; gap: 2px; color: var(--text-muted); }
+/* With motion: the rows draw no fills of their own; the selected fill and the hover highlight do. */
+.listMoving.listMoving li > button { position: relative; background: transparent; }
+.selectedFill { border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--surface-muted); }
+.hoverFill { border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: color-mix(in oklab, var(--surface-muted) 55%, transparent); }
+
+/* ---- Pagination (the quiet window) ---- */
+.pages { position: relative; display: flex; align-items: center; gap: var(--space-tight); }
+.num, .arrow {
+  position: relative;
+  display: inline-grid; place-items: center;
+  height: var(--control-height-xs); margin: 0; padding: 0;
+  border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape);
+  background: transparent; color: var(--text-secondary);
+  font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body);
+  font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.num { min-width: var(--control-height-xs); }
+.arrow { width: var(--control-height-xs); }
+.arrow:disabled { color: var(--text-muted); opacity: .45; cursor: not-allowed; }
+.num[aria-current="page"] { background: var(--surface-muted); color: var(--foreground); font-weight: var(--weight-title); }
+.pagesMoving .num[aria-current="page"] { background: transparent; }
+.pageFill { border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--surface-muted); }
+.chevSquare { width: calc(1em + 2px); height: calc(1em + 2px); stroke-width: calc(1em / 9.6); }
+@media (hover: hover) and (pointer: fine) {
+  .num:hover:not([aria-current="page"]), .arrow:hover:not(:disabled) { color: var(--foreground); }
+}
+
+/* ---- Metric card (the quiet card) ---- */
+.metrics { display: grid; gap: var(--space-group); justify-items: start; }
+.metrics .pair { width: 100%; }
+.card { display: grid; gap: var(--space-related); padding: var(--space-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); }
+.metricLabel { color: var(--text-secondary); font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body); }
+.figure { display: flex; align-items: baseline; gap: var(--space-related); }
+.value { color: var(--foreground); font: var(--weight-title) var(--text-xl) / 1.2 var(--font-display); font-variant-numeric: tabular-nums; }
+.change { align-self: center; font-variant-numeric: tabular-nums; }
+.context { margin: 0; color: var(--text-muted); font: var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body); }
+
+@media (prefers-reduced-motion: reduce) { .menuMoving { transition: none; } }
