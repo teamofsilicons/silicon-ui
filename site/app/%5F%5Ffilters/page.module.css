@@ -1,0 +1,21 @@
+.page { display: grid; gap: var(--space-section, var(--space-page)); max-width: 52rem; padding: var(--space-page); }
+.head { display: grid; gap: var(--space-related); }
+.head h1 { margin: 0; font: var(--title-lg, var(--title)); }
+.head p, .version p { margin: 0; color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+.version { display: grid; gap: var(--space-related); }
+.version h2 { display: flex; align-items: center; gap: var(--space-related); margin: 0; font: var(--title); }
+.n { display: inline-grid; place-items: center; width: var(--control-height-xs); height: var(--control-height-xs); border-radius: var(--radius-full); background: var(--surface-muted); font: var(--caption); }
+.stage { min-height: 9rem; padding: var(--space-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); }
+
+/* Versions 2 to 4: the line, 8px apart, no box. */
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); min-height: var(--control-height-sm); }
+.field { color: var(--text-muted); }
+.field::after { content: "·"; margin: 0 var(--space-tight); }
+.x { margin-inline-start: var(--space-tight); color: var(--text-muted); transition: color var(--duration-fast) var(--ease-standard); }
+.tag:hover .x { color: var(--foreground); }
+
+/* Version 3: two chips joined into one, 1px apart, their inner corners square. */
+.split { display: inline-flex; gap: 1px; }
+.splitValue { border-start-end-radius: 0; border-end-end-radius: 0; }
+.splitX { border-start-start-radius: 0; border-end-start-radius: 0; color: var(--text-muted); }
+.splitX:hover { color: var(--foreground); }
