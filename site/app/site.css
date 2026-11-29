@@ -405,3 +405,8 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .stage-toolbar .stage-toolbar { position: static; }
 /* Full screen keeps the bar's order: Desktop/Phone on the left, Replay and Exit on the right. */
 .stage[data-fullscreen] > .stage-toolbar { left: 10px; right: 10px; justify-content: space-between; }
+/* Full screen, preview and code alike: switches on the left, actions on the right, and room above the content so
+   neither sits under the other. */
+.code-stage[data-fullscreen] > .stage-toolbar { position: fixed; top: 10px; left: 10px; right: 10px; justify-content: space-between; }
+.code-stage[data-fullscreen] > section { padding-top: 50px; }
+.stage[data-fullscreen] .stage-canvas { padding-top: calc(50px + var(--space-section)); }
