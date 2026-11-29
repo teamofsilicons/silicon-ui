@@ -135,8 +135,6 @@ function Chevron() {
  * heading, so a long catalogue reads as an index (a category, its groups, their pages).
  */
 const noSubscribe = () => () => {};
-/** First letters of a label, for a row in the rail that has no icon. */
-const initials = (text: ReactNode) => (typeof text === "string" ? text : "").trim().split(/\s+/).slice(0, 2).map(word => word[0]?.toUpperCase()).join("") || "•";
 const elements = (children: ReactNode) => Children.toArray(children).filter(isValidElement) as ReactElement<Record<string, unknown>>[];
 /** Whether any row under these children is the current page. */
 function holdsCurrent(children: ReactNode): boolean {
@@ -145,10 +143,10 @@ function holdsCurrent(children: ReactNode): boolean {
 
 /**
  * A section at the top of the rail that can't be drawn as icons (it opens and closes, it holds sections, or a row has no
- * icon): one icon button that opens the section in a flyout beside the rail, a native popover anchored to the button.
+ * icon): its icon as one button that opens the section in a flyout beside the rail, a native popover anchored to the button.
  * The flyout is an ordinary NavList (rail off), so a tree keeps its headings, chevrons and current-page marker.
  */
-function NavFlyout({ label, icon, children }: { label: string; icon?: ReactNode; children: ReactNode }) {
+function NavFlyout({ label, icon, children }: { label: string; icon: ReactNode; children: ReactNode }) {
   const nav = useContext(NavContext);
   const id = useId().replace(/[^a-zA-Z0-9-]/g, "");
   const popoverId = `nav-flyout-${id}`;
@@ -161,7 +159,8 @@ function NavFlyout({ label, icon, children }: { label: string; icon?: ReactNode;
     document.getElementById(popoverId)?.hidePopover();
     nav?.navigate(choice);
   };
-  const anchor = { anchorName: `--${popoverId}` } as CSSProperties;
+  // The button anchors both its tip and its flyout: one anchor-name list, so neither name overwrites the other.
+  const anchor = { anchorName: `${(tip.anchor.style as { anchorName?: string } | undefined)?.anchorName}, --${popoverId}` } as CSSProperties;
   return (
     // A section's place in the list (the gap above a section), so the flyout stands where the heading stood.
     <li className={styles.section}>
@@ -169,7 +168,7 @@ function NavFlyout({ label, icon, children }: { label: string; icon?: ReactNode;
         type="button" className={`${styles.item} ${styles.flyoutItem}`} data-nav-item="" data-nav-current={current || undefined} data-open={open || undefined} popoverTarget={popoverId} aria-label={label} style={{ ...tip.anchor.style, ...anchor }}
         onPointerEnter={tip.anchor.onPointerEnter} onPointerLeave={tip.anchor.onPointerLeave} onPointerDown={tip.anchor.onPointerDown} onFocus={tip.anchor.onFocus} onBlur={tip.anchor.onBlur} onKeyDown={tip.anchor.onKeyDown}
       >
-        <span className={styles.icon} aria-hidden="true">{icon ?? <span className={styles.initials}>{initials(label)}</span>}</span>
+        <span className={styles.icon} aria-hidden="true">{icon}</span>
         <span className={styles.label}>{label}</span>
       </button>
       <span {...tip.tip} className={styles.tip}>{label}</span>
@@ -190,9 +189,10 @@ function NavFlyout({ label, icon, children }: { label: string; icon?: ReactNode;
 export function NavSection(props: NavSectionProps) {
   const rail = useSidebarRail();
   const depth = useContext(DepthContext);
-  // In the rail, a section that can't be icons becomes one flyout; a flat section of icon rows stays, under a hairline.
+  // In the rail, a section that can't be icons becomes one flyout under its own icon, or is left out when it has none
+  // (letters stand for nothing); a flat section of icon rows stays, under a hairline.
   if (rail && depth === 0 && (props.collapsible || elements(props.children).some(child => child.type === NavSection || !child.props.icon))) {
-    return <NavFlyout label={props.label} icon={props.icon}>{props.children}</NavFlyout>;
+    return props.icon ? <NavFlyout label={props.label} icon={props.icon}>{props.children}</NavFlyout> : null;
   }
   return <NavSectionRows {...props} />;
 }
@@ -263,9 +263,11 @@ export function NavItem({ children, icon, active = false, disabled = false, reas
   const showReason = disabled && reason;
   useLayoutEffect(() => { nav?.activeChanged(); }, [active, nav]);
 
+  // The rail draws rows as their icons; a row without one is left out of it.
+  if (rail && !icon) return null;
+
   const content = <>
-    {icon ? <span className={styles.icon} aria-hidden="true">{icon}</span>
-      : rail ? <span className={styles.icon} aria-hidden="true"><span className={styles.initials}>{initials(children)}</span></span> : null}
+    {icon ? <span className={styles.icon} aria-hidden="true">{icon}</span> : null}
     <span className={styles.label}>{children}</span>
     {/* Hidden from the name and read once, as the description (aria-describedby reads hidden text). */}
     {showReason ? <Badge id={reasonId} size="sm" className={styles.reason} aria-hidden="true">{reason}</Badge>

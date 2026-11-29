@@ -2,6 +2,16 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## Unreleased
+
+### Changed
+
+- **[App shell](https://ui.teamofsilicons.com/app-shell)'s rail leaves out what has no icon (Anil).** A [Nav list](https://ui.teamofsilicons.com/nav-list) row without an icon used to show its initials in the rail, and so did a section without an icon that opens in a flyout; letters like "B" or "FB" stood for nothing. Both are now left out of the rail: give a row or section an `icon` to keep it there. Unfolding the sidebar (or search) still reaches every row, and phones always get the whole sidebar.
+
+### Fixed
+
+- **The rail's tip beside a flyout's icon.** Hovering or focusing a section's icon in [App shell](https://ui.teamofsilicons.com/app-shell)'s rail (Components, Blocks) showed its name in the top-left corner of the window, over the brand: the button named itself as the flyout's anchor, which replaced the tip's. It now carries both names, so the tip sits beside the icon like every other row's.
+
 ## 2026-11-29, 0.9.0
 
 ### Changed

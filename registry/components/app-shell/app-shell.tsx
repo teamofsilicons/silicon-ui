@@ -55,9 +55,9 @@ export interface AppShellProps {
   storageKey?: string;
   /** Lets the sidebar fold into a rail: its icons alone, the words in a tip beside each. Dragging the handle narrower
    *  than the first step or ⌘B (Ctrl B elsewhere) folds it; the same widen it
-   *  back to the last width. In the rail NavList rows are icons (a row without one shows its initials), a section that
-   *  can't be icons (one that opens and closes, holds sections, or has rows without icons) is one icon that opens it in a
-   *  flyout, AccountMenu is the photo, `search` is a button that widens the sidebar and goes to the field, and `links`
+   *  back to the last width. In the rail NavList rows are icons (a row without one is left out), a section that
+   *  can't be icons (one that opens and closes, holds sections, or has rows without icons) is its icon that opens it in a
+   *  flyout (left out when it has no icon), AccountMenu is the photo, `search` is a button that widens the sidebar and goes to the field, and `links`
    *  are hidden. Phones always get the whole sidebar. */
   rail?: boolean;
   /** Starts in the rail (until the person changes it, when `storageKey` remembers their choice). */
