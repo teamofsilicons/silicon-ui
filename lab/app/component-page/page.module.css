@@ -1,0 +1,25 @@
+/* Low fidelity: grey bars for words, outlined boxes for stages, tables and code. */
+.page { --line: color-mix(in oklab, var(--foreground) 12%, transparent); --ink: color-mix(in oklab, var(--foreground) 24%, transparent);
+  display: grid; gap: var(--space-group); align-content: start; width: 100%; padding: var(--space-section); border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); }
+.split { display: grid; grid-template-columns: minmax(0, 1fr) 132px; gap: var(--space-section); align-items: start; }
+.col { display: grid; gap: var(--space-group); align-content: start; }
+.row { display: flex; gap: var(--space-tight); align-items: center; }
+.between { justify-content: space-between; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-related); }
+.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+.line { height: 6px; border-radius: 3px; background: var(--line); }
+.title { height: 10px; width: 120px; border-radius: 4px; background: var(--ink); }
+.heading { height: 8px; width: 72px; border-radius: 4px; background: var(--ink); margin-top: var(--space-related); }
+.crumb { height: 6px; width: 28px; border-radius: 3px; background: var(--line); }
+.pill { height: 16px; width: 40px; border-radius: 8px; background: var(--line); }
+.pill[data-on] { background: var(--ink); }
+
+.box { display: grid; place-items: center; border: 1px dashed var(--ink); border-radius: var(--radius-control); corner-shape: var(--corner-shape); color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+.code { display: grid; gap: 5px; padding: var(--space-related); border-radius: var(--radius-control); corner-shape: var(--corner-shape); background: var(--surface-muted); }
+.code .line { background: var(--ink); opacity: .5; }
+.table { display: grid; border: 1px solid var(--line); border-radius: var(--radius-control); corner-shape: var(--corner-shape); }
+.table > div { display: grid; grid-template-columns: 1fr 1.4fr .6fr; gap: var(--space-related); padding: 7px var(--space-related); }
+.table > div + div { border-top: 1px solid var(--line); }
+.rail { display: grid; gap: 7px; padding-left: var(--space-related); border-left: 1px solid var(--line); position: sticky; top: 0; }
+.bar { padding-bottom: var(--space-related); border-bottom: 1px solid var(--line); }

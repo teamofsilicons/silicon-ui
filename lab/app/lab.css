@@ -1,9 +1,4 @@
-/* Silicon UI Lab uses the docs site's chrome (site.css); this adds only the experiments list. */
-.lab-list { display: grid; gap: var(--space-tight); }
-.lab-list a { display: grid; gap: var(--space-hair); padding: var(--space-related) var(--space-group); border-radius: var(--radius-control); corner-shape: var(--corner-shape); text-decoration: none; }
-.lab-list a:hover { background: var(--surface-muted); }
-.lab-list b { font: var(--label); letter-spacing: var(--label-tracking); }
-.lab-list span { color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+/* Silicon UI Lab uses the docs site's chrome (site.css). */
 
 /* Cut down: every version is an example stage at the docs site's variant size, not a 380px preview. */
 .example .stage.stage { min-height: 120px; }

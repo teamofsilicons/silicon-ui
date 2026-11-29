@@ -2,7 +2,7 @@
 
 Silicon UI's design experiments. `npm run lab:dev` (port 3135).
 
-- One experiment per page: `lab/app/<component>/page.tsx`, listed in `lab/components/experiments.ts`.
+- One experiment per page: `lab/app/<name>/page.tsx`, listed in `lab/components/experiments.ts` (Foundation, Components, Pages). No index: `/` opens the first.
 - Keep every version. Number them; a refinement of 5 is 5b.
 - Compact by default: Silicon UI's own sizes, 24px controls for dense lines.
 - The docs site's frame: its sidebar (only the components iterated on here) and page bar. A page is its versions, each
