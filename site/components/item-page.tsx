@@ -9,7 +9,6 @@ import { Button } from "@/registry/components/button/button";
 import { Card } from "@/registry/components/card/card";
 import { CodeBlock } from "@/registry/components/code-block/code-block";
 import SegmentedControl from "@/registry/components/segmented-control/segmented-control";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/components/tabs/tabs";
 import { Tooltip } from "@/registry/components/tooltip/tooltip";
 import type { Item, NavEntry, PropDoc } from "../lib/catalog";
 import { importLine, registryNamespace } from "../lib/catalog";
@@ -216,20 +215,14 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
           <div className="view-bar">
             <SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]} />
             {tab === "preview" && !fullscreen && toolbar}
+            {tab === "code" && files.length > 1 && <SegmentedControl size="xs" label="File" value={file?.path ?? ""} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} options={files.map(entry => ({ value: entry.path, label: entry.target.split("/").pop() ?? entry.path }))} />}
           </div>
           {tab === "preview" ? <div>
             <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
               {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
             </Stage>
             {ready && (controls.length > 0 || Object.keys(callbacks).length > 0) && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} events={events} hasCallbacks={Object.keys(callbacks).length > 0} onClearEvents={() => setEvents([])} />}
-          </div> : <Tabs value={file?.path} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} className="file-tabs">
-            <TabsList aria-label="Files">
-              {files.map(entry => <TabsTrigger key={entry.path} value={entry.path}>{entry.target.split("/").pop()}</TabsTrigger>)}
-            </TabsList>
-            {files.map(entry => <TabsContent key={entry.path} value={entry.path}>
-              <CodeBlock code={entry.content} filename={entry.target} language={entry.path.split(".").pop() === "css" ? "css" : "tsx"} />
-            </TabsContent>)}
-          </Tabs>}
+          </div> : file ? <CodeBlock key={file.path} code={file.content} filename={file.target} language={file.path.split(".").pop() === "css" ? "css" : "tsx"} /> : null}
         </div>
       </section>
 
