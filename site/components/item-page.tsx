@@ -69,7 +69,8 @@ function Stage({ children, layout = "center", minHeight, toolbar, frame = "full"
       const style = getComputedStyle(element);
       const height = element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 16;
       const width = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 16;
-      element.style.setProperty("--phone-scale", String(Math.min(1, height / 852, width / 393)));
+      // On the page the phone is drawn at 80% and cropped at the stage's foot; in full screen it shows whole.
+      element.style.setProperty("--phone-scale", String(Math.min(1, width / 393, fullscreen ? height / 852 : .8)));
     };
     fit();
     const observer = new ResizeObserver(fit);
