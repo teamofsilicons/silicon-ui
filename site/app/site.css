@@ -93,6 +93,8 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .stage-canvas { flex: 1; display: flex; min-height: inherit; padding: var(--space-stage) var(--space-block) var(--space-page); overflow: auto; }
 .stage-content { width: 100%; min-width: 0; margin: auto; }
 .stage[data-layout="center"] .stage-content { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-group); }
+/* Centred, a demo keeps its own width but never more than the stage's, so on a phone a wide one (a row of tabs) scrolls inside itself instead of widening the page. */
+.stage[data-layout="center"] .stage-content > * { max-width: 100%; }
 .stage[data-layout="fill"] .stage-canvas { padding: var(--space-stage) 0 0; }
 .stage[data-layout="fill"] .stage-content { margin: 0; background: var(--background); border-top: 1px solid var(--border); }
 .stage[data-fullscreen] { position: fixed; inset: 0; z-index: 1000; border-radius: 0; corner-shape: round; border: 0; }
@@ -146,7 +148,7 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 /* Installation's steps: a number in a small ring, a hairline down to the next, and each step's title and content in one
    column beside it, so commands and files line up with the words above them. */
 .steps { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: step; }
-.steps > li { position: relative; display: grid; gap: var(--space-related); padding: 0 0 var(--space-section) calc(24px + var(--space-group)); counter-increment: step; }
+.steps > li { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-related); padding: 0 0 var(--space-section) calc(24px + var(--space-group)); counter-increment: step; }
 .steps > li:last-child { padding-bottom: 0; }
 .steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--background); color: var(--text-secondary); font: var(--hint); font-variant-numeric: tabular-nums; }
 .steps > li:not(:last-child)::after { content: ""; position: absolute; top: calc(24px + var(--space-tight)); bottom: var(--space-tight); left: 11.5px; width: 1px; background: var(--border); }
