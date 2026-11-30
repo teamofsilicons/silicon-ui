@@ -20,6 +20,22 @@ never rebuild a component's look from scratch or from its CSS.
 
 The full list, with live previews, is at [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+### Icons and words
+
+A control centres its words and any icon beside them, on the middle of its capitals. Give it both as direct
+children and add nothing else:
+
+```tsx
+<Button variant="secondary"><Plus size={16} aria-hidden="true" /> Add item</Button>
+<ButtonLink href="/docs">Docs <ArrowUpRight size={16} aria-hidden="true" /></ButtonLink>
+```
+
+Never wrap the words in a span of your own inside a control, never set `line-height` or `display` on what is inside
+it, and never nudge an icon with `vertical-align: -2px`, a `margin-top` or a `translate`. `silicon-ui-check` fails a
+`vertical-align` by a plain length. If something still sits off, it is the component's bug: report it upstream
+(rule 4). Silicon UI holds itself to this with `npm run audit:centring`, which measures every control on the docs
+site and fails anything more than half a pixel off.
+
 ## 2. Tokens for every value that is part of the design
 
 | Property | Use | Never |

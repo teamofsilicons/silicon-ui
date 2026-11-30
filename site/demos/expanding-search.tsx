@@ -22,7 +22,7 @@ const bar = { display: "flex", alignItems: "center", gap: 16, padding: "10px 12p
 
 export default defineDemo<ExpandingSearchProps>({
   props: { label: "Search silicons, teams and invoices", items, suggestions, placeholder: "Search workspace" },
-  hideControls: ["className"],
+  hideControls: ["className", "label"],
   stage: { minHeight: 480 },
   Preview: ({ props }) => <div style={{ width: "min(100%, 560px)", minHeight: 400 }}>
     <div style={bar}>

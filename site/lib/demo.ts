@@ -20,8 +20,6 @@ export interface Demo<P extends object = Record<string, unknown>> {
   Preview?: ComponentType<{ props: P }>;
   /** Prop names to leave out of the controls panel (state the preview owns, data arrays, refs). */
   hideControls?: string[];
-  /** Enum props to render side by side in Examples. Defaults to every enum control named variant, tone, size, appearance or layout. */
-  variants?: string[];
   /** Hand-picked examples shown under Examples, each rendered as a component so hooks work. */
   examples?: DemoExample[];
   /** The usage snippet. Defaults to an import plus a JSX line built from the current control values. */

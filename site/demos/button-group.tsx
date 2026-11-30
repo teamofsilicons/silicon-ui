@@ -25,7 +25,7 @@ function ZoomExample() {
 
 export default defineDemo<ButtonGroupProps>({
   props: { label: "Report actions", menu },
-  hideControls: ["items"],
+  hideControls: ["items", "label"],
   Preview: ({ props }) => {
     const [copied, setCopied] = useState(false);
     useEffect(() => {

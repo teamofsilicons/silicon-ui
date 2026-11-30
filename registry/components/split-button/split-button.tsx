@@ -40,7 +40,7 @@ export function SplitButton({ label, actions, onClick, disabled, icon, variant =
         <span className={styles.primarySlot} aria-hidden="true">
           <span className={styles.primaryContent}>
             {icon ? <span className={styles.mainIcon}><AnimatePresence initial={false}><motion.span key={glyph} className={styles.iconPhase} initial={reduced ? fadeIn : iconIn} animate={rest} exit={reduced ? fadeOut : iconOut} transition={reduced ? { duration: motionTokens.duration.instant } : iconEnter}>{icon}</motion.span></AnimatePresence></span> : null}
-            <TextMorph>{label}</TextMorph>
+            <TextMorph className={styles.words}>{label}</TextMorph>
           </span>
         </span>
         <span className={styles.srOnly} aria-live="polite">{label}</span>

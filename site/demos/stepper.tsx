@@ -20,7 +20,7 @@ const errored: StepperStep[] = [
 
 export default defineDemo<StepperProps>({
   props: { steps, label: "Silicon setup" },
-  hideControls: ["current"],
+  hideControls: ["current", "label"],
   Preview: ({ props }) => {
     const [current, setCurrent] = useState(1);
     const done = current >= steps.length;

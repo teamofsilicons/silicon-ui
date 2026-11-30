@@ -11,6 +11,9 @@
 .labelContent { display: inline-flex; flex: none; align-items: center; }
 .labelPhase { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-related); white-space: nowrap; }
 .labelPhase svg { flex: none; }
+/* Optical centring: the words are trimmed to the capitals' top and the baseline, so the button centres its capitals
+   (and the icons beside them) whatever the font's ascent and descent. */
+.text { text-box: trim-both cap alphabetic; }
 .primary { color: var(--primary-foreground); background: var(--primary); border-color: var(--primary); }
 .secondary { color: var(--foreground); background: var(--surface); border-color: var(--border); }
 .ghost { color: var(--text-secondary); background: transparent; border-color: transparent; }
@@ -45,6 +48,13 @@
 .sm { min-height: var(--control-height-sm); padding-inline: var(--space-group); font-size: var(--text-sm); }
 .md { min-height: var(--control-height-md); }
 .lg { min-height: var(--control-height-lg); padding-inline: var(--space-comfort); font-size: var(--text-sm); }
+/* pill: fully round. With words, a pill; icon-only, a circle the size's height across. */
+.button[data-shape="pill"] { border-radius: var(--radius-full); corner-shape: round; }
+.button[data-shape="pill"][data-icon-only] { padding-inline: 0; }
+.xs[data-shape="pill"][data-icon-only] { min-width: var(--control-height-xs); }
+.sm[data-shape="pill"][data-icon-only] { min-width: var(--control-height-sm); }
+.md[data-shape="pill"][data-icon-only] { min-width: var(--control-height-md); }
+.lg[data-shape="pill"][data-icon-only] { min-width: var(--control-height-lg); }
 /* link: text with an underline, no box. The underline is light at rest (--button-link-underline, default --border-strong;
    transparent shows it on hover only) and takes the text's colour on hover and focus. After the sizes, so it drops their
    height and padding but keeps their font size. */

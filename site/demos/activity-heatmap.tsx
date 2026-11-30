@@ -65,7 +65,7 @@ const deployments: ActivityDay[] = (() => {
 
 export default defineDemo<ActivityHeatmapProps>({
   props: { days: silicons.support, label: "Tasks finished per day", period: "the last year", unit: { one: "task", other: "tasks" } },
-  hideControls: ["days", "selectedDate", "unit", "thresholds"],
+  hideControls: ["days", "selectedDate", "unit", "thresholds", "label"],
   Preview: ({ props }) => <SiliconActivity {...props} />,
   examples: [
     {

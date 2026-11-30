@@ -10,10 +10,11 @@ const tickets = [
 ];
 
 const pane = { padding: 14, display: "grid", alignContent: "start", gap: 4, font: "var(--small)", letterSpacing: "var(--small-tracking)", minHeight: 0, overflowY: "auto" } as const;
-const heading = { font: "var(--hint)", color: "var(--text-muted)", textTransform: "uppercase", letterSpacing: ".04em", marginBottom: 6 } as const;
+const heading = { font: "var(--hint)", color: "var(--text-muted)", letterSpacing: "var(--hint-tracking)", marginBottom: 6 } as const;
 
 export default defineDemo<ResizablePanelsProps>({
   props: { label: "Support inbox" },
+  hideControls: ["label"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 760px)", height: 340, border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--surface)", overflow: "hidden" }}>
     <ResizablePanels {...props}>
       <ResizablePanel id="folders" label="Folders" defaultSize={22} minSize={150} collapsible>

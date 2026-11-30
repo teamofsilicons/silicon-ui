@@ -10,6 +10,7 @@
  *   color      hex, rgb(), hsl(), oklch(), oklab(), lab(), lch(), color()              → var(--…)
  *   font-size  px or rem                                                                → var(--text-*)
  *   z-index    10 and above (or -10 and below)                                          → var(--layer-*)
+ *   nudge      vertical-align by a plain length (-2px, -.125em, 1px)                    → let the control centre it
  *
  * And fails any CSS file in the project (whatever `css` and `ignore` say) that makes the page itself scroll, since
  * AppShell's page box is the one scroller (docs/rules.md, "The frame holds still"):
@@ -56,6 +57,7 @@ const FIX = {
   color: "use a colour token: var(--foreground), var(--text-secondary), var(--border), var(--accent) …",
   "font-size": "use a type token: var(--text-xs|sm|base|lg|xl|2xl|3xl|4xl|5xl)",
   frame: "the page itself never scrolls: put content in AppShell's page box (it scrolls) and long sidebar lists in its nav slot (it scrolls); see docs/rules.md, \"The frame holds still\"",
+  nudge: "don't nudge an icon or words into line by hand: put the icon in the Silicon UI control (Button, ButtonLink, Chip, a segment, a menu row) as a direct child beside the words, and the control centres both; see docs/rules.md, \"Icons and words\"",
   layer: "use a layer token: var(--layer-raised|sticky|overlay|dialog|popover|dropdown|toast|tooltip); -9 to 9 is fine for order inside a component",
 };
 
@@ -120,6 +122,8 @@ export function checkCss(css) {
       const raw = [...bare.matchAll(/(?<![\w.-])-?\d+(?![\w.])/g)].map(match => match[0]).filter(number => Math.abs(Number(number)) >= 10);
       if (raw.length) problems.push({ rule: "layer", line, property, value, raw: raw.join(", ") });
     }
+    // A hand nudge: vertical-align by a bare length, the usual fix for an icon that sits off its words.
+    if (property === "vertical-align" && /^-?(?:\d*\.)?\d+(?:px|r?em)$/.test(bare.trim()) && Number.parseFloat(bare) !== 0) problems.push({ rule: "nudge", line, property, value, raw: bare.trim() });
     const color = /^(?:-webkit-)?mask/.test(property) ? null : bare.match(COLOR);
     if (color) problems.push({ rule: "color", line, property, value, raw: color[0] });
   }

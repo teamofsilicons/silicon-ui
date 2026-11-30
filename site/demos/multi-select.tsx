@@ -25,7 +25,7 @@ export default defineDemo<MultiSelectProps>({
   },
   hideControls: ["className"],
   Preview: ({ props }) => {
-    const [value, setValue] = useState(["email", "chat"]);
+    const [value, setValue] = useState(["email", "chat", "slack"]);
     return <div style={room(380)}><MultiSelect {...props} value={value} onValueChange={next => { setValue(next); props.onValueChange?.(next); }} /></div>;
   },
   examples: [

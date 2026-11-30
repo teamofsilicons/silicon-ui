@@ -23,7 +23,7 @@ function SingleMonth() {
 
 export default defineDemo<DateRangePickerProps>({
   props: { label: "Report range" },
-  hideControls: ["value", "defaultValue"],
+  hideControls: ["value", "defaultValue", "label"],
   Preview: ({ props }) => {
     const ref = useRef<HTMLDivElement>(null);
     const [range, setRange] = useState<DateRange | null>(() => lastDays(7));

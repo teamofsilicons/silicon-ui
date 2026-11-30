@@ -20,7 +20,8 @@ import type { NavCategory } from "../lib/catalog";
 import { useAppearance, accents } from "../lib/appearance";
 
 const ICON = { size: 16, strokeWidth: 2 } as const;
-const docs = [
+type Doc = { href: string; title: string; icon: ReactNode };
+const siteDocs: Doc[] = [
   { href: "/", title: "Introduction", icon: <BookOpen {...ICON} /> },
   { href: "/foundation", title: "Foundation", icon: <SwatchBook {...ICON} /> },
 ];
@@ -31,27 +32,27 @@ function Glyph() {
 }
 
 /** The wordmark as Accounts and the Apps store draw it: the glyph, then "Team of Silicons" with the product muted. */
-const brand = <Link href="/" className="brand" aria-label="Team of Silicons UI, home">
+const brandOf = (product: string) => <Link href="/" className="brand" aria-label={`Team of Silicons ${product}, home`}>
   <span className="brand-mark"><Glyph /></span>
-  <span className="brand-text" aria-hidden="true">Team of Silicons <b>UI</b></span>
+  <span className="brand-text" aria-hidden="true">Team of Silicons <b>{product}</b></span>
 </Link>;
 
 /** The glyph alone, for the sidebar's rail. */
-const brandMark = <Link href="/" className="brand" aria-label="Team of Silicons UI, home"><span className="brand-mark"><Glyph /></span></Link>;
+const brandMarkOf = (product: string) => <Link href="/" className="brand" aria-label={`Team of Silicons ${product}, home`}><span className="brand-mark"><Glyph /></span></Link>;
 
-type Entry = { href: string; title: string; keywords: string };
+type Entry = { href: string; title: string; keywords: string; icon?: ReactNode };
 type Section = { title: string; entries: Entry[] };
 
 /** The sidebar's sections: each component group (Buttons, Text fields, Charts…), then every block in one list. */
 function sectionsOf(nav: NavCategory[]): Section[] {
   const entry = (item: NavCategory["groups"][number]["items"][number], ...more: (string | null | undefined)[]) =>
-    ({ href: `/${item.name}`, title: item.title, keywords: [item.title, item.name, item.description, ...more].filter(Boolean).join(" ").toLowerCase() });
+    ({ href: `/${item.name}`, title: item.title, icon: item.icon, keywords: [item.title, item.name, item.description, ...more].filter(Boolean).join(" ").toLowerCase() });
   const components = nav.filter(category => category.kind === "component").flatMap(category => category.groups.map(group => ({
     title: group.title || category.title,
     entries: group.items.map(item => entry(item, group.title, category.title)),
   })));
   const blocks = nav.filter(category => category.kind === "block").flatMap(category => category.groups.flatMap(group => group.items.map(item => entry(item, category.title, "block"))));
-  return [...components, { title: "Blocks", entries: blocks }];
+  return blocks.length ? [...components, { title: "Blocks", entries: blocks }] : components;
 }
 
 /** The search field: filters the list below as you type; Enter opens the first match. "/" or ⌘K focuses it. */
@@ -80,7 +81,7 @@ function Search({ query, onQuery, first, field }: { query: string; onQuery: (que
 }
 
 /** The catalogue as a NavList. Lives inside the shell, so a choice can close the phone menu (Next's Link navigates itself). */
-function SiteNav({ sections, query }: { sections: Section[]; query: string }) {
+function SiteNav({ sections, query, docs }: { sections: Section[]; query: string; docs: Doc[] }) {
   const pathname = usePathname();
   const active = pathname.replace(/\/$/, "") || "/";
   const { closeMenu, place } = useAppShell();
@@ -97,7 +98,7 @@ function SiteNav({ sections, query }: { sections: Section[]; query: string }) {
     <NavList label="Silicon UI" onNavigate={closeMenu}>
       {!searching && docs.map(doc => <NavItem key={doc.href} href={doc.href} icon={doc.icon} active={active === doc.href}>{doc.title}</NavItem>)}
       {sections.map(section => <NavSection key={section.title} label={section.title}>
-        {section.entries.map(entry => <NavItem key={entry.href} href={entry.href} active={active === entry.href}>{entry.title}</NavItem>)}
+        {section.entries.map(entry => <NavItem key={entry.href} href={entry.href} icon={entry.icon} active={active === entry.href}>{entry.title}</NavItem>)}
       </NavSection>)}
     </NavList>
   </SiliconProvider>;
@@ -107,7 +108,7 @@ function SiteNav({ sections, query }: { sections: Section[]; query: string }) {
  * The index: Docs, then Components and Blocks with their counts, each category and group a collapsible NavSection.
  * A search opens every section that has a match.
  */
-function TreeNav({ nav, query }: { nav: NavCategory[]; query: string }) {
+function TreeNav({ nav, query, docs, roots = true }: { nav: NavCategory[]; query: string; docs: Doc[]; roots?: boolean }) {
   const pathname = usePathname();
   const active = pathname.replace(/\/$/, "") || "/";
   const { closeMenu, place } = useAppShell();
@@ -124,7 +125,7 @@ function TreeNav({ nav, query }: { nav: NavCategory[]; query: string }) {
   const count = (categories: NavCategory[]) => categories.reduce((n, c) => n + c.groups.reduce((m, g) => m + g.items.length, 0), 0);
   // While searching every section with a match is open; otherwise each keeps its own state.
   const open = searching ? true : undefined;
-  const rows = (items: NavCategory["groups"][number]["items"]) => items.map(item => <NavItem key={item.name} href={`/${item.name}`} active={active === `/${item.name}`}>{item.title}</NavItem>);
+  const rows = (items: NavCategory["groups"][number]["items"]) => items.map(item => <NavItem key={item.name} href={`/${item.name}`} icon={item.icon} active={active === `/${item.name}`}>{item.title}</NavItem>);
   const categories = (list: NavCategory[]) => list.map(category => <NavSection key={category.title} label={category.title} trailing={count([category])} collapsible open={open}>
     {category.groups.map(group => group.title
       ? <NavSection key={group.title} label={group.title} trailing={group.items.length} collapsible open={open}>{rows(group.items)}</NavSection>
@@ -139,8 +140,9 @@ function TreeNav({ nav, query }: { nav: NavCategory[]; query: string }) {
   return <SiliconProvider link={Link}>
     <NavList label="Silicon UI" onNavigate={closeMenu}>
       {!searching && docs.map(doc => <NavItem key={doc.href} href={doc.href} icon={doc.icon} active={active === doc.href}>{doc.title}</NavItem>)}
-      {components.length > 0 && <NavSection label="Components" icon={<Component {...ICON} />} trailing={count(components)}>{categories(components)}</NavSection>}
-      {blocks.length > 0 && <NavSection label="Blocks" icon={<LayoutTemplate {...ICON} />} trailing={count(blocks)}>{categories(blocks)}</NavSection>}
+      {!roots && categories(visible)}
+      {roots && components.length > 0 && <NavSection label="Components" icon={<Component {...ICON} />} trailing={count(components)}>{categories(components)}</NavSection>}
+      {roots && blocks.length > 0 && <NavSection label="Blocks" icon={<LayoutTemplate {...ICON} />} trailing={count(blocks)}>{categories(blocks)}</NavSection>}
     </NavList>
   </SiliconProvider>;
 }
@@ -178,15 +180,27 @@ function Appearance() {
       <DropdownMenuSeparator />
       <DropdownMenuLabel>Sidebar</DropdownMenuLabel>
       <DropdownMenuRadioGroup value={sidebar} onValueChange={setSidebar}>
-        <DropdownMenuRadioItem value="sections">Sections</DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="tree">Tree</DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="sections">Sections</DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenuRoot>;
 }
 
 /** The site's frame: Silicon UI's AppShell, with a search field that filters the catalogue in its sidebar. */
-export function SiteShell({ nav, children }: { nav: NavCategory[]; children: ReactNode }) {
+export function SiteShell({ nav, children, product = "UI", docs = siteDocs, links, storageKey = "silicon-ui-site-sidebar", roots = true }: {
+  nav: NavCategory[];
+  children: ReactNode;
+  /** The product after "Team of Silicons" in the wordmark: "UI" for the docs, "Lab" for Silicon UI Lab. */
+  product?: string;
+  /** The rows above the catalogue (Introduction, Foundation). */
+  docs?: Doc[];
+  /** The foot's links; defaults to GitHub, npm and llms.txt. */
+  links?: ReactNode;
+  storageKey?: string;
+  /** The tree's Components and Blocks roots. Off, the categories are the top level (Silicon UI Lab: Foundation, Components, Pages). */
+  roots?: boolean;
+}) {
   const [query, setQuery] = useState("");
   const { sidebar } = useAppearance();
   const field = useRef<HTMLInputElement>(null);
@@ -210,20 +224,20 @@ export function SiteShell({ nav, children }: { nav: NavCategory[]; children: Rea
 
   return <AppShell
     className="site-shell"
-    brand={brand}
-    brandMark={brandMark}
+    brand={brandOf(product)}
+    brandMark={brandMarkOf(product)}
     rail
     search={<Search query={query} onQuery={setQuery} first={sections[0]?.entries[0]?.href} field={field} />}
-    nav={sidebar === "tree" ? <TreeNav nav={nav} query={q} /> : <SiteNav sections={sections} query={q} />}
+    nav={sidebar === "tree" ? <TreeNav nav={nav} query={q} docs={docs} roots={roots} /> : <SiteNav sections={sections} query={q} docs={docs} />}
     account={<Appearance />}
-    links={<>
+    links={links ?? <>
       <ButtonLink href="https://github.com/teamofsilicons/silicon-ui" variant="soft" size="xs" target="_blank" rel="noreferrer">GitHub</ButtonLink>
       <ButtonLink href="https://www.npmjs.com/package/@teamofsilicons/silicon-ui" variant="soft" size="xs" target="_blank" rel="noreferrer">npm</ButtonLink>
       <ButtonLink href="/llms.txt" variant="soft" size="xs">llms.txt</ButtonLink>
     </>}
     linksLabel="Elsewhere"
-    sidebarLabel="Silicon UI"
-    storageKey="silicon-ui-site-sidebar"
+    sidebarLabel={`Silicon ${product}`}
+    storageKey={storageKey}
   >
     {children}
   </AppShell>;

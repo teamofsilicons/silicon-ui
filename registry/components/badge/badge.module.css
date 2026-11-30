@@ -31,10 +31,11 @@
 /* With an icon, the start is the icon's square well; the end keeps the wider trail. */
 .badge[data-icon] { padding: 0 var(--pr) 0 var(--pl); }
 
-.body { display: block; }
+.body { display: flex; align-items: center; }
 .content { position: relative; display: inline-flex; width: max-content; align-items: center; gap: var(--g); }
 .label, .glyph { position: relative; display: inline-flex; align-items: center; }
-.text { display: block; }
+/* Optical centring: the words are trimmed to the capitals and the baseline, so the badge centres its capitals. */
+.text { display: block; text-box: trim-both cap alphabetic; }
 
 .icon { position: relative; display: inline-flex; width: var(--i); height: var(--i); flex: none; align-items: center; justify-content: center; color: var(--tone); line-height: 1; }
 .icon svg { display: block; width: var(--i); height: var(--i); }

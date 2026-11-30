@@ -52,17 +52,26 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .lede { max-width: 68ch; margin: 0 0 var(--space-comfort); color: var(--text-secondary); font: var(--body); line-height: var(--leading-read); letter-spacing: var(--body-tracking); }
 .title-row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-group); justify-content: space-between; }
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-tight); }
+/* A component's head: its name, its line and its tags are one block (4px, 12px); the install command is the head's
+   last line (16px); the preview starts a new part (32px), its bar on the stage (8px), the props panel under it (8px). */
+.item-title { margin: var(--space-section) 0 var(--space-tight); font: var(--h1); letter-spacing: var(--h1-tracking); }
+.item-lede.item-lede { margin: 0 0 var(--space-group); font: var(--small); line-height: var(--leading-read); letter-spacing: var(--small-tracking); }
+.content > .title-row { margin-top: var(--space-section); }
+#preview.section { margin-top: var(--space-page); }
 
 .command { display: inline-flex; align-items: center; gap: var(--space-tight); max-width: 100%; height: 38px; padding: 0 var(--space-tight) 0 var(--space-group); border: 1px solid var(--border); border-radius: var(--radius-control); background: var(--surface-muted); }
 .command code { overflow: auto hidden; white-space: nowrap; scrollbar-width: none; }
 .command-prompt { margin-right: var(--space-related); color: var(--text-muted); user-select: none; }
 .command[data-block] { display: flex; width: 100%; }
 .command[data-block] code { flex: 1; }
-.command[data-inline] { height: 30px; margin-left: var(--space-tight); vertical-align: middle; }
 
 /* Sections as the Foundation's chapters: 56px apart, each under a hairline. */
-.section { margin-top: calc(var(--space-stage) - var(--space-related)); padding-top: var(--space-section); border-top: 1px solid var(--border); }
-.section > h2 { margin: 0 0 var(--space-inset); font: var(--h2); letter-spacing: var(--h2-tracking); }
+/* Sections are set apart by space alone, no rule between them. */
+.section { margin-top: var(--space-stage); }
+.section > h2, .section-head > h2 { margin: 0 0 var(--space-inset); font: var(--h2); letter-spacing: var(--h2-tracking); }
+/* A section's title with an action beside it, such as Usage's Copy code. */
+.section-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-related); margin-bottom: var(--space-inset); }
+.section-head > h2 { margin: 0; }
 .section h3 { margin: var(--space-section) 0 var(--space-related); font: var(--h3); letter-spacing: var(--h3-tracking); }
 .section > p { max-width: 70ch; line-height: var(--leading-read); }
 .lede a, .section p a { text-decoration: underline; text-decoration-color: var(--border-strong); text-underline-offset: 3px; }
@@ -70,23 +79,41 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 
 /* ─── Stage ─────────────────────────────────────────────────────────── */
 
-.stage { position: relative; display: flex; flex-direction: column; min-height: 380px; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface-muted); background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 9%, transparent) 1px, transparent 1px); background-size: 18px 18px; overflow: hidden; }
-.stage-toolbar { position: absolute; top: 10px; right: 10px; z-index: 5; display: flex; align-items: center; gap: var(--space-tight); }
-.stage-toolbar .segmented { background: var(--surface); box-shadow: 0 0 0 1px var(--border); }
-.stage-status { margin-right: var(--space-tight); color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
+/* A barely-there dot grid on the page's own background, so the canvas never competes with the component. */
+.stage { position: relative; display: flex; flex-direction: column; min-height: 380px; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--background); background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px); background-size: 18px 18px; overflow: hidden; }
+/* The bar above the stage: switches on the left, actions on the right. In full screen the stage (or code) carries it
+   across its top, with room above the content so neither sits under the other. */
+.view-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-group); margin-bottom: var(--space-related); }
+.view-switches { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-related); min-width: 0; }
+.stage-toolbar { display: flex; align-items: center; gap: var(--space-tight); }
+:is(.stage, .code-stage)[data-fullscreen] > .stage-toolbar { position: fixed; top: 10px; left: 10px; right: 10px; z-index: 5; justify-content: space-between; }
+/* Replay, Full screen and Copy code are Silicon UI pills; the bar sizes them to the switches' outer height and hairline. */
+.stage-action.stage-action { min-height: calc(var(--control-height-xs) + var(--space-hair) * 2 + 2px); border-color: var(--border); }
+.stage-action.stage-action.stage-action[data-icon-only] { min-width: calc(var(--control-height-xs) + var(--space-hair) * 2 + 2px); }
 .stage-canvas { flex: 1; display: flex; min-height: inherit; padding: var(--space-stage) var(--space-block) var(--space-page); overflow: auto; }
 .stage-content { width: 100%; min-width: 0; margin: auto; }
 .stage[data-layout="center"] .stage-content { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: var(--space-group); }
 .stage[data-layout="fill"] .stage-canvas { padding: var(--space-stage) 0 0; }
 .stage[data-layout="fill"] .stage-content { margin: 0; background: var(--background); border-top: 1px solid var(--border); }
-.stage[data-frame="mobile"] .stage-content { max-width: 390px; border: 1px solid var(--border); border-radius: var(--radius-overlay); background: var(--background); padding: var(--space-section) var(--space-inset); min-height: 560px; overflow: hidden; }
-.stage[data-frame="mobile"][data-layout="fill"] .stage-content { padding: 0; margin: 0 auto var(--space-block); }
 .stage[data-fullscreen] { position: fixed; inset: 0; z-index: 1000; border-radius: 0; corner-shape: round; border: 0; }
-.stage:not(.variant .stage) { min-height: 380px; }
-.variant .stage { min-height: 120px; border-radius: var(--radius-container); }
-.variant .stage-canvas { padding: var(--space-section) var(--space-inset); }
-.example .stage { min-height: 160px; }
-.example .stage-canvas { padding: var(--space-block) var(--space-section); }
+.stage[data-fullscreen] .stage-canvas.stage-canvas { padding-top: calc(50px + var(--space-section)); }
+/* The preview is one screen tall (see ItemPage's fit), and the code view the same. On Phone it shows an iPhone's
+   screen at its real size, 393 × 852 CSS px, zoomed to fit (Stage sets --phone-scale), so a component is drawn at its
+   size on the phone; on the page it is drawn at 80% from the top and cropped at the stage's foot. Its corners are
+   continuous, about 55pt as on the iPhone, inside a double hairline (not a bezel). Sizes inside the zoom are divided
+   by it to stay true on screen. */
+.preview-fit > :is(.stage, .code-stage):not([data-fullscreen]) { box-sizing: border-box; height: var(--stage-fit, 380px); }
+.stage[data-frame="mobile"] .stage-canvas.stage-canvas { display: flex; align-items: center; justify-content: center; min-height: 0; padding: var(--space-block); overflow: hidden; }
+.stage[data-frame="mobile"]:not([data-fullscreen]) .stage-canvas.stage-canvas { align-items: flex-start; padding-bottom: 0; }
+.stage[data-frame="mobile"] .stage-content.stage-content { --k: var(--phone-scale, .5); flex: none; box-sizing: border-box; width: 393px; height: 852px; margin: 0; zoom: var(--k); border: 0; border-radius: 62px; corner-shape: superellipse(1.4); overflow: auto; background: var(--background); box-shadow: 0 0 0 calc(1px / var(--k)) var(--border-strong), 0 0 0 calc(7px / var(--k)) var(--surface), 0 0 0 calc(8px / var(--k)) var(--border-strong); }
+.stage[data-frame="mobile"][data-layout="center"] .stage-content.stage-content { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.code-stage[data-fullscreen] { position: fixed; inset: 0; z-index: 1000; overflow: auto; padding: 50px 10px 10px; background: var(--background); }
+.example .stage { min-height: 120px; }
+.example .stage-canvas { padding: var(--space-section) var(--space-inset); }
+/* Menus in an example open past its stage, over the next one. */
+.example { position: relative; }
+.example :is(.stage, .stage-canvas) { overflow: visible; }
+.example:is(:focus-within, :has([data-state="open"], [aria-expanded="true"])) { z-index: 1; }
 .example .stage[data-layout="fill"] .stage-canvas { padding: 0; }
 .example .stage[data-layout="fill"] .stage-content { border-top: 0; }
 .preview-error { display: grid; gap: var(--space-tight); max-width: 520px; padding: var(--space-group) var(--space-inset); border: 1px solid color-mix(in oklab, var(--danger) 35%, transparent); border-radius: var(--radius-container); background: var(--surface); color: var(--danger); }
@@ -94,32 +121,43 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 
 /* ─── Controls ──────────────────────────────────────────────────────── */
 
-.controls { margin-top: var(--space-group); padding: var(--space-group) var(--space-inset); border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
-.controls-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-related); color: var(--text-muted); font: var(--caption); text-transform: uppercase; letter-spacing: .06em; }
-.controls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-related) var(--space-section); }
-.control { display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); min-height: 32px; }
-.events { margin-top: var(--space-group); padding-top: var(--space-group); border-top: 1px solid var(--border-subtle); }
-.controls > .events:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
-.event-list { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; }
-.event-list li { display: flex; gap: var(--space-related); min-width: 0; color: var(--text-secondary); animation: event-in var(--duration-standard) var(--ease-enter); }
-.event-list li span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: var(--font-mono); font-size: var(--text-xs); color: var(--text-muted); }
-@keyframes event-in { from { opacity: 0; transform: translateY(-4px); } }
+/* The props panel, a compact inspector: one 40px row per prop, its name on the left in plain words ("Show icons", muted) and a small
+   control on the right, two columns where there is room. One outline around it and no lines inside: the controls draw
+   enough edges of their own, so rows are set apart by space alone. Fields use the small heights. The fields'
+   own labels stay for screen readers; the row already names the prop. */
+.controls { --control-height-md: var(--control-height-sm); --control-height-sm: 28px; margin-top: var(--space-related); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
+.controls-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; padding: var(--space-tight) var(--space-related) 0 var(--space-group); color: var(--text-secondary); font: var(--caption); letter-spacing: var(--caption-tracking); }
+.controls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); padding-bottom: var(--space-tight); }
+.control { display: grid; grid-template-columns: 96px minmax(0, 1fr); align-items: center; gap: var(--space-group); min-width: 0; min-height: 40px; padding: var(--space-hair) var(--space-group); }
+.control-name { overflow: hidden; color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); text-overflow: ellipsis; white-space: nowrap; }
+.control-value { display: flex; min-width: 0; }
+.control-value > * { flex: 1 1 auto; min-width: 0; }
+.control-value[data-fit] > * { flex: 0 0 auto; }
+.control-value label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* ─── Examples, code, API ───────────────────────────────────────────── */
 
 .example + .example { margin-top: var(--space-related); }
 .example h3 code { font-weight: var(--weight-title); }
-.variant-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: var(--space-related); }
-.variant { margin: 0; }
-.variant figcaption { margin-top: var(--space-tight); text-align: center; color: var(--text-muted); }
 
 .code-view { display: grid; gap: var(--space-related); }
 .code-view pre { max-height: 640px; }
 
-.steps { display: grid; gap: var(--space-group); margin: 0; padding-left: var(--space-comfort); }
-.steps li::marker { color: var(--text-muted); }
-.steps p { margin: 0 0 var(--space-related); }
-.file-list { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; }
+/* Installation's steps: a number in a small ring, a hairline down to the next, and each step's title and content in one
+   column beside it, so commands and files line up with the words above them. */
+.steps { display: grid; margin: 0; padding: 0; list-style: none; counter-reset: step; }
+.steps > li { position: relative; display: grid; gap: var(--space-related); padding: 0 0 var(--space-section) calc(24px + var(--space-group)); counter-increment: step; }
+.steps > li:last-child { padding-bottom: 0; }
+.steps > li::before { content: counter(step); position: absolute; top: 0; left: 0; display: grid; place-items: center; box-sizing: border-box; width: 24px; height: 24px; border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; background: var(--background); color: var(--text-secondary); font: var(--hint); font-variant-numeric: tabular-nums; }
+.steps > li:not(:last-child)::after { content: ""; position: absolute; top: calc(24px + var(--space-tight)); bottom: var(--space-tight); left: 11.5px; width: 1px; background: var(--border); }
+.steps > li > p { display: flex; align-items: center; min-height: 24px; margin: 0; }
+/* The files to copy: one box of paths, each folder quiet and the file's name in full; shared files under a note. */
+.file-list { display: grid; gap: var(--space-related); padding: var(--space-group); border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface); }
+.file-list ul { display: grid; gap: var(--space-tight); margin: 0; padding: 0; list-style: none; font-family: var(--font-mono); font-size: var(--text-xs); }
+.file-list li { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--foreground); }
+.file-list ul + p + ul li { color: var(--text-secondary); }
+.file-dir { color: var(--text-muted); }
+.file-list p { margin: var(--space-tight) 0 0; padding-top: var(--space-related); border-top: 1px dashed var(--border); color: var(--text-muted); font: var(--hint); letter-spacing: var(--hint-tracking); }
 
 .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-container); }
 .api-table { width: 100%; border-collapse: collapse; }
@@ -139,10 +177,9 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .deps { display: grid; grid-template-columns: 90px 1fr; gap: var(--space-related) var(--space-inset); margin: 0; }
 .deps dt { color: var(--text-muted); }
 .deps dd { display: flex; flex-wrap: wrap; gap: var(--space-tight); margin: 0; }
-.chip { padding: var(--space-hair) var(--space-related); border: 1px solid var(--border); border-radius: var(--radius-full); corner-shape: round; font-family: var(--font-mono); font-size: var(--text-xs); text-decoration: none; }
-.chip:hover { border-color: var(--border-strong); }
+.chip { display: inline-flex; text-decoration: none; }
+.chip:hover > * { background: var(--chip-hover); }
 
-.related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-related); }
 .overview-category h3 { color: var(--text-secondary); }
 
 /* ─── Page bar ──────────────────────────────────────────────────────── */
@@ -188,9 +225,8 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .fd-group + .fd-group { padding-top: var(--step); background: repeating-linear-gradient(to right, var(--border) 0 8px, transparent 8px 13px) top / 100% 1px no-repeat; }
 /* A group stacks: its label, then what it shows across the column's full width. */
 .fd-group { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-block); }
-/* A group's label is a small uppercase eyebrow: set smaller and spaced out, since capitals at the h3 size would outweigh
-   the chapter's title. */
-.fd-group > h3 { margin: 0; color: var(--text-secondary); font: var(--caption); font-weight: var(--weight-title); letter-spacing: .06em; text-transform: uppercase; }
+/* A group's label: a quiet caption in normal case, under the chapter's title. */
+.fd-group > h3 { margin: 0; color: var(--text-secondary); font: var(--caption); font-weight: var(--weight-title); letter-spacing: var(--caption-tracking); }
 .fd-group-body { min-width: 0; }
 .fd code { color: var(--foreground); font-size: var(--text-xs); }
 .fd code i, .fd figcaption i { color: var(--text-muted); font-style: normal; }
@@ -286,57 +322,9 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 /* ─── Silicon UI components in the site chrome ──────────────────────── */
 
 
-.view-tabs { display: grid; gap: var(--space-inset); }
-.file-tabs { display: grid; gap: var(--space-group); }
-.stage-toolbar { display: flex; align-items: center; gap: var(--space-tight); }
-.related-link { display: block; text-decoration: none; color: inherit; }
-.related-link > * { height: 100%; }
-.chip { text-decoration: none; }
 
-.controls-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--space-inset) var(--space-section); align-items: end; }
-.control { min-width: 0; }
-.control-field { display: grid; gap: var(--space-related); }
-.control-label { color: var(--foreground); font: var(--label); letter-spacing: var(--label-tracking); }
-.controls-head { display: flex; align-items: center; justify-content: space-between; min-height: 32px; }
-.control[data-wide] { grid-column: span 2; }
-@media (max-width: 899px) { .control[data-wide] { grid-column: auto; } }
-.tab-label { display: inline-flex; align-items: center; gap: var(--space-related); }
-.view-tabs, .file-tabs, .view-tabs > *, .file-tabs > * { min-width: 0; }
 .command code { min-width: 0; }
-.command[data-inline] { display: flex; height: auto; min-height: 34px; margin: var(--space-related) 0 0; }
-.steps > li, .file-list > li { min-width: 0; }
-
-/* ─── Component page ────────────────────────────────────────────────── */
-/* The title and what it is, the preview with its props, then Examples, API reference, Installation and Related, drawn as Foundation
-   draws its chapters: an h2, then groups with an uppercase label, a dashed line between groups. */
-.item-intro { display: grid; gap: var(--space-related); padding-top: var(--space-section); }
-.item-intro h1 { margin: 0; color: var(--foreground); font: var(--display); letter-spacing: var(--display-tracking); }
-.item-intro p { max-width: 68ch; margin: 0; color: var(--text-soft); font: var(--small); letter-spacing: var(--small-tracking); }
-/* The preview: one frame. The Preview | Code switch sits on its top-left and the tools on its top-right, over a strip
-   the stage keeps clear for them; a block fills the rest on the page's background, so there is only one. */
-.item-preview { display: grid; min-width: 0; margin-top: var(--space-block); }
-.item-preview .stage-toolbar { position: absolute; inset: var(--space-related) var(--space-related) auto; z-index: 5; display: flex; align-items: center; gap: var(--space-tight); }
-.item-preview .stage-view { margin-right: auto; }
-.item-preview .stage[data-layout="fill"]:not([data-frame="mobile"]) { background: var(--background); }
-.item-preview .stage[data-layout="fill"] .stage-canvas { padding-top: calc(var(--control-height-sm) + var(--space-related) * 2); }
-.item-preview .stage[data-layout="fill"] .stage-content { flex: 1; border-top: 0; }
-.item-preview .stage[data-layout="center"] .stage-canvas { padding-top: var(--space-stage); }
-/* Code: the switch over the code block, no second frame around it. */
-.item-code { display: grid; min-width: 0; gap: var(--space-related); }
-/* A phone screen is already phone width, so the width switch goes. */
-@media (max-width: 599px) { .item-preview .stage-width { display: none; } }
-.item-group-head { display: grid; gap: var(--space-tight); }
-.item-group-head h3 { margin: 0; color: var(--text-secondary); font: var(--caption); font-weight: var(--weight-title); letter-spacing: .06em; text-transform: uppercase; }
-.item-group-head p { max-width: 68ch; margin: 0; color: var(--text-muted); font: var(--small); letter-spacing: var(--small-tracking); }
-.item .fd-group { gap: var(--space-group); }
-/* Every value of a prop side by side in one frame, a hairline between cells, the value named under each. */
-.variant-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface); }
-.variant-cell { display: grid; grid-template-rows: 1fr auto; min-width: 0; margin: 0; box-shadow: 1px 0 0 var(--border-subtle), 0 1px 0 var(--border-subtle); }
-.variant-render { display: flex; min-width: 0; min-height: 7.5rem; align-items: center; justify-content: center; padding: var(--space-block) var(--space-inset) var(--space-related); overflow: hidden; }
-.variant-cell figcaption { padding: 0 var(--space-related) var(--space-group); text-align: center; }
-.variant-cell figcaption code { color: var(--text-muted); font-size: var(--text-xs); }
-.item .example .stage, .item .fd-group .stage { min-height: 160px; }
-.item-chapter .related-grid { margin-top: 0; }
+.steps > li, .file-list li { min-width: 0; }
 
 /* ─── Homepage ──────────────────────────────────────────────────────── */
 /* The name, the tagline, the install command and the idea behind it, well down the page. */

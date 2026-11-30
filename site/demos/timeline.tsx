@@ -29,7 +29,7 @@ const updates = [
 
 export default defineDemo<TimelineProps>({
   props: { label: "Workspace activity", maxHeight: 440 },
-  hideControls: ["events", "now", "maxHeight", "defaultExpanded", "timeZone", "locale"],
+  hideControls: ["events", "now", "maxHeight", "defaultExpanded", "timeZone", "locale", "label", "headingLevel"],
   Preview: ({ props }) => {
     const [now, setNow] = useState(() => Date.now());
     const [timeZone] = useState(() => Intl.DateTimeFormat().resolvedOptions().timeZone);

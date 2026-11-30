@@ -30,7 +30,7 @@ function Filters() {
 
 export default defineDemo<ChipProps>({
   component: Chip,
-  props: { children: "In progress", tone: "blue", icon: <CircleDashed /> },
+  props: { children: "In progress", tone: "blue", shape: "soft", icon: <CircleDashed /> },
   hideControls: ["icon"],
   examples: [
     {

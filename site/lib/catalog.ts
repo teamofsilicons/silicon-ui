@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import data from "../generated/catalog.json";
 
 export type ControlKind =
@@ -51,7 +52,7 @@ export interface Item {
   files: ItemFile[];
 }
 
-export interface NavEntry { name: string; title: string; description: string }
+export interface NavEntry { name: string; title: string; description: string; icon?: ReactNode }
 export interface NavGroup { title: string | null; items: NavEntry[] }
 export interface NavCategory { title: string; kind: "component" | "block"; groups: NavGroup[] }
 
@@ -65,13 +66,6 @@ export const catalog = data as unknown as Catalog;
 
 /** The shadcn registry namespace the install commands use. */
 export const registryNamespace = "@silicon-ui";
-
-export function related(item: Item): NavEntry[] {
-  for (const category of catalog.nav) for (const group of category.groups) {
-    if (group.items.some(entry => entry.name === item.name)) return group.items.filter(entry => entry.name !== item.name);
-  }
-  return [];
-}
 
 /** `import { Button } from "…"`, or a default import when the component has no named export. */
 export function importLine(item: Pick<Item, "exportName" | "hasNamedExport" | "importPath">, names: string[] = [item.exportName]) {

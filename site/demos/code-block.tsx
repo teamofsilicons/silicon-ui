@@ -49,6 +49,11 @@ export default defineDemo<CodeBlockProps>({
       render: () => <div style={frame}><CodeBlock code={config} filename="silicon.config.json" language="json" maxLines={6} /></div>,
     },
     {
+      title: "Path header, faded (experimental)",
+      description: "header=\"path\" shows just the file's path, for a block whose actions live elsewhere; fade fills the container's height and fades the source out at the foot.",
+      render: () => <div style={{ ...frame, height: 220 }}><CodeBlock code={config} filename="config/silicon.config.json" language="json" header="path" fade /></div>,
+    },
+    {
       title: "SQL",
       render: () => <div style={frame}><CodeBlock code={query} filename="weekly-tickets.sql" language="sql" /></div>,
     },

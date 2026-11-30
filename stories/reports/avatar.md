@@ -1,6 +1,6 @@
 # Consistency report: Avatar
 
-Passed · status stable · changes since npm-package · 2026-10-14
+Passed · status stable · changes since e5d47b89b04bbc89e17f24131c0ddc017e212220 · 2026-11-29
 
 - ✓ Spacing, radius, colour and type use tokens
 - ✓ Motion uses --duration-*, --ease-* and motionTokens
@@ -11,4 +11,3 @@ Passed · status stable · changes since npm-package · 2026-10-14
 - ✓ Named in CHANGELOG.md
 - ! Every prop has a doc comment (warning)
   - Undocumented: AvatarProps.name, AvatarProps.src, AvatarProps.size, AvatarProps.status
-- ✓ Its 2 stories render without errors

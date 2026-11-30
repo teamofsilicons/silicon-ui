@@ -1,0 +1,35 @@
+.page { display: grid; gap: var(--space-block); max-width: 60rem; padding: var(--space-block) var(--lab-inset); }
+.head { display: grid; gap: var(--space-related); }
+.head h1 { margin: 0; font: var(--title); }
+.head p, .version > p { margin: 0; color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+.version { display: grid; gap: var(--space-related); }
+.version h2 { display: flex; align-items: center; gap: var(--space-related); margin: 0; font: var(--title); }
+.n { display: inline-grid; place-items: center; width: var(--control-height-xs); height: var(--control-height-xs); border-radius: var(--radius-full); background: var(--surface-muted); font: var(--caption); }
+.stage { padding: var(--space-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface-muted); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-related); }
+
+/* ---- 2 and 5 · Quiet card ---- */
+.card, .cell { display: grid; align-content: start; gap: var(--space-related); min-width: 0; padding: var(--space-inset); }
+.card { border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); }
+.label { color: var(--text-secondary); font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body); }
+/* The number and its change share a baseline; the change is a 20px Chip, so it sits on the number's baseline too. */
+.figure { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-related); min-width: 0; }
+.value { color: var(--foreground); font: var(--weight-title) var(--text-xl) / 1.2 var(--font-display); letter-spacing: var(--tracking-display, normal); font-variant-numeric: tabular-nums; }
+/* The unit is the label's size and grey, on the number's baseline, a hair after it. */
+.unit { margin-inline-start: 2px; color: var(--text-muted); font: var(--weight-medium) var(--text-xs) / 1 var(--font-body); }
+.change { align-self: center; font-variant-numeric: tabular-nums; }
+.context { margin: 0; color: var(--text-muted); font: var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body); }
+
+/* ---- 3 · One strip ---- */
+.strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); overflow: hidden; }
+/* Hairlines between cells: each cell draws one on its start side; the box hides the first column's. */
+.cell { box-shadow: -1px 0 0 var(--border-subtle), 0 -1px 0 var(--border-subtle); }
+
+/* ---- 4 · Rows ---- */
+.rows { display: grid; width: min(100%, 22rem); margin: 0 auto; padding: var(--space-tight) var(--space-related); border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); }
+.row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-group); height: var(--control-height-sm); padding: 0 var(--space-related); }
+.row + .row { box-shadow: 0 -1px 0 var(--border-subtle); }
+.rowLabel { min-width: 0; overflow: hidden; color: var(--text-secondary); font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body); text-overflow: ellipsis; white-space: nowrap; }
+.rowFigure { display: flex; align-items: center; gap: var(--space-related); margin: 0; }
+.rowValue { color: var(--foreground); font: var(--weight-title) var(--text-sm) / var(--leading-body) var(--font-body); font-variant-numeric: tabular-nums; }

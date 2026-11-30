@@ -8,6 +8,7 @@ import { ChipButton } from "@/registry/components/chip/chip";
 import { DropdownMenuContent, DropdownMenuItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuRoot, DropdownMenuSeparator, DropdownMenuTrigger } from "@/registry/components/dropdown-menu/dropdown-menu";
 import FilterToolbar, { FilterMenu, type FilterChip, type FilterField, type FilterOption } from "@/registry/components/filter-toolbar/filter-toolbar";
 import { people } from "@/lib/media";
+import { LabPage } from "../../components/lab-page";
 import styles from "./page.module.css";
 import { FieldChips, IconChips, OneButton, QuietLine, useCompactFilters } from "./compact";
 
@@ -110,39 +111,23 @@ function compact(View: typeof QuietLine) {
 }
 
 const compactVersions = [
-  { n: 5, title: "Quiet line", note: "Version 4 at the compact size: 24px tinted chips with 12px type, \"Status Escalated ▾\"; + Filter first and quiet, Clear last. Menus are native HTML popovers.", View: compact(QuietLine) },
-  { n: "5b", title: "Quiet line, roomier", note: "5 with its type on one baseline, the chevron centred on the capitals, the plus's own blank space taken out of + Filter's start, and more room: 8px between controls, 10px at a chip's ends, 32px menu rows.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy roomyMenu />) },
-  { n: "5c", title: "Roomier chips, 5's menus", note: "5b's line (one baseline, the chevron centred on the capitals, + Filter optically centred, 8px between controls, 10px at a chip's ends, 5px between field, value and chevron) with 5's menus: 24px rows.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy />) },
-  { n: "5d", title: "No tick", note: "5c with the picked value shown by its row's fill and semibold label instead of a tick at the end, so no count moves; the chevron is now the same in every version: the text's size + 2px, as thick as the medium text, centred on the capitals.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy refined />) },
-  { n: 6, title: "Icons for fields", note: "The densest: hairline chips with the field's icon and the value alone (the field is the chip's name and tooltip). Filter is an icon. With 5d's line, chips and menus.", View: compact(IconChips) },
-  { n: 7, title: "Every field, always there", note: "No Add filter: one chip per field, a hairline \"Status ▾\" until it has a value, then tinted \"Status Escalated ▾\". The menu starts with Any status. As Gmail's search chips and Vercel's toolbars. With 5d's line, chips and menus.", View: compact(FieldChips) },
-  { n: 8, title: "One button", note: "One soft \"Filter 2\" button; its panel shows every field with its values as chips. For pages where the line has no room. As Notion's and most phone apps' filter panels. With 5d's spacing; the count nests in the button, 2px from its end.", View: compact(OneButton) },
+  { n: 5, title: "Quiet line", note: "Version 4 at 24px.", View: compact(QuietLine) },
+  { n: "5b", title: "Quiet line, roomier", note: "One baseline, centred chevron, more room, 32px menu rows.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy roomyMenu />) },
+  { n: "5c", title: "Roomier chips, 5's menus", note: "5b's chips, 5's menus.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy />) },
+  { n: "5d", title: "No tick", note: "The picked value as a row fill, not a tick.", View: compact((props: Parameters<typeof QuietLine>[0]) => <QuietLine {...props} roomy refined />) },
+  { n: 6, title: "Icons for fields", note: "Field icon and value only.", View: compact(IconChips) },
+  { n: 7, title: "Every field, always there", note: "Shipped in 0.9.0.", View: compact(FieldChips) },
+  { n: 8, title: "One button", note: "One button, a panel of every field.", View: compact(OneButton) },
 ];
 
 const versions = [
-  { n: 1, title: "FilterToolbar, as it now ships", note: "This renders Silicon UI's FilterToolbar from source, which is now version 7 below (0.9.0). Before 0.9.0 it was outlined pills in a box with Add filter and Clear all at the end.", View: Today },
-  { n: 2, title: "Workbench's line", note: "Add filter first, a tinted chip per filter (Field · Value ×), no box, Clear all from two filters. Pressing a chip removes it.", View: WorkbenchLine },
-  { n: 3, title: "Split chip", note: "As 2, but the chip has two parts: the value opens its menu to change it in place, the × removes it.", View: SplitChip },
-  { n: 4, title: "Chip opens a menu", note: "As 2, but pressing the chip opens its values, with Remove filter at the foot; a chevron says it opens.", View: MenuChip },
+  { n: 1, title: "Every field, always there", production: true, note: "The component from source (version 7).", View: Today },
+  { n: 2, title: "Workbench's line", note: "Tinted chips; pressing removes.", View: WorkbenchLine },
+  { n: 3, title: "Split chip", note: "Value opens a menu; × removes.", View: SplitChip },
+  { n: 4, title: "Chip opens a menu", note: "The chip opens its values.", View: MenuChip },
 ];
 
 /** Filter toolbar lab: every version side by side. Not linked from the site. */
 export default function FiltersLab() {
-  return <main className={styles.page}>
-    <header className={styles.head}>
-      <h1>Filter toolbar lab</h1>
-      <p>Each version starts with Status · Escalated and Department · Finance, from the docs demo. Try adding, changing and removing filters.</p>
-    </header>
-    {versions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
-      <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
-      <p>{note}</p>
-      <div className={styles.stage}><View /></div>
-    </section>)}
-    <h2 className={styles.sub}>Compact, with native menus</h2>
-    {compactVersions.map(({ n, title, note, View }) => <section key={n} className={styles.version} aria-labelledby={`v${n}`}>
-      <h2 id={`v${n}`}><span className={styles.n}>{n}</span>{title}</h2>
-      <p>{note}</p>
-      <div className={styles.stage}><View /></div>
-    </section>)}
-  </main>;
+  return <LabPage title="Filter toolbar" group="Components" versions={[...versions, ...compactVersions]} />;
 }

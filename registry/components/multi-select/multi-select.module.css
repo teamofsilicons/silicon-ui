@@ -16,6 +16,9 @@
 .slot { display: flex; flex: 0 1 auto; min-width: 0; overflow: hidden; }
 .slot:has(.more) { flex-shrink: 0; }
 .chip, .more { box-sizing: border-box; flex: 0 0 auto; max-width: 9rem; overflow: hidden; margin-right: var(--space-tight); border-radius: var(--radius-full); corner-shape: round; padding: var(--space-tight) var(--space-related); background: var(--surface-muted); box-shadow: inset 0 0 0 1px var(--border-subtle); color: var(--foreground); text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-xs); transition: background-color var(--duration-fast) var(--ease-standard); }
+/* Optical centring: a chip's words are trimmed to the capitals and the baseline; the padding gives back the line's room
+   (so the chip keeps its height), and holds the descenders inside the clip. */
+.chip { text-box: trim-both cap alphabetic; padding-block: calc(var(--space-tight) + (1lh - 1cap) / 2); }
 .trigger[aria-expanded="true"] .chip, .trigger[aria-expanded="true"] .more { background: var(--surface); }
 @media (hover: hover) and (pointer: fine) { .trigger:hover:not(:disabled) .chip, .trigger:hover:not(:disabled) .more { background: var(--surface); } }
 .more { display: inline-flex; color: var(--text-secondary); font-variant-numeric: tabular-nums; }

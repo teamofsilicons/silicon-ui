@@ -2,8 +2,8 @@
   "name": "button",
   "title": "Button",
   "status": "stable",
-  "checkedAt": "2026-10-14T07:16:38.430Z",
-  "scope": "changes since layer-tokens",
+  "checkedAt": "2026-11-29T17:16:43.547Z",
+  "scope": "changes since e5d47b89b04bbc89e17f24131c0ddc017e212220",
   "passed": true,
   "checks": [
     {
@@ -59,15 +59,6 @@
       "id": "docs",
       "title": "Every prop has a doc comment",
       "required": false,
-      "ok": false,
-      "detail": [
-        "Undocumented: ButtonProps.variant, ButtonProps.size, ButtonProps.loading"
-      ]
-    },
-    {
-      "id": "renders",
-      "title": "Its 3 stories render without errors",
-      "required": true,
       "ok": true,
       "detail": []
     }

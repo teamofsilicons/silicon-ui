@@ -1,14 +1,11 @@
 # Consistency report: User menu
 
-Failed · status stable · whole component · 2026-11-28
+Passed · status stable · changes since e5d47b89b04bbc89e17f24131c0ddc017e212220 · 2026-11-29
 
 - ✓ Spacing, radius, colour and type use tokens
-- ✗ Motion uses --duration-*, --ease-* and motionTokens
-  - raw value: .8s
-  - raw value: 2.4s
+- ✓ Motion uses --duration-*, --ease-* and motionTokens
 - ✓ Respects reduced motion
-- ! Built from Silicon UI components where they exist (warning)
-  - Raw <button> (5). Reviewer: is a Silicon UI component the better choice here?
+- ✓ Built from Silicon UI components where they exist (warning)
 - ✓ Registered with title, description, category and status
 - ✓ Has a demo (and so a Storybook story)
 - ✓ Named in CHANGELOG.md

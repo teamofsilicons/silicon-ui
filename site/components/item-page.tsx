@@ -1,17 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { Component as ReactComponent, useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
+import { Component as ReactComponent, useEffect, useMemo, useRef, useState, type ComponentType, type ErrorInfo, type ReactNode } from "react";
 import { Maximize2, Minimize2, RotateCcw } from "lucide-react";
 
-import { Accordion } from "@/registry/components/accordion/accordion";
+import { Badge } from "@/registry/components/badge/badge";
+import { Chip } from "@/registry/components/chip/chip";
 import { Button } from "@/registry/components/button/button";
-import { Card } from "@/registry/components/card/card";
 import { CodeBlock } from "@/registry/components/code-block/code-block";
+import { CopyButton } from "@/registry/components/copy-button/copy-button";
 import SegmentedControl from "@/registry/components/segmented-control/segmented-control";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/registry/components/tabs/tabs";
 import { Tooltip } from "@/registry/components/tooltip/tooltip";
-import type { Item, NavEntry, PropDoc } from "../lib/catalog";
+import type { Item, PropDoc } from "../lib/catalog";
 import { importLine, registryNamespace } from "../lib/catalog";
 import type { Demo } from "../lib/demo";
 import { demos } from "../generated/demos";
@@ -24,7 +24,6 @@ type AnyProps = Record<string, unknown>;
 type LoadedDemo = Demo<AnyProps>;
 
 const alwaysHidden = new Set(["className", "style", "id", "name", "ref", "key"]);
-const autoVariantNames = ["variant", "tone", "size", "appearance", "layout"];
 
 class Boundary extends ReactComponent<{ children: ReactNode; resetKey: string }, { error: Error | null; key: string }> {
   state = { error: null as Error | null, key: this.props.resetKey };
@@ -53,15 +52,46 @@ function Render({ demo, props }: { demo: LoadedDemo; props: AnyProps }) {
   return null;
 }
 
+/** The files to copy: each path's folder quiet and its name in full; shared files apart, under a note. */
+function FileList({ files }: { files: Item["files"] }) {
+  const row = (file: Item["files"][number]) => {
+    const cut = file.target.lastIndexOf("/") + 1;
+    return <li key={file.path}><span className="file-dir">{file.target.slice(0, cut)}</span>{file.target.slice(cut)}</li>;
+  };
+  const own = files.filter(file => file.own), shared = files.filter(file => !file.own);
+  return <div className="file-list">
+    <ul>{own.map(row)}</ul>
+    {shared.length > 0 && <><p>Shared with other components. Skip any you already have.</p><ul>{shared.map(row)}</ul></>}
+  </div>;
+}
+
 /** Renders an example's `render` as a component of its own, so hooks inside it keep a stable identity. */
 function ExampleView({ render }: { render: () => ReactNode }) {
   return <>{render()}</>;
 }
 
 function Stage({ children, layout = "center", minHeight, toolbar, frame = "full", fullscreen = false }: { children: ReactNode; layout?: "center" | "fill"; minHeight?: number; toolbar?: ReactNode; frame?: "full" | "mobile"; fullscreen?: boolean }) {
+  // On Phone the screen is laid out at an iPhone's real size (393 × 852 CSS px) and zoomed to fit the stage, so the
+  // component is drawn at the size it would have on the phone, the screen being the reference.
+  const canvas = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const element = canvas.current;
+    if (!element || frame !== "mobile") return;
+    const fit = () => {
+      const style = getComputedStyle(element);
+      const height = element.clientHeight - parseFloat(style.paddingTop) - parseFloat(style.paddingBottom) - 16;
+      const width = element.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight) - 16;
+      // On the page the phone is drawn at 80% and cropped at the stage's foot; in full screen it shows whole.
+      element.style.setProperty("--phone-scale", String(Math.min(1, width / 393, fullscreen ? height / 852 : .8)));
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [frame, fullscreen]);
   return <div className="stage" data-layout={layout} data-frame={frame} data-fullscreen={fullscreen || undefined} style={minHeight ? { minHeight } : undefined}>
     {toolbar}
-    <div className="stage-canvas"><div className="stage-content">{children}</div></div>
+    <div className="stage-canvas" ref={canvas}><div className="stage-content">{children}</div></div>
   </div>;
 }
 
@@ -97,15 +127,21 @@ function describeExtends(text: string) {
   return <><code>{omit[1]}</code>, except {omit[2]!.split(" | ").map((name, index) => <span key={name}>{index ? ", " : ""}<code>{name.replace(/"/g, "")}</code></span>)}</>;
 }
 
-export function ItemPage({ item, related }: { item: Item; related: NavEntry[] }) {
+/** A tag's colour: one of Chip's tones, the same for a tag on every page. */
+const tagTones = ["blue", "violet", "green", "amber", "orange", "coral", "rose"] as const;
+function toneOf(tag: string) {
+  let hash = 0;
+  for (const char of tag) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+  return tagTones[hash % tagTones.length];
+}
+
+export function ItemPage({ item }: { item: Item }) {
   const demo = useDemo(item.name);
   const [tab, setTab] = useState<"preview" | "code">("preview");
   const [frame, setFrame] = useState<"full" | "mobile">("full");
   const [fullscreen, setFullscreen] = useState(false);
   const [replay, setReplay] = useState(0);
   const [values, setValues] = useState<ControlValues>({});
-  const [events, setEvents] = useState<{ id: number; name: string; detail: string }[]>([]);
-  const eventId = useRef(0);
   const ready = demo && demo !== "missing" ? demo : null;
 
   useEffect(() => {
@@ -128,44 +164,19 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
     return [...extra, ...declared];
   }, [ready, item.props, baseProps]);
 
-  const log = useCallback((name: string, args: unknown[]) => {
-    const detail = args.map(arg => {
-      if (arg && typeof arg === "object" && "nativeEvent" in arg) return `${(arg as { type?: string }).type ?? "event"} event`;
-      if (arg instanceof Element) return `<${arg.tagName.toLowerCase()}>`;
-      try { const text = JSON.stringify(arg); return text && text.length > 60 ? text.slice(0, 57) + "…" : text ?? String(arg); } catch { return String(arg); }
-    }).join(", ");
-    setEvents(list => [{ id: ++eventId.current, name, detail }, ...list].slice(0, 6));
-  }, []);
-
-  // Callbacks report to the event log, then call the demo's own handler. Without a demo handler only notifications are wrapped:
-  // some components change behaviour when a callback is present at all (an onUpload makes a dropzone upload).
-  const callbacks = useMemo(() => {
-    const wrapped: AnyProps = {};
-    for (const doc of item.props) {
-      if (doc.control?.kind !== "function" || !/^on[A-Z]/.test(doc.name)) continue;
-      const own = baseProps[doc.name];
-      if (typeof own !== "function" && !/(Change|Commit|Select|Click|Open|Close|Dismiss|Toggle|Intent|Focus|Blur)$/.test(doc.name)) continue;
-      wrapped[doc.name] = (...args: unknown[]) => { log(doc.name, args); return typeof own === "function" ? own(...args) : undefined; };
-    }
-    return wrapped;
-  }, [item.props, baseProps, log]);
-
   const merged = useMemo(() => {
-    const result: AnyProps = { ...baseProps, ...callbacks };
+    const result: AnyProps = { ...baseProps };
     for (const [name, value] of Object.entries(values)) if (value !== undefined) result[name] = value;
     return result;
-  }, [baseProps, callbacks, values]);
+  }, [baseProps, values]);
+
+  const usage = ready ? usageFor(item, ready, Object.fromEntries(Object.entries(merged).filter(([name]) => name in values || name === "children" || ["string", "number", "boolean"].includes(typeof baseProps[name]))), item.props) : importLine(item);
 
   // Props read only on mount (defaultValue, defaultOpen) need a fresh mount to show a change.
   const mountKey = `${item.name}:${replay}:${Object.entries(values).filter(([name]) => /^default[A-Z]/.test(name)).map(([, value]) => String(value)).join(",")}`;
 
-  const variantProps = useMemo(() => {
-    if (!ready) return [] as PropDoc[];
-    const wanted = ready.variants ?? (item.kind === "block" ? [] : autoVariantNames);
-    return controls.filter(doc => doc.control?.kind === "enum" && wanted.includes(doc.name));
-  }, [ready, controls, item.kind]);
-
-  const hasExamples = !!ready && (variantProps.length > 0 || (ready.examples?.length ?? 0) > 0);
+  // The props panel tries every variant, size and shape; Examples are only the hand-written ones.
+  const hasExamples = !!ready && (ready.examples?.length ?? 0) > 0;
   const hasApi = item.parts.some(part => part.props.length || part.extends);
   const install = `npx shadcn@latest add ${registryNamespace}/${item.name}`;
   const ownFiles = item.files.filter(file => file.own);
@@ -174,80 +185,118 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
   const files = [...ownFiles, ...sharedFiles];
   const file = files[activeFile] ?? files[0];
 
-  const usage = ready
-    ? usageFor(item, ready, Object.fromEntries(Object.entries(merged).filter(([name]) => name in values || name === "children" || ["string", "number", "boolean"].includes(typeof baseProps[name]))), item.props)
-    : importLine(item);
-
   const toc: TocEntry[] = [
+    { id: "preview", title: "Preview" },
     ...(hasExamples ? [{ id: "examples", title: "Examples" }] : []),
-    ...(hasApi ? [{ id: "api", title: "API reference" }] : []),
     { id: "installation", title: "Installation" },
-    ...(related.length ? [{ id: "related", title: "Related" }] : []),
+    { id: "usage", title: "Usage" },
+    ...(hasApi ? [{ id: "api", title: "API reference" }] : []),
+    { id: "dependencies", title: "Dependencies" },
   ];
 
-  const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
-  const viewSwitch = <div className="stage-view"><SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]} /></div>;
-  const toolbar = <div className="stage-toolbar">
-    {viewSwitch}
-    <SegmentedControl size="xs" className="stage-width" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />
-    <Tooltip content="Replay"><Button variant="ghost" size="sm" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
-    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="ghost" size="sm" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
-  </div>;
+  // The preview fills the window under the page's head: from the top of the page box to the end of the stage is one
+  // screen (at least the demo's own minimum), so a phone can be drawn at an iPhone's proportions.
+  const fitRef = useRef<HTMLDivElement>(null);
+  const demoMin = ready?.stage?.minHeight ?? 380;
+  useEffect(() => {
+    const box = fitRef.current;
+    if (!box) return;
+    const fit = () => {
+      let scroller: HTMLElement | null = box.parentElement;
+      while (scroller && !/(auto|scroll)/.test(getComputedStyle(scroller).overflowY)) scroller = scroller.parentElement;
+      const frame = scroller ? scroller.getBoundingClientRect() : { top: 0, height: window.innerHeight };
+      const top = box.getBoundingClientRect().top - frame.top + (scroller?.scrollTop ?? window.scrollY);
+      const room = (scroller?.clientHeight ?? window.innerHeight) - top - 16;
+      box.style.setProperty("--stage-fit", `${Math.max(demoMin, Math.round(room))}px`);
+    };
+    fit();
+    window.addEventListener("resize", fit);
+    return () => window.removeEventListener("resize", fit);
+  }, [demoMin, tab]);
 
-  const manual = <ol className="steps">
-    {item.dependencies.length > 0 && <li><p>Install the dependencies.</p><CopyCommand command={`npm install ${item.dependencies.join(" ")}`} block /></li>}
-    {item.registryDependencies.length > 0 && <li><p>Add the Silicon UI items it uses: {item.registryDependencies.map((name, index) => <span key={name}>{index ? ", " : ""}<Link href={`/${name}`}>{name}</Link></span>)}.</p></li>}
-    <li><p>Copy these files into your project. Shared files are skipped if you already have them.</p>
-      <Tabs value={file?.path} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} className="file-tabs">
-        <TabsList aria-label="Files">
-          {files.map(entry => <TabsTrigger key={entry.path} value={entry.path}>{entry.target.split("/").pop()}</TabsTrigger>)}
-        </TabsList>
-        {files.map(entry => <TabsContent key={entry.path} value={entry.path}>
-          <CodeBlock code={entry.content} filename={entry.target} language={entry.path.split(".").pop() === "css" ? "css" : "tsx"} maxLines={24} />
-        </TabsContent>)}
-      </Tabs>
-    </li>
-    <li><p>Install the foundation once per app, for the design and motion tokens.</p><CopyCommand command={`npx shadcn@latest add ${registryNamespace}/silicon-foundation`} block /></li>
-  </ol>;
+  const layout = ready?.stage?.layout ?? (item.kind === "block" ? "fill" : "center");
+  const widthSwitch = <SegmentedControl size="xs" label="Preview width" value={frame} onValueChange={value => setFrame(value as "full" | "mobile")} options={[{ value: "full", label: "Desktop" }, { value: "mobile", label: "Phone" }]} />;
+  const actions = <div className="stage-toolbar">
+    <Tooltip content="Replay"><Button variant="soft" size="xs" shape="pill" muted className="stage-action" onClick={() => setReplay(n => n + 1)} aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button></Tooltip>
+    <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="soft" size="xs" shape="pill" muted className="stage-action" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>
+  </div>;
+  // The code view's actions: Copy code (an icon and its words) and the same full screen as the preview's.
+  const fullscreenButton = <Tooltip content={fullscreen ? "Exit full screen" : "Full screen"}><Button variant="soft" size="xs" shape="pill" muted className="stage-action" onClick={() => setFullscreen(!fullscreen)} aria-label={fullscreen ? "Exit full screen" : "Full screen"}>{fullscreen ? <Minimize2 size={14} aria-hidden="true" /> : <Maximize2 size={14} aria-hidden="true" />}</Button></Tooltip>;
+  const codeActions = file ? <div className="stage-toolbar"><CopyButton value={file.content} label="Copy code" variant="soft" size="xs" shape="pill" className="stage-action" />{fullscreenButton}</div> : null;
+  const fileSwitch = files.length > 1 ? <SegmentedControl size="xs" label="File" value={file?.path ?? ""} onValueChange={path => setActiveFile(Math.max(0, files.findIndex(entry => entry.path === path)))} options={files.map(entry => ({ value: entry.path, label: entry.target.split("/").pop() ?? entry.path }))} /> : null;
+  // In full screen the stage covers the page, so it carries both.
+  const toolbar = <div className="stage-toolbar">{widthSwitch}{actions}</div>;
 
   return <>
-    <PageBar title={item.title} heading={false} trail={[item.kind === "block" ? "Blocks" : "Components", item.category, ...(item.group ? [item.group] : [])]} />
+    <PageBar heading={false} title={item.title} trail={[item.kind === "block" ? "Blocks" : "Components", item.category, ...(item.group ? [item.group] : [])]} />
     <div className="page">
-    <article className="content item">
-      <header className="item-intro">
-        <h1>{item.title}</h1>
-        <p>{item.description}</p>
-      </header>
+    <article className="content">
+      <h1 className="item-title">{item.title}</h1>
+      <p className="lede item-lede">{item.description}</p>
+      {item.tags.length > 0 && <div className="tags">{item.tags.map(tag => <Badge key={tag} size="sm" tone={toneOf(tag)}>{tag[0]!.toUpperCase() + tag.slice(1)}</Badge>)}</div>}
+      <div className="title-row">
+        <CopyCommand command={install} />
+      </div>
 
-      {/* The preview, with the Preview | Code switch on its top-left and the tools on its top-right; the props under it. */}
-      <section id="preview" className="item-preview" aria-label="Preview">
-        {tab === "preview"
-          ? <Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={toolbar} frame={frame} fullscreen={fullscreen}>
-              {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
-            </Stage>
-          : <div className="item-code">{viewSwitch}<CodeBlock code={usage} language="tsx" /></div>}
-        {ready && (controls.length > 0 || Object.keys(callbacks).length > 0) && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} events={events} hasCallbacks={Object.keys(callbacks).length > 0} onClearEvents={() => setEvents([])} />}
+      <section id="preview" className="section">
+        {/* One kind of switch for both choices: what you see (Preview, Code) and how wide (Desktop, Phone). */}
+        <div>
+          <div className="view-bar">
+            <div className="view-switches">
+              <SegmentedControl size="xs" label="View" value={tab} onValueChange={value => setTab(value as "preview" | "code")} options={[{ value: "preview", label: "Preview" }, { value: "code", label: "Code" }]} />
+              {tab === "preview" && !fullscreen && widthSwitch}
+              {tab === "code" && fileSwitch}
+            </div>
+            {tab === "preview" && !fullscreen && actions}
+            {tab === "code" && !fullscreen && codeActions}
+          </div>
+          {tab === "preview" ? <div>
+            <div className="preview-fit" ref={fitRef}><Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
+              {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={`${mountKey}|${JSON.stringify(values)}`}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
+            </Stage></div>
+            {ready && controls.length > 0 && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} />}
+          </div> : file ? <div className="preview-fit" ref={fitRef}><div className="code-stage" data-fullscreen={fullscreen || undefined}>
+            {fullscreen && <div className="stage-toolbar">{fileSwitch ?? <span />}{codeActions}</div>}
+            {/* The preview's size on the page, fading at the foot; Full screen shows the whole file. */}
+            <CodeBlock key={file.path} code={file.content} filename={file.target} language={file.path.split(".").pop() === "css" ? "css" : "tsx"} header="path" fade={!fullscreen} />
+          </div></div> : null}
+        </div>
       </section>
 
-      {hasExamples && ready && <Chapter id="examples" title="Examples">
-        {variantProps.map(doc => <Group key={doc.name} title={doc.name}>
-          <div className="variant-strip">
-            {(doc.control?.kind === "enum" ? doc.control.options : []).map(option => {
-              const value = doc.control?.kind === "enum" && doc.control.numeric ? Number(option) : option;
-              return <figure key={option} className="variant-cell">
-                <div className="variant-render"><Boundary resetKey={`${item.name}:${doc.name}:${option}`}><Render demo={ready} props={{ ...merged, [doc.name]: value }} /></Boundary></div>
-                <figcaption><code>{option}</code></figcaption>
-              </figure>;
-            })}
-          </div>
-        </Group>)}
-        {ready.examples?.map(example => <Group key={example.title} title={example.title} note={example.description}>
-          <Stage layout={example.stage?.layout ?? layout} minHeight={example.stage?.minHeight}><Boundary resetKey={`${item.name}:${example.title}`}><ExampleView render={example.render} /></Boundary></Stage>
-        </Group>)}
-      </Chapter>}
+      {hasExamples && ready && <section id="examples" className="section">
+        <h2>Examples</h2>
+        {ready.examples?.map(example => {
+          // As in Silicon UI Lab: each example is a short title and its stage; the words are its tip.
+          return <div key={example.title} className="example">
+            <h3 title={example.description}>{example.title}</h3>
+            <Stage layout={example.stage?.layout ?? layout} minHeight={example.stage?.minHeight}><Boundary resetKey={`${item.name}:${example.title}`}><ExampleView render={example.render} /></Boundary></Stage>
+          </div>;
+        })}
+      </section>}
 
-      {hasApi && <Chapter id="api" title="API reference">
-        {item.parts.filter(part => part.props.length || part.extends).map(part => <Group key={part.name} title={item.parts.length > 1 ? part.name : "Props"}>
+      <section id="installation" className="section">
+        <h2>Installation</h2>
+        <h3>With the shadcn CLI</h3>
+        <CopyCommand command={install} block />
+        <h3>Manually</h3>
+        {/* Numbered steps down a line, each step's content in one column with its title: no nesting. */}
+        <ol className="steps">
+          {item.dependencies.length > 0 && <li><p>Install the dependencies</p><CopyCommand command={`npm install ${item.dependencies.join(" ")}`} block /></li>}
+          <li><p>Copy these files into your project</p><FileList files={item.files} /></li>
+          <li><p>Add the foundation, once per app, for the design and motion tokens</p><CopyCommand command={`npx shadcn@latest add ${registryNamespace}/silicon-foundation`} block /></li>
+        </ol>
+      </section>
+
+      <section id="usage" className="section">
+        {/* As the preview's code: a quiet path header over the code, Copy as a round icon beside the title. */}
+        <div className="section-head"><h2>Usage</h2><Tooltip content="Copy code"><CopyButton value={usage} label="Copy code" iconOnly variant="soft" size="xs" shape="pill" className="stage-action" /></Tooltip></div>
+        <CodeBlock code={usage} filename="usage.tsx" language="tsx" header="path" />
+      </section>
+
+      {hasApi && <section id="api" className="section">
+        <h2>API reference</h2>
+        {item.parts.filter(part => part.props.length || part.extends).map(part => <div key={part.name} className="api-part">
+          {item.parts.length > 1 && <h3><code>{part.name}</code></h3>}
           {part.props.length > 0 && <div className="table-wrap"><table className="api-table">
             <thead><tr><th>Prop</th><th>Type</th><th>Default</th></tr></thead>
             <tbody>{part.props.map(doc => <tr key={doc.name}>
@@ -257,35 +306,20 @@ export function ItemPage({ item, related }: { item: Item; related: NavEntry[] })
             </tr>)}</tbody>
           </table></div>}
           {part.extends && <p className="muted extends">{part.props.length ? "Also accepts" : "Accepts"} the props of {describeExtends(part.extends)}.</p>}
-        </Group>)}
-      </Chapter>}
+        </div>)}
+      </section>}
 
-      <Chapter id="installation" title="Installation">
-        <Group title="With the shadcn CLI"><CopyCommand command={install} block /></Group>
-        <Group title="Manually"><Accordion defaultOpen={-1} items={[{ title: `Copy ${files.length} ${files.length === 1 ? "file" : "files"} by hand`, content: manual }]} /></Group>
-      </Chapter>
-
-      {related.length > 0 && <Chapter id="related" title="Related">
-        <div className="related-grid">{related.map(entry => <Link key={entry.name} href={`/${entry.name}`} className="related-link"><Card title={entry.title} description={entry.description} /></Link>)}</div>
-      </Chapter>}
+      <section id="dependencies" className="section">
+        <h2>Dependencies</h2>
+        <dl className="deps">
+          <dt>npm</dt>
+          <dd>{item.dependencies.length ? item.dependencies.map(name => <a key={name} className="chip" href={`https://www.npmjs.com/package/${name}`} target="_blank" rel="noreferrer"><Chip variant="ring">{name}</Chip></a>) : <span className="muted">None</span>}</dd>
+          <dt>Registry</dt>
+          <dd>{item.registryDependencies.length ? item.registryDependencies.map(name => <Link key={name} className="chip" href={`/${name}`}><Chip variant="ring">{name}</Chip></Link>) : <span className="muted">None</span>}</dd>
+        </dl>
+      </section>
     </article>
     <OnThisPage entries={toc} />
     </div>
   </>;
-}
-
-/** One part of the page: its name, then its groups, as Foundation draws its chapters. */
-function Chapter({ id, title, children }: { id: string; title: string; children: ReactNode }) {
-  return <section id={id} className="fd-chapter item-chapter" aria-labelledby={`${id}-title`}>
-    <header className="fd-chapter-head"><h2 id={`${id}-title`}>{title}</h2></header>
-    <div className="fd-groups">{children}</div>
-  </section>;
-}
-
-/** A group: its label (and a line on it), then what it shows. */
-function Group({ title, note, children }: { title: string; note?: string; children: ReactNode }) {
-  return <div className="fd-group">
-    <div className="item-group-head"><h3>{title}</h3>{note ? <p>{note}</p> : null}</div>
-    <div className="fd-group-body">{children}</div>
-  </div>;
 }

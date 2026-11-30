@@ -537,7 +537,7 @@ export const MoneyInput = forwardRef<HTMLInputElement, MoneyInputProps>(function
           const add = amount * pow10(info.digits);
           const atMax = max !== undefined && (minor ?? 0) >= max;
           return <button key={amount} type="button" className={styles.chip} disabled={disabled} aria-disabled={atMax || undefined} aria-controls={inputId}
-            aria-label={`Add ${info.whole.format(amount)}`} onClick={() => nudge(add, "chip")}>+{info.whole.format(amount)}</button>;
+            aria-label={`Add ${info.whole.format(amount)}`} onClick={() => nudge(add, "chip")}><span className={styles.words}>+{info.whole.format(amount)}</span></button>;
         })}
       </div>}
       {range && <span id={rangeId} className={styles.range} data-flash={limitFlash > 0 || undefined}>{range}</span>}

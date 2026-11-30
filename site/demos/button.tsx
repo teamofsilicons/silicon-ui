@@ -1,4 +1,4 @@
-import { ArrowRight, Ban, ChevronDown, ChevronLeft, ChevronRight, Copy, Ellipsis, FileText, Link, MailOpen, Plus, Search, Upload, X } from "lucide-react";
+import { ArrowRight, Ban, ChevronDown, ChevronLeft, ChevronRight, Copy, Ellipsis, FileText, Link, MailOpen, Maximize2, Plus, RotateCcw, Search, Upload, X } from "lucide-react";
 import type { CSSProperties } from "react";
 
 import { Button } from "@/registry/components/button/button";
@@ -29,6 +29,17 @@ export default defineDemo({
         <Button variant="ghost" size="xs" aria-label="Close"><X aria-hidden="true" /></Button>
         <Button variant="ghost" size="xs" aria-label="Spam"><Ban aria-hidden="true" /></Button>
         <Button variant="ghost" size="xs" aria-label="Mark as unread"><MailOpen aria-hidden="true" /></Button>
+      </div>,
+    },
+    {
+      title: "Pill, round corners (experimental)",
+      description: "shape=\"pill\" rounds the corners fully: a pill with words, a circle when icon-only, at every size and variant. For round actions beside round controls, such as Replay and Full screen beside a stage's switches.",
+      render: () => <div style={{ display: "flex", alignItems: "center", gap: "var(--space-related)", flexWrap: "wrap", justifyContent: "center" }}>
+        <Button variant="soft" size="xs" shape="pill" muted aria-label="Replay"><RotateCcw size={14} aria-hidden="true" /></Button>
+        <Button variant="soft" size="xs" shape="pill" muted aria-label="Full screen"><Maximize2 size={14} aria-hidden="true" /></Button>
+        <Button variant="soft" size="xs" shape="pill" muted><Copy aria-hidden="true" /> Copy code</Button>
+        <Button variant="secondary" size="sm" shape="pill" aria-label="Add"><Plus size={16} aria-hidden="true" /></Button>
+        <Button size="sm" shape="pill">Get started <ArrowRight size={16} aria-hidden="true" /></Button>
       </div>,
     },
     {

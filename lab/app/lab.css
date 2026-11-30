@@ -1,0 +1,18 @@
+/* Silicon UI Lab uses the docs site's chrome (site.css). */
+
+/* Cut down: every version is an example stage at the docs site's variant size, not a 380px preview. */
+.example .stage.stage { min-height: 120px; }
+/* A barely-there dot grid on the page's own background, so the canvas never competes with the design on it. */
+.stage.stage { background-color: var(--background); background-image: radial-gradient(circle, color-mix(in oklab, var(--foreground) 4%, transparent) 1px, transparent 1px); }
+.example .stage-canvas.stage-canvas { padding: var(--space-section) var(--space-inset); }
+.example .stage[data-layout="fill"] .stage-canvas.stage-canvas { padding: var(--space-inset); }
+.example .stage[data-layout="fill"] .stage-content { background: transparent; }
+
+/* A version's title, with "In Production" beside it when it is the component as it ships. */
+.lab-title { display: flex; align-items: center; gap: var(--space-related); }
+
+/* Menus that are not in the top layer (positioned in the page) open past the stage, not cut off by it; the stage with
+   the open menu sits above the next one. */
+.example .stage.stage, .example .stage-canvas.stage-canvas { overflow: visible; }
+.example { position: relative; }
+.example:focus-within, .example:has([data-state="open"], [aria-expanded="true"]) { z-index: 1; }

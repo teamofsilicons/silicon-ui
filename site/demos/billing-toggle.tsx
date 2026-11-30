@@ -26,7 +26,7 @@ function ThreeWay() {
 
 export default defineDemo<BillingToggleProps>({
   props: { options },
-  hideControls: ["value", "options"],
+  hideControls: ["value", "options", "label"],
   Preview: ({ props }) => {
     const [period, setPeriod] = useState("monthly");
     const price = prices[period] ?? prices.monthly!;

@@ -30,7 +30,7 @@ function Reveal() {
 
 export default defineDemo<SkeletonProps>({
   props: { lines: 3, avatar: true, label: "Loading ticket" },
-  hideControls: ["loading"],
+  hideControls: ["loading", "label"],
   Preview: ({ props }) => <div style={box}><div style={card}><Skeleton {...props} /></div></div>,
   examples: [
     {

@@ -1,0 +1,89 @@
+.page { display: grid; gap: var(--space-block); max-width: 52rem; padding: var(--space-block) var(--lab-inset); }
+.head { display: grid; gap: var(--space-related); }
+.head h1 { margin: 0; font: var(--title); }
+.head p, .version p { margin: 0; color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+.version { display: grid; gap: var(--space-related); }
+.version h2 { display: flex; align-items: center; gap: var(--space-related); margin: 0; font: var(--title); }
+.n { display: inline-grid; place-items: center; width: var(--control-height-xs); height: var(--control-height-xs); border-radius: var(--radius-full); background: var(--surface-muted); font: var(--caption); }
+.stage { display: grid; place-items: center; min-height: 7rem; padding: var(--space-inset); border: 1px solid var(--border-subtle); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--background); }
+.stack { display: grid; gap: var(--space-group); justify-items: center; }
+.note { color: var(--text-secondary); font: var(--small); letter-spacing: var(--small-tracking); }
+
+/* ---- Versions 2 to 5: 24px controls, 4px apart, 12px tabular numbers at the body line height ---- */
+.line { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-tight); }
+.num, .arrow, .menuTrigger {
+  --focus-outline-offset: 2px;
+  display: inline-grid;
+  place-items: center;
+  height: var(--control-height-xs);
+  margin: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  corner-shape: var(--corner-shape);
+  background: transparent;
+  color: var(--text-secondary);
+  font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body);
+  letter-spacing: var(--tracking-body);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard);
+}
+/* Square for one and two digits; three digits widen it, keeping 6px at each side. */
+.num { min-width: var(--control-height-xs); padding: 0 6px; }
+.num[aria-current="page"] { background: var(--surface-muted); color: var(--foreground); font-weight: var(--weight-title); }
+.arrow { width: var(--control-height-xs); padding: 0; }
+.arrow:disabled { color: var(--text-muted); opacity: .45; cursor: not-allowed; }
+@media (hover: hover) and (pointer: fine) {
+  .num:hover:not([aria-current="page"]), .arrow:hover:not(:disabled), .menuTrigger:hover { background: color-mix(in oklab, var(--surface-muted) 55%, transparent); color: var(--foreground); }
+}
+
+/* The chevron rule from the filter lab: the text's size + 2px (14px), a 1.25px line kept on screen. */
+.chev { width: calc(1em + 2px); height: calc(1em + 2px); stroke-width: calc(1em / 9.6); }
+.chev * { vector-effect: non-scaling-stroke; }
+.chevInline { display: inline-block; width: calc(1em + 2px); height: calc(1em + 2px); margin-inline-start: 4px; vertical-align: calc(.5cap - .5em - 1px); stroke-width: calc(1em / 9.6); color: var(--text-muted); }
+.chevInline * { vector-effect: non-scaling-stroke; }
+
+.gap { display: inline-grid; place-items: center; width: var(--control-height-xs); height: var(--control-height-xs); color: var(--text-muted); font: var(--text-xs) / var(--leading-body) var(--font-body); }
+
+/* 4 · Range */
+.range { margin-inline-end: var(--space-related); color: var(--text-muted); font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body); font-variant-numeric: tabular-nums; }
+.rangeNow { color: var(--foreground); }
+
+/* 5 · Page menu: the trigger is text with a chevron, 10px at its ends like the filter chips. */
+.menuTrigger { display: inline-block; padding: 0 10px; color: var(--foreground); line-height: var(--control-height-xs); }
+.muted { color: var(--text-muted); }
+.menu {
+  position: fixed;
+  inset: auto;
+  margin: var(--space-tight) 0 0;
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline;
+  min-width: 12rem;
+  max-height: 16rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-tight);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-container);
+  corner-shape: var(--corner-shape);
+  background: var(--surface-raised);
+  box-shadow: var(--shadow-floating);
+  color: var(--foreground);
+}
+.menu:popover-open { display: grid; }
+.row {
+  --focus-outline-offset: -2px;
+  display: flex; align-items: center; gap: var(--space-related);
+  height: var(--control-height-xs);
+  padding: 0 var(--space-related);
+  border: 0; border-radius: var(--radius-control); corner-shape: var(--corner-shape);
+  background: transparent; color: var(--foreground);
+  font: var(--weight-medium) var(--text-xs) / var(--leading-body) var(--font-body); letter-spacing: var(--tracking-body);
+  font-variant-numeric: tabular-nums; text-align: start; cursor: pointer;
+}
+.row[aria-current="page"] { background: var(--surface-muted); font-weight: var(--weight-title); }
+.rowLabel { flex: 1; }
+.rowHint { color: var(--text-muted); font-weight: var(--weight-medium); }
+@media (hover: hover) and (pointer: fine) { .row:not([aria-current="page"]):hover { background: color-mix(in oklab, var(--surface-muted) 55%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .num, .arrow, .menuTrigger { transition: none; } }

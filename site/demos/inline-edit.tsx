@@ -28,7 +28,7 @@ function FailingSave() {
 
 export default defineDemo<InlineEditProps>({
   props: { label: "Silicon name", placeholder: "Name this silicon" },
-  hideControls: ["value", "className"],
+  hideControls: ["value", "className", "label"],
   Preview: ({ props }) => {
     const [value, setValue] = useState("Harbor, support silicon");
     return <div style={card}>
