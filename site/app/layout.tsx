@@ -19,7 +19,7 @@ export const metadata: Metadata = {
 };
 
 // Applies the saved appearance before first paint, so a dark reader never sees a light flash.
-const appearance = `try{var s=JSON.parse(localStorage.getItem("site-appearance")||"{}");var d=document.documentElement;d.dataset.theme=s.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.accent=s.accent||"tos";d.dataset.corners=s.corners||"squircle";d.dataset.sidebar=s.sidebar||"sections"}catch(e){}`;
+const appearance = `try{var s=JSON.parse(localStorage.getItem("site-appearance")||"{}");var d=document.documentElement;d.dataset.theme=s.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.accent=s.accent||"tos";d.dataset.corners=s.corners||"squircle";d.dataset.sidebar=s.sidebar||"tree"}catch(e){}`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return <html lang="en" className={allo.variable} data-theme="light" data-accent="tos" data-corners="squircle" suppressHydrationWarning>

@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 };
 
 // The docs site's appearance, applied before first paint.
-const appearance = `try{var s=JSON.parse(localStorage.getItem("site-appearance")||"{}");var d=document.documentElement;d.dataset.theme=s.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.accent=s.accent||"tos";d.dataset.corners=s.corners||"squircle";d.dataset.sidebar=s.sidebar||"sections"}catch(e){}`;
+const appearance = `try{var s=JSON.parse(localStorage.getItem("site-appearance")||"{}");var d=document.documentElement;d.dataset.theme=s.theme||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");d.dataset.accent=s.accent||"tos";d.dataset.corners=s.corners||"squircle";d.dataset.sidebar=s.sidebar||"tree"}catch(e){}`;
 
 const links = <>
   <ButtonLink href="https://ui.teamofsilicons.com" variant="soft" size="xs" target="_blank" rel="noreferrer">Docs</ButtonLink>

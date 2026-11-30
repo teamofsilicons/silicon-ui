@@ -33,8 +33,8 @@ export function useAppearance() {
   const corners = useSyncExternalStore(subscribe, () => read("corners", "squircle"), () => "squircle");
   const setAccent = useCallback((value: string) => write("accent", value), []);
   const setCorners = useCallback((value: string) => write("corners", value), []);
-  // The sidebar's layout: "sections" (flat NavList sections) or "tree" (the earlier collapsible index), to compare.
-  const sidebar = useSyncExternalStore(subscribe, () => read("sidebar", "sections"), () => "sections");
+  // The sidebar's layout: "tree" (the collapsible index, the default) or "sections" (flat NavList sections).
+  const sidebar = useSyncExternalStore(subscribe, () => read("sidebar", "tree"), () => "tree");
   const setSidebar = useCallback((value: string) => write("sidebar", value), []);
   return { theme, accent, corners, sidebar, setTheme, setAccent, setCorners, setSidebar };
 }
