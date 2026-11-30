@@ -23,7 +23,7 @@ function Actions() {
 
 export default defineDemo<ToastStackProps>({
   props: { contained: true },
-  hideControls: ["contained", "hotkey"],
+  hideControls: ["contained", "hotkey", "label"],
   Preview: ({ props }) => <ToastStackProvider>
     <Actions />
     <ToastStack {...props} />

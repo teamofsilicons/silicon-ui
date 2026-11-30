@@ -17,7 +17,7 @@ function Page({ children }: { children?: ReactNode }) {
 }
 
 export default defineDemo<AnnouncementBarProps>({
-  hideControls: ["open", "defaultOpen", "index", "id"],
+  hideControls: ["open", "defaultOpen", "index", "id", "label"],
   Preview: ({ props }) => {
     const [open, setOpen] = useState(true);
     // Built on mount so the countdown always has about two days left.

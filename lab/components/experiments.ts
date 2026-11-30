@@ -23,6 +23,7 @@ export const experiments = [
   { name: "pagination", type: "Disclosure", title: "Pagination", group: "Components", description: "A quiet window, ends, a range, a page menu." },
   { name: "segmented-control", type: "Inputs", title: "Segmented control", group: "Components", description: "Tabs' thinner frame." },
   { name: "component-page", title: "Component page", group: "Pages", description: "The docs site's component page, low fidelity." },
+  { name: "props-panel", title: "Props panel", group: "Pages", description: "Five ways to try a component's props, live." },
 ] as const;
 
 const groups = ["Foundation", "Components", "Pages"] as const;

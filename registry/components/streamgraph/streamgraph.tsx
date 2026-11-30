@@ -228,6 +228,8 @@ export function Streamgraph({ data, series, label, unit = "", height = 260, offs
       text.style.opacity = thickness >= 19 && room + 16 < w ? "1" : "0";
     });
   }, [grow, height]);
+  // A new offset restacks the layers in place.
+  useLayoutEffect(() => { paint(); }, [offset, paint]);
 
   useLayoutEffect(() => {
     const node = plot.current;

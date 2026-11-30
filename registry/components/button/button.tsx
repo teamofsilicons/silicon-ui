@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, isValidElement, useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { Children, Fragment, forwardRef, isValidElement, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useReducedMotion } from "motion/react";
 import type { TargetAndTransition, Variants } from "motion/react";
@@ -12,6 +12,8 @@ import styles from "./button.module.css";
 export type ButtonVariant = "primary" | "secondary" | "ghost" | "danger" | "soft" | "link";
 /** `xs` (24px) is for dense UI such as tree rows and toolbars, usually icon-only with an aria-label. */
 export type ButtonSize = "xs" | "sm" | "md" | "lg";
+/** `soft` (default) has the control radius; `pill` is fully round: a pill with words, a circle when icon-only (experimental). */
+export type ButtonShape = "soft" | "pill";
 
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onDrag" | "onDragEnd" | "onDragStart" | "onAnimationStart"> {
   /** The look: `primary` (default) for the main action, `secondary` bordered, `ghost` quiet, `danger` destructive, `soft` filled for bars, `link` underlined text. */
@@ -26,6 +28,12 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
    * icons follow the label's colour. For a bar of actions beside text, where a full-strength label would outweigh it.
    */
   muted?: boolean;
+  /**
+   * The corners (experimental): `soft` (default) has the control radius, as Chip's `soft` does; `pill` is fully round, a
+   * pill with words and a circle when the button is icon-only, at every size and variant. For a round action beside
+   * other round controls (Replay and Full screen beside a stage's switches).
+   */
+  shape?: ButtonShape;
 }
 
 /** Icon buttons press a little deeper, wide buttons a little less, so every size reads as the same push. */
@@ -84,13 +92,21 @@ function useMorphWidth(content: RefObject<HTMLElement | null>, key: string, redu
   return width;
 }
 
+/** Words in their own element, trimmed to the capitals (see .text), so the button centres them; icons stay as they are. */
+const trimWords = (children: ReactNode): ReactNode => Children.map(children, child => {
+  if (typeof child === "string" || typeof child === "number") return String(child).trim() ? <span className={styles.text}>{child}</span> : null;
+  // A fragment's words are the button's words too.
+  if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) return trimWords(child.props.children);
+  return child;
+});
+
 function LabelPhase({ children, icon, reduced, ref }: { children: ReactNode; icon: boolean; reduced: boolean; ref?: Ref<HTMLSpanElement> }) {
   const present = useIsPresent();
-  return <motion.span ref={ref} className={styles.labelPhase} aria-hidden={present ? undefined : true} initial={reduced ? fadeIn : icon ? iconIn : textIn} animate={rest} exit={reduced ? fadeOut : icon ? iconOut : textOut} transition={reduced ? { duration: motionTokens.duration.instant } : icon ? iconEnter : { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] }}>{children}</motion.span>;
+  return <motion.span ref={ref} className={styles.labelPhase} aria-hidden={present ? undefined : true} initial={reduced ? fadeIn : icon ? iconIn : textIn} animate={rest} exit={reduced ? fadeOut : icon ? iconOut : textOut} transition={reduced ? { duration: motionTokens.duration.instant } : icon ? iconEnter : { duration: motionTokens.duration.standard, ease: [...motionTokens.ease.enter] }}>{trimWords(children)}</motion.span>;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
-  { className, variant = "primary", size = "md", loading = false, muted = false, disabled, children, onClick, ...props },
+  { className, variant = "primary", size = "md", loading = false, muted = false, shape = "soft", disabled, children, onClick, ...props },
   ref,
 ) {
   const reduceMotion = useReducedMotion() ?? false;
@@ -119,6 +135,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       data-variant={variant}
       data-icon-only={iconOnly || undefined}
       data-muted={muted || undefined}
+      data-shape={shape === "soft" ? undefined : shape}
       disabled={disabled}
       aria-busy={loading || undefined}
       custom={buttonRef}

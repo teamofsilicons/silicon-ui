@@ -2,7 +2,7 @@
   "name": "app-shell",
   "title": "App shell",
   "status": "experimental",
-  "checkedAt": "2026-11-28T00:53:21.881Z",
+  "checkedAt": "2026-11-29T17:16:45.876Z",
   "scope": "whole component",
   "passed": true,
   "checks": [
@@ -33,7 +33,7 @@
       "required": false,
       "ok": false,
       "detail": [
-        "Raw <button> (1). Reviewer: is a Silicon UI component the better choice here?"
+        "Raw <button> (2). Reviewer: is a Silicon UI component the better choice here?"
       ]
     },
     {

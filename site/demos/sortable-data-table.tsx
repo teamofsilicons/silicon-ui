@@ -48,7 +48,7 @@ export default defineDemo<SortableDataTableProps<Deployment>>({
     selectable: true,
     itemName: { one: "deployment", other: "deployments" },
   },
-  hideControls: ["rows", "columns", "selectedKeys", "defaultSelectedKeys"],
+  hideControls: ["rows", "columns", "selectedKeys", "defaultSelectedKeys", "rowKey"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 760px)" }}><SortableDataTable {...props} /></div>,
   stage: { layout: "fill" },
   examples: [

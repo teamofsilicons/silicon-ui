@@ -180,8 +180,8 @@ function Appearance() {
       <DropdownMenuSeparator />
       <DropdownMenuLabel>Sidebar</DropdownMenuLabel>
       <DropdownMenuRadioGroup value={sidebar} onValueChange={setSidebar}>
-        <DropdownMenuRadioItem value="sections">Sections</DropdownMenuRadioItem>
         <DropdownMenuRadioItem value="tree">Tree</DropdownMenuRadioItem>
+        <DropdownMenuRadioItem value="sections">Sections</DropdownMenuRadioItem>
       </DropdownMenuRadioGroup>
     </DropdownMenuContent>
   </DropdownMenuRoot>;

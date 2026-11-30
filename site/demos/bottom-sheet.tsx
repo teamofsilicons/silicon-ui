@@ -6,7 +6,7 @@ import { defineDemo } from "../lib/demo";
 
 export default defineDemo<BottomSheetProps>({
   props: { title: "Share report", description: "Q3 support summary · 1,284 tickets" },
-  hideControls: ["open", "defaultOpen"],
+  hideControls: ["open", "defaultOpen", "closeLabel"],
   Preview: ({ props }) => <BottomSheet {...props} trigger={<Button variant="secondary">Share report</Button>}>
     <div style={{ display: "grid", gap: 18 }}>
       <Input label="Link" readOnly defaultValue="https://example.com/r/q3-support" />

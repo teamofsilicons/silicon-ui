@@ -1,6 +1,6 @@
 # Consistency report: Breadcrumb
 
-Passed · status stable · changes since origin/main · 2026-11-28
+Passed · status stable · changes since e5d47b89b04bbc89e17f24131c0ddc017e212220 · 2026-11-29
 
 - ✓ Spacing, radius, colour and type use tokens
 - ✓ Motion uses --duration-*, --ease-* and motionTokens

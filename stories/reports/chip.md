@@ -1,6 +1,6 @@
 # Consistency report: Chip
 
-Passed · status experimental · whole component · 2026-11-28
+Passed · status experimental · whole component · 2026-11-29
 
 - ✓ Spacing, radius, colour and type use tokens
 - ✓ Motion uses --duration-*, --ease-* and motionTokens

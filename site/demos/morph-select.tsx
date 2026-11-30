@@ -49,7 +49,7 @@ const timezones: MorphSelectItem[] = [
 
 export default defineDemo<MorphSelectProps>({
   props: { label: "Assignee", items: assignees, placeholder: "Unassigned" },
-  hideControls: ["value", "defaultValue", "name", "className", "searchable"],
+  hideControls: ["value", "defaultValue", "name", "className", "searchable", "searchPlaceholder"],
     Preview: ({ props }) => {
     const [value, setValue] = useState<string | null>("harbor");
     return <div style={room(400)}><MorphSelect {...props} value={value} onValueChange={(next, option) => { setValue(next); props.onValueChange?.(next, option); }} /></div>;

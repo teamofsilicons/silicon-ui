@@ -21,7 +21,7 @@ function SelectionExample() {
 
 export default defineDemo<FloatingButtonGroupProps>({
   props: { label: "Board actions" },
-  hideControls: ["items"],
+  hideControls: ["items", "label"],
   Preview: ({ props }) => {
     const [presenting, setPresenting] = useState(false);
     const [copied, setCopied] = useState(false);

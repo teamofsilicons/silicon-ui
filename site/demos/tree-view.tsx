@@ -33,7 +33,7 @@ const nodes: TreeNode[] = [
 
 export default defineDemo<TreeViewProps>({
   props: { nodes, defaultExpandedIds: ["app", "app/silicons"], "aria-label": "Project files" },
-  hideControls: ["nodes", "expandedIds", "defaultExpandedIds"],
+  hideControls: ["nodes", "expandedIds", "defaultExpandedIds", "aria-label"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 320px)" }}><TreeView {...props} /></div>,
   stage: { minHeight: 440 },
   examples: [

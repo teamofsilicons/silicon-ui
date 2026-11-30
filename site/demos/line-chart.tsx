@@ -59,7 +59,7 @@ const compute = Array.from({ length: 24 }, (_, hour) => {
 });
 
 export default defineDemo<LineChartProps>({
-  props: { data: ranges["30d"], series, label: "Tickets resolved", unit: "tickets" },
+  props: { data: ranges["30d"], series, label: "Tickets resolved", unit: "tickets", legend: true },
   hideControls: ["data", "series", "hiddenSeries", "defaultHiddenSeries"],
   Preview: ({ props }) => <RangeChart {...props} />,
   examples: [

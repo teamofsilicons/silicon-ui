@@ -6,7 +6,7 @@ that re-creates a component or uses a raw value fails, with a message that says 
 | Check | Catches |
 | --- | --- |
 | ESLint config `@teamofsilicons/silicon-ui/eslint` | raw `<button>`, `<input>`, `<select>`, `<textarea>`, `<dialog>`; importing a component's CSS module; importing a local copy of a component |
-| `silicon-ui-check` | raw spacing, radius, colour, font-size or z-index values in CSS modules; page-level scrolling in any CSS |
+| `silicon-ui-check` | raw spacing, radius, colour, font-size or z-index values in CSS modules; an icon nudged with `vertical-align` by a plain length; page-level scrolling in any CSS |
 
 They run in three places: in the editor and CI (lint), and after every AI edit (the Claude Code hook).
 

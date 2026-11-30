@@ -65,6 +65,9 @@
 /* A duotone icon's back layer (drawn with an opacity attribute, as Phosphor's duotone weight does) shows at 40%. */
 .icon [opacity] { opacity: .4; }
 .label { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Optical centring: the words' box is trimmed to the capitals and the baseline, so the chip centres its capitals; the
+   equal padding and negative margin give descenders back their room inside the clip without moving anything. */
+.label { text-box: trim-both cap alphabetic; padding-block: .35em; margin-block: -.35em; }
 .hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 /* A chip keeps its size unless it may shrink; then the words end in "…". */

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { ItemPage } from "../../components/item-page";
-import { catalog, related } from "../../lib/catalog";
+import { catalog } from "../../lib/catalog";
 
 export const dynamicParams = false;
 
@@ -19,5 +19,5 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
   const item = catalog.items[(await params).slug];
   if (!item) notFound();
   // Keyed by item, so every piece of preview state starts fresh on navigation.
-  return <ItemPage key={item.name} item={item} related={related(item)} />;
+  return <ItemPage key={item.name} item={item} />;
 }

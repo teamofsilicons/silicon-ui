@@ -13,7 +13,7 @@ function Paged({ pageCount, label }: { pageCount: number; label?: string }) {
 
 export default defineDemo<PaginationProps>({
   props: { pageCount: Math.ceil(total / perPage), label: "Invoice pages" },
-  hideControls: ["page"],
+  hideControls: ["page", "label"],
   Preview: ({ props }) => {
     const [page, setPage] = useState(3);
     const first = (page - 1) * perPage + 1;

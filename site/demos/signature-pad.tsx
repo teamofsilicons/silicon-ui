@@ -3,6 +3,7 @@ import { defineDemo } from "../lib/demo";
 
 export default defineDemo<SignaturePadProps>({
   props: { signer: "Maya Okafor, Head of Operations", fileName: "silicon-service-agreement-signature" },
+  hideControls: ["fileName", "label"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 560px)" }}><SignaturePad {...props} /></div>,
   examples: [
     {

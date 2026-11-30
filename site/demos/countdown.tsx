@@ -17,7 +17,7 @@ function ShortCountdown() {
 
 export default defineDemo<CountdownProps>({
   props: { label: "Launch starts in" },
-  hideControls: ["completeLabel"],
+  hideControls: ["completeLabel", "timeZone", "label"],
   Preview: ({ props }) => {
     // Set on mount, so the preview always has about three days left.
     const [target] = useState(() => Date.now() + 3 * 24 * hour + 7 * hour + 42 * 60 * second);

@@ -22,6 +22,7 @@ const row = { display: "grid", gap: 2, padding: "10px 14px", borderBottom: "1px 
 
 export default defineDemo<ScrollAreaProps>({
   props: { label: "Activity log" },
+  hideControls: ["label"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 380px)", border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--surface)", overflow: "hidden" }}>
     <ScrollArea {...props} maxHeight={280}>
       {activity.map(([who, what], index) => <div key={index} style={row}>

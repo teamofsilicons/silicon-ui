@@ -31,7 +31,8 @@ function ScrollFrame(props: SiteHeaderProps) {
 }
 
 export default defineDemo<SiteHeaderProps>({
-  hideControls: ["current"],
+  props: { defaultCurrent: "pricing" },
+  hideControls: ["current", "label"],
   Preview: ({ props }) => <ScrollFrame {...props} />,
   examples: [
     {

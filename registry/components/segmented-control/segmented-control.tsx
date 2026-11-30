@@ -6,7 +6,7 @@ import { motionTokens } from "@/lib/motion-tokens";
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover";
 import styles from "./segmented-control.module.css";
 
-export interface Segment { value: string; label: string; /** Optional content after the label, such as a badge. */ accessory?: ReactNode; }
+export interface Segment { value: string; label: string; /** Optional icon before the label (14px at xs, 16px at sm). */ icon?: ReactNode; /** Optional content after the label, such as a badge. */ accessory?: ReactNode; }
 export interface SegmentedControlProps {
   options: Segment[];
   value: string;
@@ -72,7 +72,7 @@ export default function SegmentedControl({ options, value, onValueChange, label,
       <FluidHoverHighlight hover={hover} className={styles.hover} />
       {options.map((option, index) => <button key={option.value} id={`${id}-${option.value}`} className={styles.button} type="button" data-value={option.value} aria-pressed={value === option.value} tabIndex={index === selectedIndex ? 0 : -1} onClick={() => onValueChange(option.value)} onKeyDown={onKeyDown} onPointerEnter={onOptionIntent ? () => onOptionIntent(option.value) : undefined} onFocus={onOptionIntent ? () => onOptionIntent(option.value) : undefined}>
         {value === option.value && <motion.span className={styles.selection} layoutId="selection" layoutDependency={value} transition={reduced ? { duration: 0 } : motionTokens.spring.morph} aria-hidden="true" />}
-        <span className={styles.label}>{option.label}{option.accessory}</span>
+        <span className={styles.label}>{option.icon ? <span className={styles.icon} aria-hidden="true">{option.icon}</span> : null}<span className={styles.text}>{option.label}</span>{option.accessory}</span>
       </button>)}
     </motion.div></LayoutGroup>
   </div>;

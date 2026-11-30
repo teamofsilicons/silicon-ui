@@ -98,7 +98,7 @@ function Frame(props: Partial<AppShellProps>) {
 const box = { width: "100%", "--app-shell-height": "640px", overflow: "hidden", border: "1px solid var(--border)", borderRadius: "var(--radius-container)" } as CSSProperties;
 
 export default defineDemo<AppShellProps>({
-  hideControls: ["brand", "search", "nav", "account", "links", "children", "steps", "mainId", "commands", "commandsOpen"],
+  hideControls: ["brand", "search", "nav", "account", "links", "children", "steps", "mainId", "commands", "commandsOpen", "storageKey", "sidebarLabel", "linksLabel", "commandsLabel"],
   Preview: ({ props }) => <div style={box}><Frame {...props} mainId="shell-demo" /></div>,
   stage: { layout: "fill", minHeight: 660 },
   examples: [

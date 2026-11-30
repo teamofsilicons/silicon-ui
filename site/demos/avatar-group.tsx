@@ -9,7 +9,7 @@ const team = people.slice(0, 9).map((entry, index) => ({ name: entry.name, src: 
 
 export default defineDemo<AvatarGroupProps>({
   props: { members: team, max: 4, label: "Support team" },
-  hideControls: ["members"],
+  hideControls: ["members", "label"],
   Preview: ({ props }) => {
     const [count, setCount] = useState(6);
     return <div style={{ display: "grid", gap: 20, justifyItems: "center" }}>

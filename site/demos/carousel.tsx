@@ -28,11 +28,11 @@ function Venue({ id, title, detail }: (typeof venues)[number]) {
 
 export default defineDemo<CarouselProps>({
   props: { label: "Offsite venues", interval: 4000 },
-  hideControls: ["index", "defaultIndex"],
+  hideControls: ["index", "defaultIndex", "label"],
   Preview: ({ props }) => {
     const [index, setIndex] = useState(1);
     return <div style={{ width: "min(100%, 760px)" }}>
-      <Carousel {...props} index={index} onIndexChange={next => { setIndex(next); props.onIndexChange?.(next); }}>
+      <Carousel key={String(props.autoplay)} {...props} index={index} onIndexChange={next => { setIndex(next); props.onIndexChange?.(next); }}>
         {venues.map(venue => <Venue key={venue.id} {...venue} />)}
       </Carousel>
     </div>;

@@ -2,8 +2,8 @@
   "name": "search-field",
   "title": "Search field",
   "status": "stable",
-  "checkedAt": "2026-11-28T00:52:31.716Z",
-  "scope": "whole component",
+  "checkedAt": "2026-11-29T17:16:44.911Z",
+  "scope": "changes since e5d47b89b04bbc89e17f24131c0ddc017e212220",
   "passed": true,
   "checks": [
     {
@@ -31,10 +31,8 @@
       "id": "composition",
       "title": "Built from Silicon UI components where they exist",
       "required": false,
-      "ok": false,
-      "detail": [
-        "Raw <input> (1). Reviewer: is a Silicon UI component the better choice here?"
-      ]
+      "ok": true,
+      "detail": []
     },
     {
       "id": "registry",
