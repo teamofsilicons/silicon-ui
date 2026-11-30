@@ -150,10 +150,15 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
    of the page box (under the top bar on phones) on the page's surface, with a line under it. A nested page shows its
    breadcrumb; any other, its title. */
 
-.page-bar { position: sticky; z-index: var(--layer-sticky); top: var(--top-height, 0px); display: flex; min-height: calc(var(--control-height-sm) + var(--space-related) * 2 + 1px); align-items: center; justify-content: space-between; gap: var(--space-group); padding: var(--space-related) calc(var(--space-inset) + var(--space-hair)); border-bottom: 1px solid var(--border); background: var(--surface); }
+.page-bar { position: sticky; z-index: var(--layer-sticky); top: var(--top-height, 0px); display: flex; flex: none; min-height: calc(var(--control-height-sm) + var(--space-related) * 2 + 1px); align-items: center; justify-content: space-between; gap: var(--space-group); padding: var(--space-related) calc(var(--space-inset) + var(--space-hair)); border-bottom: 1px solid var(--border); background: var(--surface); }
 .page-bar-title { min-width: 0; margin: 0; overflow: hidden; color: var(--foreground); font: var(--h1); letter-spacing: var(--h1-tracking); text-overflow: ellipsis; white-space: nowrap; }
 .page-bar-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .page-bar-wide, .page-bar-narrow { min-width: 0; }
+/* Stacked: Silicon UI's Page bar, the path as a quiet line over the title. */
+.page-bar[data-stacked] { align-items: flex-end; }
+.page-bar-stack { display: grid; min-width: 0; gap: var(--space-hair); padding-block: var(--space-hair); }
+.page-bar-path { display: flex; min-width: 0; align-items: center; gap: var(--space-tight); margin: 0; overflow: hidden; color: var(--text-muted); font: var(--small); letter-spacing: var(--small-tracking); white-space: nowrap; }
+.page-bar-path svg { flex: none; color: var(--border-strong); }
 .page-bar-narrow { display: none; }
 @media (max-width: 899px) { .page-bar-wide { display: none; } .page-bar-narrow { display: block; } }
 /* A jump to a section stops clear of the bar. */
@@ -300,6 +305,38 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
 .command code { min-width: 0; }
 .command[data-inline] { display: flex; height: auto; min-height: 34px; margin: var(--space-related) 0 0; }
 .steps > li, .file-list > li { min-width: 0; }
+
+/* ─── Component page ────────────────────────────────────────────────── */
+/* The title and what it is, the preview with its props, then Examples, API reference, Installation and Related, drawn as Foundation
+   draws its chapters: an h2, then groups with an uppercase label, a dashed line between groups. */
+.item-intro { display: grid; gap: var(--space-related); padding-top: var(--space-section); }
+.item-intro h1 { margin: 0; color: var(--foreground); font: var(--display); letter-spacing: var(--display-tracking); }
+.item-intro p { max-width: 68ch; margin: 0; color: var(--text-soft); font: var(--small); letter-spacing: var(--small-tracking); }
+/* The preview: one frame. The Preview | Code switch sits on its top-left and the tools on its top-right, over a strip
+   the stage keeps clear for them; a block fills the rest on the page's background, so there is only one. */
+.item-preview { display: grid; min-width: 0; margin-top: var(--space-block); }
+.item-preview .stage-toolbar { position: absolute; inset: var(--space-related) var(--space-related) auto; z-index: 5; display: flex; align-items: center; gap: var(--space-tight); }
+.item-preview .stage-view { margin-right: auto; }
+.item-preview .stage[data-layout="fill"]:not([data-frame="mobile"]) { background: var(--background); }
+.item-preview .stage[data-layout="fill"] .stage-canvas { padding-top: calc(var(--control-height-sm) + var(--space-related) * 2); }
+.item-preview .stage[data-layout="fill"] .stage-content { flex: 1; border-top: 0; }
+.item-preview .stage[data-layout="center"] .stage-canvas { padding-top: var(--space-stage); }
+/* Code: the switch over the code block, no second frame around it. */
+.item-code { display: grid; min-width: 0; gap: var(--space-related); }
+/* A phone screen is already phone width, so the width switch goes. */
+@media (max-width: 599px) { .item-preview .stage-width { display: none; } }
+.item-group-head { display: grid; gap: var(--space-tight); }
+.item-group-head h3 { margin: 0; color: var(--text-secondary); font: var(--caption); font-weight: var(--weight-title); letter-spacing: .06em; text-transform: uppercase; }
+.item-group-head p { max-width: 68ch; margin: 0; color: var(--text-muted); font: var(--small); letter-spacing: var(--small-tracking); }
+.item .fd-group { gap: var(--space-group); }
+/* Every value of a prop side by side in one frame, a hairline between cells, the value named under each. */
+.variant-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); overflow: hidden; border: 1px solid var(--border); border-radius: var(--radius-container); corner-shape: var(--corner-shape); background: var(--surface); }
+.variant-cell { display: grid; grid-template-rows: 1fr auto; min-width: 0; margin: 0; box-shadow: 1px 0 0 var(--border-subtle), 0 1px 0 var(--border-subtle); }
+.variant-render { display: flex; min-width: 0; min-height: 7.5rem; align-items: center; justify-content: center; padding: var(--space-block) var(--space-inset) var(--space-related); overflow: hidden; }
+.variant-cell figcaption { padding: 0 var(--space-related) var(--space-group); text-align: center; }
+.variant-cell figcaption code { color: var(--text-muted); font-size: var(--text-xs); }
+.item .example .stage, .item .fd-group .stage { min-height: 160px; }
+.item-chapter .related-grid { margin-top: 0; }
 
 /* ─── Homepage ──────────────────────────────────────────────────────── */
 /* The name, the tagline, the install command and the idea behind it, well down the page. */
