@@ -1,5 +1,5 @@
 /* The root lays out the label and the anchor. The anchor holds the closed trigger's place; the shape floats over it and grows past it when open. */
-.root { --ms-h: var(--control-height-md); --ms-trigger-w: 0px; position: relative; display: inline-grid; justify-items: start; gap: var(--space-related); min-width: 0; color: var(--foreground); font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: var(--tracking-body); line-height: var(--leading-body); }
+.root { --ms-h: var(--control-height-md); --ms-chevron: 16px; --ms-trigger-w: 0px; position: relative; display: inline-grid; justify-items: start; gap: var(--space-related); min-width: 0; color: var(--foreground); font-family: var(--font-body); font-size: var(--text-sm); letter-spacing: var(--tracking-body); line-height: var(--leading-body); }
 .root[data-align="end"] { justify-items: end; }
 .root[data-open] { z-index: var(--layer-dropdown); }
 .label { color: var(--text-secondary); font-size: var(--text-sm); font-weight: var(--weight-medium); }
@@ -22,7 +22,8 @@
 /* The lid is the trigger row. It stays at the top of the surface in both states and sits above the list, so a lifted label passes over it. */
 .lid { position: absolute; z-index: 1; top: 0; right: 0; left: 0; height: var(--ms-h); }
 
-.trigger { box-sizing: border-box; display: flex; height: var(--ms-h); align-items: center; gap: var(--space-related); padding: 0 var(--space-block) 0 var(--space-inset); font-size: var(--text-sm); font-weight: var(--weight-medium); white-space: nowrap; }
+.trigger { box-sizing: border-box; display: flex; height: var(--ms-h); align-items: center; gap: var(--space-related); padding: 0 calc(var(--space-group) + var(--ms-chevron) + var(--space-related)) 0 var(--space-inset); font-size: var(--text-sm); font-weight: var(--weight-medium); white-space: nowrap; }
+/* The words stop --space-related before the chevron's box, which sits --space-group from the edge (Trailing icons, docs/new-components.md). */
 .lid .trigger { position: absolute; inset: 0; width: 100%; margin: 0; border: 0; background: transparent; color: inherit; cursor: pointer; font-family: inherit; letter-spacing: inherit; text-align: left; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 .lid .trigger:disabled { cursor: not-allowed; }
 /* An invisible copy that says how wide the closed trigger wants to be. It sits in flow until the first measurement lands, so the server render already has the right size. */
@@ -39,7 +40,7 @@
 .icon > svg { width: 16px; height: 16px; }
 .icon > img { width: 20px; height: 20px; border-radius: 50%; corner-shape: round; object-fit: cover; }
 
-.chevron { position: absolute; top: 50%; right: var(--space-group); display: grid; width: 16px; height: 16px; margin-top: calc(var(--space-related) * -1); place-items: center; color: var(--text-muted); pointer-events: none; }
+.chevron { position: absolute; top: 50%; right: var(--space-group); display: grid; width: var(--ms-chevron); height: var(--ms-chevron); margin-top: calc(var(--ms-chevron) / -2); place-items: center; color: var(--text-muted); pointer-events: none; }
 
 /* Search takes the lid's place when the list is long. */
 .searchRow { position: absolute; inset: 0; display: flex; align-items: center; gap: var(--space-related); padding: 0 var(--space-hair) 0 var(--space-inset); }
