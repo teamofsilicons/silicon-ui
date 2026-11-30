@@ -10,6 +10,7 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Fixed
 
+- **[Select](https://ui.teamofsilicons.com/select)'s menu fits its options.** The menu was exactly the trigger's width, so beside a narrow trigger long options were cut off ("seconda…") and the tick sat on top of the selected option's words. It is now at least the trigger's width and widens to its longest option (up to 24rem), with each option on one line.
 - **The rail's tip beside a flyout's icon.** Hovering or focusing a section's icon in [App shell](https://ui.teamofsilicons.com/app-shell)'s rail (Components, Blocks) showed its name in the top-left corner of the window, over the brand: the button named itself as the flyout's anchor, which replaced the tip's. It now carries both names, so the tip sits beside the icon like every other row's.
 
 ## 2026-11-29, 0.9.0
