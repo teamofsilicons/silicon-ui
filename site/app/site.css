@@ -187,10 +187,15 @@ aside [data-rail] .appearance-name, aside [data-rail] .appearance-chevron { disp
    of the page box (under the top bar on phones) on the page's surface, with a line under it. A nested page shows its
    breadcrumb; any other, its title. */
 
-.page-bar { position: sticky; z-index: var(--layer-sticky); top: var(--top-height, 0px); display: flex; min-height: calc(var(--control-height-sm) + var(--space-related) * 2 + 1px); align-items: center; justify-content: space-between; gap: var(--space-group); padding: var(--space-related) calc(var(--space-inset) + var(--space-hair)); border-bottom: 1px solid var(--border); background: var(--surface); }
+.page-bar { position: sticky; z-index: var(--layer-sticky); top: var(--top-height, 0px); display: flex; flex: none; min-height: calc(var(--control-height-sm) + var(--space-related) * 2 + 1px); align-items: center; justify-content: space-between; gap: var(--space-group); padding: var(--space-related) calc(var(--space-inset) + var(--space-hair)); border-bottom: 1px solid var(--border); background: var(--surface); }
 .page-bar-title { min-width: 0; margin: 0; overflow: hidden; color: var(--foreground); font: var(--h1); letter-spacing: var(--h1-tracking); text-overflow: ellipsis; white-space: nowrap; }
 .page-bar-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .page-bar-wide, .page-bar-narrow { min-width: 0; }
+/* Stacked: Silicon UI's Page bar, the path as a quiet line over the title. */
+.page-bar[data-stacked] { align-items: flex-end; }
+.page-bar-stack { display: grid; min-width: 0; gap: var(--space-hair); padding-block: var(--space-hair); }
+.page-bar-path { display: flex; min-width: 0; align-items: center; gap: var(--space-tight); margin: 0; overflow: hidden; color: var(--text-muted); font: var(--small); letter-spacing: var(--small-tracking); white-space: nowrap; }
+.page-bar-path svg { flex: none; color: var(--border-strong); }
 .page-bar-narrow { display: none; }
 @media (max-width: 899px) { .page-bar-wide { display: none; } .page-bar-narrow { display: block; } }
 /* A jump to a section stops clear of the bar. */
