@@ -9,7 +9,7 @@ const icon = { size: 16, strokeWidth: 1.75, "aria-hidden": true, style: { color:
 
 export default defineDemo<SliderProps>({
   props: { label: "Monthly budget", defaultValue: 2400, min: 0, max: 10000, step: 100, format: usd },
-  hideControls: ["value", "defaultValue"],
+  hideControls: ["value", "defaultValue", "minStepsBetweenThumbs"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 380px)" }}><Slider {...props} /></div>,
   examples: [
     {

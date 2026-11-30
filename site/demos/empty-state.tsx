@@ -21,6 +21,7 @@ function FirstDeployment() {
 
 export default defineDemo<EmptyStateProps>({
   props: { title: "No tickets in this view", description: "When a silicon escalates a ticket to a person, it shows up here." },
+  hideControls: ["label"],
   Preview: ({ props }) => <div style={frame}><EmptyState {...props} /></div>,
   examples: [
     {

@@ -39,18 +39,16 @@ const datasets: Record<string, RidgelineSeries[]> = {
   after: queues.map((queue, index) => ({ id: queue.id, label: queue.label, values: sample(index * 31 + 2, queue.after[0], queue.after[1]) })),
 };
 
-const minutes = (value: number) => `${Math.round(value * 10) / 10} min`;
-
 function SwitchingRidges(props: RidgelineProps) {
   const [period, setPeriod] = useState("after");
   return <div style={{ display: "grid", gap: 16, width: "min(100%, 600px)" }}>
     <SegmentedControl label="Period" value={period} onValueChange={setPeriod} options={[{ value: "before", label: "Before silicons" }, { value: "after", label: "With silicons" }]} />
-    <Ridgeline {...props} series={datasets[period]!} />
+    <Ridgeline formatValue={value => `${Math.round(value * 10) / 10} ${props.unit ?? ""}`.trim()} {...props} series={datasets[period]!} />
   </div>;
 }
 
 export default defineDemo<RidgelineProps>({
-  props: { series: datasets.after, label: "First response time by queue", unit: "min", formatValue: minutes, domain: [0, 45] },
+  props: { series: datasets.after, label: "First response time by queue", unit: "min", domain: [0, 45] },
   hideControls: ["series", "domain", "active", "defaultActive"],
   Preview: ({ props }) => <SwitchingRidges {...props} />,
   examples: [

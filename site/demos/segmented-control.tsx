@@ -15,7 +15,7 @@ const icons = { day: <CalendarClock />, week: <CalendarRange />, month: <Calenda
 
 export default defineDemo<SegmentedControlProps & { icons?: boolean }>({
   props: { label: "Range", options, icons: false },
-  hideControls: ["value"],
+  hideControls: ["value", "label"],
   Preview: ({ props: { icons: withIcons, ...props } }) => {
     const [value, setValue] = useState("week");
     const shown = withIcons ? (props.options ?? options).map(option => ({ ...option, icon: icons[option.value as keyof typeof icons] })) : props.options;

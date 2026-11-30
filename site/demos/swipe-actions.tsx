@@ -30,6 +30,7 @@ function Row({ ticket, unread }: { ticket: Ticket; unread: boolean }) {
 
 export default defineDemo<SwipeActionsProps>({
   props: { label: "Escalations" },
+  hideControls: ["label"],
   Preview: ({ props }) => {
     const [tickets, setTickets] = useState(inbox);
     const [read, setRead] = useState<string[]>([]);

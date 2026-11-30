@@ -16,7 +16,8 @@ function FolderPath(props: Partial<BreadcrumbProps>) {
 }
 
 export default defineDemo<BreadcrumbProps>({
-  Preview: ({ props }) => <FolderPath ariaLabel={props.ariaLabel} maxItems={props.maxItems} />,
+  hideControls: ["ariaLabel"],
+  Preview: ({ props }) => <FolderPath ariaLabel={props.ariaLabel} maxItems={props.maxItems} includesCurrent={props.includesCurrent} />,
   examples: [
     {
       title: "Links",

@@ -14,6 +14,7 @@ const heading = { font: "var(--hint)", color: "var(--text-muted)", letterSpacing
 
 export default defineDemo<ResizablePanelsProps>({
   props: { label: "Support inbox" },
+  hideControls: ["label"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 760px)", height: 340, border: "1px solid var(--border)", borderRadius: "var(--radius-control)", background: "var(--surface)", overflow: "hidden" }}>
     <ResizablePanels {...props}>
       <ResizablePanel id="folders" label="Folders" defaultSize={22} minSize={150} collapsible>

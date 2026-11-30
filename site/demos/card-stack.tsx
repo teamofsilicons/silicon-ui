@@ -41,7 +41,7 @@ export default defineDemo<CardStackProps<Venue>>({
       <Button variant="secondary" size="sm" onClick={reset}>Start over</Button>
     </div>,
   },
-  hideControls: ["items"],
+  hideControls: ["items", "label"],
   Preview: ({ props }) => <div style={{ width: "min(100%, 360px)" }}><CardStack {...props} /></div>,
   stage: { minHeight: 480 },
   usage: `<CardStack

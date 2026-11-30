@@ -18,7 +18,7 @@ export default defineDemo<ImageCompareProps>({
     labels: ["Raw", "Graded"],
     label: "Color grade",
   },
-  hideControls: ["position"],
+  hideControls: ["position", "label"],
   Preview: ({ props }) => {
     const [position, setPosition] = useState(props.defaultPosition ?? 50);
     return <div style={{ width: "min(100%, 640px)" }}>

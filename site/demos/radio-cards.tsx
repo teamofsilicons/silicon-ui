@@ -20,7 +20,7 @@ const regions: RadioCardOption[] = [
 
 export default defineDemo<RadioCardsProps>({
   props: { options: plans, "aria-label": "Plan" },
-  hideControls: ["value", "defaultValue", "options", "aria-label"],
+  hideControls: ["value", "defaultValue", "options", "aria-label", "required"],
   Preview: ({ props }) => {
     const [plan, setPlan] = useState<string | null>("team");
     return <div style={{ width: "min(100%, 640px)" }}>

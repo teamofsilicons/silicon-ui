@@ -41,7 +41,7 @@ function Composer() {
 
 export default defineDemo<MentionInputProps>({
   props: { "aria-label": "Comment", placeholder: "Add a comment. Type @ for people or # for channels", people, channels, minRows: 2 },
-  hideControls: ["value", "defaultValue", "id", "name", "className", "aria-describedby"],
+  hideControls: ["value", "defaultValue", "id", "name", "className", "aria-describedby", "aria-label"],
   stage: { minHeight: 460 },
   Preview: ({ props }) => {
     const [value, setValue] = useState(empty);

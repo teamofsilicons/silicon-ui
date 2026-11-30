@@ -176,7 +176,7 @@ export function Sparkline({ data, label, value, change, tone = "accent", width =
   useLayoutEffect(() => {
     const node = plot.current;
     if (!node || typeof ResizeObserver === "undefined") return;
-    const observer = new ResizeObserver(() => { const w = node.clientWidth; if (w) setBox(current => Math.abs(current.w - w) < .5 ? current : { w, h: (w * height) / width }); });
+    const observer = new ResizeObserver(() => { const w = node.clientWidth, h = (w * height) / width; if (w) setBox(current => Math.abs(current.w - w) < .5 && Math.abs(current.h - h) < .5 ? current : { w, h }); });
     observer.observe(node);
     return () => observer.disconnect();
   }, [height, width]);

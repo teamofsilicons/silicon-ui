@@ -252,7 +252,7 @@ export function ItemPage({ item }: { item: Item }) {
           </div>
           {tab === "preview" ? <div>
             <div className="preview-fit" ref={fitRef}><Stage layout={layout} minHeight={ready?.stage?.minHeight} toolbar={fullscreen ? toolbar : undefined} frame={frame} fullscreen={fullscreen}>
-              {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={mountKey}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
+              {demo === "missing" ? <p className="muted">There is no demo for {item.title} yet. Add one in <code>site/demos/{item.name}.tsx</code>.</p> : ready ? <Boundary resetKey={`${mountKey}|${JSON.stringify(values)}`}><Render key={mountKey} demo={ready} props={merged} /></Boundary> : null}
             </Stage></div>
             {ready && controls.length > 0 && <Controls docs={controls} base={baseProps} values={values} onChange={setValues} />}
           </div> : file ? <div className="preview-fit" ref={fitRef}><div className="code-stage" data-fullscreen={fullscreen || undefined}>

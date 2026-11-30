@@ -3,6 +3,7 @@ import { defineDemo } from "../lib/demo";
 
 export default defineDemo({
   component: HeroSection,
+  hideControls: ["highlight"],
   stage: { minHeight: 720 },
   examples: [
     {

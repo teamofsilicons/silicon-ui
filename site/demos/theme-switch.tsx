@@ -112,7 +112,7 @@ function IconOnlyBar({ variant }: { variant: ThemeSwitchVariant }) {
 export function themeSwitchDemo(variant?: ThemeSwitchVariant): Demo<ThemeSwitchProps> {
   return defineDemo<ThemeSwitchProps>({
     props: variant ? { variant } : {},
-    hideControls: variant ? ["theme", "variant"] : ["theme"],
+    hideControls: variant ? ["theme", "variant", "label"] : ["theme", "label"],
     Preview: ThemeScene,
     examples: [
       {

@@ -42,7 +42,7 @@ function TopBarExample() {
 
 export default defineDemo<UserMenuProps>({
   props: { user, items, signOutKeys: ["⇧", "⌘", "Q"], onSignOut: () => wait(1200) },
-  hideControls: ["status", "defaultStatus", "theme", "defaultTheme", "open"],
+  hideControls: ["status", "defaultStatus", "theme", "defaultTheme", "open", "currentAccountId"],
   Preview: ({ props }) => {
     const [status, setStatus] = useState<UserStatus>("available");
     const [theme, setTheme] = useState<ThemePreference>("system");

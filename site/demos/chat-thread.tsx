@@ -28,7 +28,7 @@ function conversation(now: number): ChatMessage[] {
 
 export default defineDemo<ChatThreadProps>({
   props: { participants, currentUserId: "me", label: "Operations channel", placeholder: "Message Sofia and the silicon", readBy: { sofia: "m7" }, typing: ["silicon"] },
-  hideControls: ["messages", "defaultMessages", "currentUserId", "groupWindow", "locale", "accept"],
+  hideControls: ["messages", "defaultMessages", "currentUserId", "groupWindow", "locale", "accept", "label"],
   Preview: ({ props }) => {
     const [messages] = useState(() => conversation(Date.now()));
     return <div style={{ width: "min(100%, 560px)", height: 560, border: "1px solid var(--border)", borderRadius: "var(--radius-control)", overflow: "hidden", background: "var(--surface)" }}>

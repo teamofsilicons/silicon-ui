@@ -23,7 +23,7 @@ const messageActions: ExpandingButtonGroupItem[] = [
 export default defineDemo<ExpandingButtonGroupProps>({
   component: ExpandingButtonGroup,
   props: { label: "Ticket actions", items: ticketActions, defaultExpanded: "resolve" },
-  hideControls: ["items"],
+  hideControls: ["items", "label"],
   examples: [
     {
       title: "Compact message actions",

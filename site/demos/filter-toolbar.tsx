@@ -25,7 +25,7 @@ function AppliedOnly() {
 
 export default defineDemo<FilterToolbarProps>({
   props: { label: "Ticket filters" },
-  hideControls: ["filters"],
+  hideControls: ["filters", "label"],
   Preview: ({ props }) => {
     const [filters, setFilters] = useState(initial);
     return <div style={{ width: "min(100%, 640px)" }}>

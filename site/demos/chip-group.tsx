@@ -36,7 +36,7 @@ function Folded() {
 
 export default defineDemo<ChipGroupProps>({
   props: { label: "Ticket topics", options: topics },
-  hideControls: ["className"],
+  hideControls: ["className", "label"],
   Preview: ({ props }) => {
     const [value, setValue] = useState(["refunds", "integrations"]);
     return <div style={box}><ChipGroup {...props} value={value} onValueChange={next => { setValue(next); props.onValueChange?.(next); }} /></div>;

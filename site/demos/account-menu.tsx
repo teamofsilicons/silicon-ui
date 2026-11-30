@@ -55,9 +55,9 @@ function Switcher({ presentation }: { presentation: "menu" | "list" }) {
 }
 
 export default defineDemo<AccountMenuProps>({
-  props: { name: sofia.name, detail: "c:sofia · Carbon", children: null },
-  hideControls: ["children", "id"],
-  Preview: ({ props }) => <Foot><AccountMenu {...props} avatarSrc={sofia.src}><StoreRows /></AccountMenu></Foot>,
+  props: { name: sofia.name, avatarSrc: sofia.src, detail: "c:sofia · Carbon", children: null },
+  hideControls: ["children", "id", "label"],
+  Preview: ({ props }) => <Foot><AccountMenu {...props}><StoreRows /></AccountMenu></Foot>,
   stage: { minHeight: 300 },
   examples: [
     {

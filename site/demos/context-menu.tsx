@@ -17,6 +17,7 @@ function FileCard({ name, meta, pinned }: { name: string; meta: string; pinned?:
 
 export default defineDemo<ContextMenuProps>({
   props: { label: "Q3 invoice run actions" },
+  hideControls: ["label"],
   Preview: ({ props }) => {
     const [pinned, setPinned] = useState(false);
     const items: ContextMenuItem[] = [
