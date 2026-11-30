@@ -1,5 +1,5 @@
 /* No row gap: grid tracks clamp a negative margin at zero, so a closed message row would still pay the gap. Each row carries its own space instead. */
-.field { --pi-h: var(--control-height-md); --pi-panel-w: 320px; --pi-chevron-size: 16px; --pi-content-inset: calc(var(--space-tight) + var(--space-related)); --pi-chevron-clearance: calc(var(--pi-chevron-size) + var(--space-group) + var(--space-related)); position: relative; display: grid; min-width: 0; font-family: var(--font-body); letter-spacing: var(--tracking-body); }
+.field { --pi-h: var(--control-height-md); --pi-panel-w: 320px; --pi-chevron-size: 16px; --pi-valid-size: 18px; --pi-content-inset: calc(var(--space-tight) + var(--space-related)); --pi-chevron-clearance: calc(var(--pi-chevron-size) + var(--space-group) + var(--space-related)); position: relative; display: grid; min-width: 0; font-family: var(--font-body); letter-spacing: var(--tracking-body); }
 .field[data-open] { z-index: var(--layer-dropdown); }
 .label { justify-self: start; margin-bottom: var(--space-related); color: var(--foreground); font-size: var(--text-sm); font-weight: var(--weight-medium); line-height: var(--leading-body); letter-spacing: var(--tracking-body); }
 
@@ -78,12 +78,13 @@
 
 /* The number and its guide share one box. The guide paints the typed part invisibly, then the rest of the example faintly after it. */
 .numberWrap { position: relative; display: flex; min-width: 0; flex: 1; align-items: center; }
-.number, .guide { box-sizing: border-box; padding: 0 var(--space-block) 0 var(--space-group); font-family: inherit; font-size: var(--field-text-size, var(--text-sm)); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-body); line-height: var(--leading-body); }
+/* The number stops --space-related before the valid tick, which sits --space-group from the edge (Trailing icons, docs/new-components.md). */
+.number, .guide { box-sizing: border-box; padding: 0 calc(var(--space-group) + var(--pi-valid-size) + var(--space-related)) 0 var(--space-group); font-family: inherit; font-size: var(--field-text-size, var(--text-sm)); font-variant-numeric: tabular-nums; letter-spacing: var(--tracking-body); line-height: var(--leading-body); }
 .number { position: relative; z-index: 1; width: 100%; height: 100%; min-width: 0; margin: 0; border: 0; border-radius: 0 var(--radius-control) var(--radius-control) 0; corner-shape: var(--corner-shape); background: transparent; color: var(--foreground); outline: none; }
 .number:disabled { cursor: not-allowed; }
 .guide { position: absolute; inset: 0; display: flex; align-items: center; overflow: hidden; color: color-mix(in oklab, var(--text-muted) 72%, transparent); pointer-events: none; white-space: pre; }
 .guideTyped { visibility: hidden; }
-.valid { position: absolute; z-index: 1; top: 50%; right: var(--space-group); display: grid; width: 18px; height: 18px; margin-top: calc(var(--space-related) * -1); place-items: center; color: var(--success); pointer-events: none; }
+.valid { position: absolute; z-index: 1; top: 50%; right: var(--space-group); display: grid; width: var(--pi-valid-size); height: var(--pi-valid-size); margin-top: calc(var(--pi-valid-size) / -2); place-items: center; color: var(--success); pointer-events: none; }
 
 /* The row's space is padding inside the clipped slot, so the height animates from a true zero. */
 .messageSlot { position: relative; display: block; overflow: hidden; }
