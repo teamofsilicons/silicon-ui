@@ -14,6 +14,7 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 ### Changed
 
+- **[Radio cards](https://ui.teamofsilicons.com/radio-cards)' chosen ring is calmer.** The 1.5px ring round the chosen card was `--control-on`, near-black in light and near-white in dark, and outweighed everything else in the list (raised from Silicon DM's voice picker). It is now `color-mix(in oklab, var(--control-on) 40%, var(--border-strong))`: a mid grey one clear step above a hovered card's edge, 4.2:1 (light) and 4.7:1 (dark) against the card, and still on the accent's hue when an app picks a coloured accent. The filled circle and the card's light fill are unchanged and still say which card is chosen; the keyboard outline is unchanged (3.9:1 light, 5.7:1 dark against the page).
 - **[App shell](https://ui.teamofsilicons.com/app-shell)'s rail leaves out what has no icon (Anil).** A [Nav list](https://ui.teamofsilicons.com/nav-list) row without an icon used to show its initials in the rail, and so did a section without an icon that opens in a flyout; letters like "B" or "FB" stood for nothing. Both are now left out of the rail: give a row or section an `icon` to keep it there. Unfolding the sidebar (or search) still reaches every row, and phones always get the whole sidebar.
 
 ### Fixed

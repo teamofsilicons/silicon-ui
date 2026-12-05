@@ -12,13 +12,18 @@
 .root[data-layout="grid"] { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min-column, 180px)), 1fr)); }
 .root[data-layout="list"] { grid-template-columns: minmax(0, 1fr); gap: var(--space-related); }
 
-/* The one moving part: a ring that springs from card to card. It sits over the card border so the card itself never changes size. */
+/* The one moving part: a ring that springs from card to card. It sits over the card border so the card itself never changes size.
+   Its colour is 40% of --control-on in --border-strong, not --control-on itself: a near-black (near-white in dark) line
+   round a whole card outweighed everything else in the list, and the filled circle and the card's fill already say which
+   card is chosen. --border-strong alone would match a hovered card's edge (and does exactly in dark), so the ring stays
+   one clear step above hover. Mixing from --control-on keeps it on the accent's hue when an app picks a coloured accent.
+   It is still 4.2:1 (light) and 4.7:1 (dark) against the card. */
 .ring {
   position: absolute;
   z-index: 1;
   top: 0;
   left: 0;
-  border: 1.5px solid var(--control-on);
+  border: 1.5px solid color-mix(in oklab, var(--control-on) 40%, var(--border-strong));
   border-radius: var(--radius-control); corner-shape: var(--corner-shape);
   pointer-events: none;
 }
