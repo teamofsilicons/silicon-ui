@@ -74,9 +74,10 @@ export function matchesShortcut(event: Pick<KeyboardEvent, "key" | "code" | "met
   return !!pressed && pressed === normalizeShortcut(shortcut, platform);
 }
 
-const MAC_KEYS: Record<string, [string, string]> = { enter: ["↩", "Return"], backspace: ["⌫", "Delete"], delete: ["⌦", "Forward delete"], tab: ["⇥", "Tab"], escape: ["esc", "Escape"] };
+// A cap's spoken name keeps its visible word ("esc" is said "Esc"), so the name someone sees is the one they can say (WCAG 2.5.3).
+const MAC_KEYS: Record<string, [string, string]> = { enter: ["↩", "Return"], backspace: ["⌫", "Delete"], delete: ["⌦", "Forward delete"], tab: ["⇥", "Tab"], escape: ["esc", "Esc"] };
 const SHARED_KEYS: Record<string, [string, string]> = {
-  space: ["Space", "Space"], enter: ["Enter", "Enter"], escape: ["Esc", "Escape"], backspace: ["Backspace", "Backspace"], delete: ["Del", "Delete"], tab: ["Tab", "Tab"],
+  space: ["Space", "Space"], enter: ["Enter", "Enter"], escape: ["Esc", "Esc"], backspace: ["Backspace", "Backspace"], delete: ["Del", "Delete"], tab: ["Tab", "Tab"],
   up: ["↑", "Up arrow"], down: ["↓", "Down arrow"], left: ["←", "Left arrow"], right: ["→", "Right arrow"], home: ["Home", "Home"], end: ["End", "End"], pageup: ["PgUp", "Page up"], pagedown: ["PgDn", "Page down"],
   ",": [",", "Comma"], ".": [".", "Period"], "/": ["/", "Slash"], ";": [";", "Semicolon"], "'": ["'", "Quote"], "[": ["[", "Left bracket"], "]": ["]", "Right bracket"], "\\": ["\\", "Backslash"], "-": ["-", "Minus"], "=": ["=", "Equals"], "`": ["`", "Backtick"],
 };
@@ -365,7 +366,7 @@ export function ShortcutRecorder({
         aria-pressed={recording}
         onClick={event => { if (recording) { if (event.detail !== 0) { stop(); setAnnouncement("Recording canceled"); } return; } start(); }}
         onKeyDown={onKeyDown} onKeyUp={onKeyUp} onBlur={() => { if (recording) { stop(); setNudge(null); } }}>
-        <span className={styles.srOnly}>{recording ? "Recording" : shown ? spoken(shown) : placeholder}</span>
+        <span className={styles.srOnly}>{recording ? (tokens.length ? `Recording ${tokens.map(token => token.spoken).join(" ")}` : "Press keys, recording") : shown ? spoken(shown) : placeholder}</span>
         <span className={styles.row} aria-hidden="true">
           {recording && <span className={styles.dot} data-reduced={reduced || undefined} />}
           <AnimatePresence initial={false} mode="popLayout">

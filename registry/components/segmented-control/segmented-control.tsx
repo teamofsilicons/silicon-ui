@@ -4,6 +4,7 @@ import { useEffect, useId, useLayoutEffect, useRef, type KeyboardEvent, type Rea
 import { LayoutGroup, motion, useReducedMotion } from "motion/react";
 import { motionTokens } from "@/lib/motion-tokens";
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover";
+import { useLayoutScope } from "@/lib/layout-scope";
 import styles from "./segmented-control.module.css";
 
 export interface Segment { value: string; label: string; /** Optional icon before the label (14px at xs, 16px at sm). */ icon?: ReactNode; /** Optional content after the label, such as a badge. */ accessory?: ReactNode; }
@@ -21,6 +22,7 @@ export interface SegmentedControlProps {
 
 export default function SegmentedControl({ options, value, onValueChange, label, onOptionIntent, size = "sm", className }: SegmentedControlProps) {
   const id = useId();
+  const scope = useLayoutScope("segmented");
   const reduced = useReducedMotion();
   const track = useRef<HTMLDivElement>(null);
   // Fluid hover: the nearest option is lit and a click in a gap picks it. Focus already moves the selection, so it leaves the fill alone.
@@ -68,7 +70,7 @@ export default function SegmentedControl({ options, value, onValueChange, label,
   };
 
   return <div className={`${styles.root} ${className ?? ""}`} role="group" aria-label={label} data-size={size}>
-    <LayoutGroup id={id}><motion.div ref={track} layoutScroll className={styles.track} {...hover.handlers}>
+    <LayoutGroup id={scope}><motion.div ref={track} layoutScroll className={styles.track} {...hover.handlers}>
       <FluidHoverHighlight hover={hover} className={styles.hover} />
       {options.map((option, index) => <button key={option.value} id={`${id}-${option.value}`} className={styles.button} type="button" data-value={option.value} aria-pressed={value === option.value} tabIndex={index === selectedIndex ? 0 : -1} onClick={() => onValueChange(option.value)} onKeyDown={onKeyDown} onPointerEnter={onOptionIntent ? () => onOptionIntent(option.value) : undefined} onFocus={onOptionIntent ? () => onOptionIntent(option.value) : undefined}>
         {value === option.value && <motion.span className={styles.selection} layoutId="selection" layoutDependency={value} transition={reduced ? { duration: 0 } : motionTokens.spring.morph} aria-hidden="true" />}
