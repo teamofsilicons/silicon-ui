@@ -22,8 +22,9 @@ export interface RadioCardOption {
 }
 
 /**
- * Selectable option cards for choices that need more than a label: plans, shipping speeds, regions. One selection ring
- * glides from card to card on a spring, so the eye follows the change. Behaves as a native radio group: one tab stop,
+ * Selectable option cards for choices that need more than a label: plans, shipping speeds, regions. One quiet selection
+ * ring glides from card to card on a spring, so the eye follows the change; the filled circle and the card's light fill
+ * say which card is chosen, so the ring stays a calm grey a step above a hovered edge. Behaves as a native radio group: one tab stop,
  * arrow keys move and select, and a hidden input carries the value in forms.
  */
 export interface RadioCardsProps extends Omit<HTMLAttributes<HTMLDivElement>, "onChange" | "defaultValue"> {
@@ -43,11 +44,8 @@ export interface RadioCardsProps extends Omit<HTMLAttributes<HTMLDivElement>, "o
 
 type Bezier = [number, number, number, number];
 const standard = [...motionTokens.ease.standard] as Bezier;
-const physical = (visualDuration: number, bounce: number): Transition => {
-  const root = 2 * Math.PI / (visualDuration * 1.2);
-  return { type: "spring", stiffness: root * root, damping: 2 * (1 - bounce) * root, mass: 1 };
-};
-const GLIDE = physical(.42, .14);
+/* The same spring RadioGroup and SegmentedControl glide their selection with, so the ring lands in about 200ms. */
+const GLIDE: Transition = motionTokens.spring.morph;
 
 const subscribe = () => () => {};
 function useReducedFlag() {
