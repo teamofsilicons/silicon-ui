@@ -6,6 +6,7 @@ import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from 
 import type { AnimationPlaybackControls, Transition } from "motion/react";
 import { Check, ChevronDown, ChevronRight, ChevronUp, ChevronsDownUp, ChevronsUpDown, Copy, Link2, Search, X } from "lucide-react";
 import { motionTokens } from "@/lib/motion-tokens";
+import { useLayoutScope } from "@/lib/layout-scope";
 import styles from "./json-viewer.module.css";
 
 export type JsonValueType = "object" | "array" | "string" | "number" | "boolean" | "null" | "other";
@@ -210,6 +211,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
 }, ref) {
   const reduced = !!useReducedMotion();
   const uid = useId();
+  const scope = useLayoutScope("json-viewer");
   const treeRef = useRef<HTMLDivElement>(null);
   const searchRef = useRef<HTMLInputElement>(null);
   const rowRefs = useRef(new Map<string, HTMLDivElement>());
@@ -471,8 +473,7 @@ export const JsonViewer = forwardRef<HTMLDivElement, JsonViewerProps>(function J
       <button type="button" className={styles.tool} aria-label="Collapse all" title="Collapse all" onClick={collapseAll}><ChevronsDownUp size={15} strokeWidth={1.75} aria-hidden="true" /></button>
     </div> : null}
 
-    {/* A stable group (not useId): motion keeps every layoutId stack it has seen, with its last element, so a new id per mount kept each closed viewer and its dialog (about 0.5 MB an open). */}
-    <LayoutGroup id={`json-viewer-${rootName}`}>
+    <LayoutGroup id={scope}>
       <motion.div ref={treeRef} layoutScroll id={`${uid}-tree`} role="tree" aria-label={label} className={styles.tree} onKeyDown={onTreeKeyDown}>
         <AnimatePresence initial={false}>
           {rows.map(row => {

@@ -23,8 +23,8 @@ Changes ship continuously from `main`. Every item links to its live preview on [
   - [Dropdown menu](https://ui.teamofsilicons.com/dropdown-menu) hides its key hints on touch screens, which have no keys to press.
   - [Hold to confirm](https://ui.teamofsilicons.com/hold-to-confirm)'s label is read once: the filled copy paints its words from CSS instead of repeating them (axe, WCAG 2.5.3).
   - [Inline edit](https://ui.teamofsilicons.com/inline-edit) keeps room for Save and Cancel, which hung past the field, and its slot fits its contents.
-  - [JSON viewer](https://ui.teamofsilicons.com/json-viewer)'s tree items are named starting with the words they show (WCAG 2.5.3), with spaces between a key, its value and "more"; each viewer has its own LayoutGroup.
-  - [Segmented control](https://ui.teamofsilicons.com/segmented-control) has a stable LayoutGroup id per control, so two controls never animate into each other.
+  - [JSON viewer](https://ui.teamofsilicons.com/json-viewer)'s tree items are named starting with the words they show (WCAG 2.5.3), with spaces between a key, its value and "more"; a closed viewer no longer stays in memory.
+  - [Segmented control](https://ui.teamofsilicons.com/segmented-control) no longer stays in memory once it is gone. Like JSON viewer, it takes its motion id from `useLayoutScope` (`lib/layout-scope.ts`): no two controls on screen share one, whatever their labels, and a closed control's id is used again.
   - [Shortcut recorder](https://ui.teamofsilicons.com/shortcut-recorder) shows one focus indicator (a blue ring sat over its ink edge), and while recording its name says what it has recorded so far.
   - [Tooltip](https://ui.teamofsilicons.com/tooltip) opens on focus only from the keyboard: a tip stayed up after a click on a menu item, phones included.
   - [User menu](https://ui.teamofsilicons.com/user-menu)'s name carries the initials only when they are drawn (no photo); its sheet loses `aria-modal`, which axe refuses on a menu; and its key hints are at full `--text-muted` contrast (3.7:1 before, WCAG 1.4.3).
