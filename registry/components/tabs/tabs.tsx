@@ -1,9 +1,10 @@
 "use client";
 
 import * as TabsPrimitive from "@radix-ui/react-tabs";
-import { createContext, useCallback, useContext, useId, useLayoutEffect, useRef, useState } from "react";
+import { createContext, useCallback, useContext, useLayoutEffect, useRef, useState } from "react";
 import type { ComponentPropsWithoutRef, ReactNode, RefObject } from "react";
 import { ChevronLeft as NavArrowLeft, ChevronRight as NavArrowRight } from "lucide-react";
+import { useLayoutScope } from "@/lib/layout-scope";
 import { AnimatePresence, LayoutGroup, animate, motion, useReducedMotion } from "motion/react";
 import type { AnimationPlaybackControls, Variants } from "motion/react";
 import { motionTokens } from "@/lib/motion-tokens";
@@ -18,7 +19,7 @@ export function Tabs({ value, defaultValue, onValueChange, className, ...props }
   const [internal, setInternal] = useState(defaultValue ?? "");
   const [direction, setDirection] = useState(1);
   const active = value ?? internal;
-  const layoutId = useId();
+  const layoutId = useLayoutScope("tabs");
   const root = useRef<HTMLDivElement>(null);
   const panelHeightRef = useRef<number | null>(null);
   const leavingRectRef = useRef<DOMRect | null>(null);

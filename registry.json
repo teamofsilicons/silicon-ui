@@ -1922,6 +1922,11 @@
           "path": "lib/fluid-hover.tsx",
           "type": "registry:lib",
           "target": "@components/silicon-ui/lib/fluid-hover.tsx"
+        },
+        {
+          "path": "lib/layout-scope.ts",
+          "type": "registry:lib",
+          "target": "@components/silicon-ui/lib/layout-scope.ts"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/tabs",
@@ -4140,6 +4145,11 @@
           "path": "lib/fluid-hover.tsx",
           "type": "registry:lib",
           "target": "@components/silicon-ui/lib/fluid-hover.tsx"
+        },
+        {
+          "path": "lib/layout-scope.ts",
+          "type": "registry:lib",
+          "target": "@components/silicon-ui/lib/layout-scope.ts"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/date-range-picker",
@@ -6483,6 +6493,11 @@
           "path": "registry/blocks/blog-grid/blog-grid.module.css",
           "type": "registry:component",
           "target": "@components/silicon-ui/blocks/blog-grid/blog-grid.module.css"
+        },
+        {
+          "path": "lib/layout-scope.ts",
+          "type": "registry:lib",
+          "target": "@components/silicon-ui/lib/layout-scope.ts"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/blog-grid",
