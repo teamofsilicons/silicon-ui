@@ -6,6 +6,7 @@ import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useRedu
 import type { Transition, Variants } from "motion/react";
 import { CalendarDays, ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { motionTokens } from "@/lib/motion-tokens";
+import { useLayoutScope } from "@/lib/layout-scope";
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover";
 import { useToday } from "@/lib/use-today";
 import styles from "./date-range-picker.module.css";
@@ -566,7 +567,8 @@ export function DateRangePicker({ value, defaultValue = null, onChange, label = 
   const shownText = shown ? format(shown) : "No dates";
   const countText = shown ? `${days} ${days === 1 ? "day" : "days"}` : "";
   const status = !open ? "" : anchor ? `Start ${formatters.label.format(anchor)}. Choose an end date.` : shown ? `${shownText}, ${countText}` : "";
-  const layoutId = reduced ? undefined : `${uid}-value`;
+  const scope = useLayoutScope("date-range");
+  const layoutId = reduced ? undefined : `${scope}-value`;
 
   const cellSize = compact && panelWidth ? Math.max(32, Math.min(42, Math.floor((panelWidth - 24) / 7))) : WIDE_CELL;
 

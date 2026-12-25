@@ -3,6 +3,7 @@
 
 import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import type { MouseEvent, ReactNode } from "react";
+import { useLayoutScope } from "@/lib/layout-scope";
 import { AnimatePresence, LayoutGroup, animate, motion, useMotionValue, useReducedMotion } from "motion/react";
 import { ArrowLeft, ChevronLeft, ChevronRight } from "lucide-react";
 import { motionTokens } from "@/lib/motion-tokens";
@@ -111,6 +112,7 @@ export function BlogGrid({
 }: BlogGridProps) {
   const reduced = useReducedMotion();
   const uid = useId();
+  const scope = useLayoutScope("blog-grid");
   const rootRef = useRef<HTMLElement>(null);
   const [category, setCategoryState] = useControllable(categoryProp, defaultCategory, onCategoryChange);
   const [page, setPageState] = useControllable(pageProp, defaultPage, onPageChange);
@@ -167,7 +169,7 @@ export function BlogGrid({
   const renderCard = (post: BlogPost, isFeatured = false) => {
     const href = getHref?.(post);
     const inner = <>
-      {post.image && <motion.div layoutId={reduced ? undefined : `${uid}-image-${post.id}`} transition={morph} className={styles.imageFrame}>
+      {post.image && <motion.div layoutId={reduced ? undefined : `${scope}-image-${post.id}`} transition={morph} className={styles.imageFrame}>
         <img className={styles.image} src={post.image.src} alt={post.image.alt} loading={isFeatured ? "eager" : "lazy"} />
       </motion.div>}
       <div className={styles.cardBody}>
@@ -189,7 +191,7 @@ export function BlogGrid({
   const pageKey = `${category}-${safePage}`;
 
   return <section ref={rootRef} className={[styles.root, className].filter(Boolean).join(" ")} aria-label={title}>
-    <LayoutGroup id={uid}>
+    <LayoutGroup id={scope}>
       <div className={styles.inner}>
         <AnimatePresence mode="popLayout" initial={false}>
           {reading ? <motion.article key="reader" className={styles.reader} exit={{ opacity: 0, transition: { duration: motionTokens.duration.exit, ease: standard } }} aria-labelledby={`${uid}-reader-title`}>
@@ -199,7 +201,7 @@ export function BlogGrid({
               <h2 id={`${uid}-reader-title`} className={styles.readerTitle}>{reading.title}</h2>
               <Byline post={reading} />
             </motion.header>
-            {reading.image && <motion.div layoutId={reduced ? undefined : `${uid}-image-${reading.id}`} transition={morph} className={styles.readerImage} {...(reduced ? enterFade(true) : {})}>
+            {reading.image && <motion.div layoutId={reduced ? undefined : `${scope}-image-${reading.id}`} transition={morph} className={styles.readerImage} {...(reduced ? enterFade(true) : {})}>
               <img className={styles.image} src={reading.image.src} alt={reading.image.alt} />
             </motion.div>}
             <motion.div className={styles.readerBody} initial={{ opacity: 0, y: reduced ? 0 : 12 }} animate={{ opacity: 1, y: 0 }} transition={{ ...smooth, delay: reduced ? 0 : .12 }}>
@@ -214,7 +216,7 @@ export function BlogGrid({
 
             <motion.div className={styles.filters} role="group" aria-label="Filter by category" {...enterFade(back)}>
               {tabs.map(tab => <button key={tab} type="button" className={styles.filter} aria-pressed={tab === category} onClick={() => setCategory(tab)}>
-                {tab === category && <motion.span layoutId={`${uid}-filter`} className={styles.filterHighlight} transition={reduced ? { duration: 0 } : morph} />}
+                {tab === category && <motion.span layoutId={`${scope}-filter`} className={styles.filterHighlight} transition={reduced ? { duration: 0 } : morph} />}
                 <span>{tab}</span>
               </button>)}
             </motion.div>
@@ -240,7 +242,7 @@ export function BlogGrid({
               <button type="button" className={styles.pageStep} onClick={() => setPage(safePage - 1)} disabled={safePage === 1} aria-label="Previous page"><ChevronLeft size={16} aria-hidden="true" /><span>Previous</span></button>
               <div className={styles.pageNumbers}>
                 {Array.from({ length: pageCount }, (_, index) => index + 1).map(number => <button key={number} type="button" className={styles.pageNumber} aria-current={number === safePage ? "page" : undefined} aria-label={`Page ${number}`} onClick={() => setPage(number)}>
-                  {number === safePage && <motion.span layoutId={`${uid}-page`} className={styles.pageHighlight} transition={reduced ? { duration: 0 } : morph} />}
+                  {number === safePage && <motion.span layoutId={`${scope}-page`} className={styles.pageHighlight} transition={reduced ? { duration: 0 } : morph} />}
                   <span>{number}</span>
                 </button>)}
               </div>
