@@ -1,5 +1,5 @@
 .root { display: flex; width: 100%; flex-direction: column; align-items: center; padding: clamp(var(--space-block), 8vw, var(--space-page)) var(--space-comfort); text-align: center; }
-.icon { position: relative; display: grid; width: var(--space-page); height: var(--space-page); place-items: center; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface-muted); color: var(--text-secondary); animation: empty-state-icon var(--duration-considered) var(--ease-enter) both; }
+.icon { position: relative; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid var(--border); border-radius: var(--radius-container); background: var(--surface-muted); color: var(--text-secondary); animation: empty-state-icon var(--duration-considered) var(--ease-enter) both; }
 .glyph { display: grid; place-items: center; }
 .frame { width: 100%; max-width: 100%; }
 .copy { display: flow-root; }

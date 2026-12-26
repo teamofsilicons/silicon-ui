@@ -890,11 +890,13 @@
         "data"
       ],
       "dependencies": [
+        "@radix-ui/react-tooltip",
         "motion"
       ],
       "registryDependencies": [
         "https://ui.teamofsilicons.com/r/silicon-motion-tokens.json",
-        "https://ui.teamofsilicons.com/r/avatar.json"
+        "https://ui.teamofsilicons.com/r/avatar.json",
+        "https://ui.teamofsilicons.com/r/tooltip.json"
       ],
       "files": [
         {
@@ -921,6 +923,16 @@
           "path": "lib/silicon-provider.tsx",
           "type": "registry:lib",
           "target": "@components/silicon-ui/lib/silicon-provider.tsx"
+        },
+        {
+          "path": "registry/components/tooltip/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/tooltip/tooltip.tsx"
+        },
+        {
+          "path": "registry/components/tooltip/tooltip.module.css",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/tooltip/tooltip.module.css"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/avatar-group",
@@ -5733,6 +5745,7 @@
       "dependencies": [
         "@radix-ui/react-dropdown-menu",
         "@radix-ui/react-tabs",
+        "@radix-ui/react-tooltip",
         "lucide-react",
         "motion"
       ],
@@ -5820,6 +5833,16 @@
           "path": "registry/components/animated-counter/animated-counter.module.css",
           "type": "registry:component",
           "target": "@components/silicon-ui/animated-counter/animated-counter.module.css"
+        },
+        {
+          "path": "registry/components/tooltip/tooltip.tsx",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/tooltip/tooltip.tsx"
+        },
+        {
+          "path": "registry/components/tooltip/tooltip.module.css",
+          "type": "registry:component",
+          "target": "@components/silicon-ui/tooltip/tooltip.module.css"
         }
       ],
       "docs": "Docs and live preview: https://ui.teamofsilicons.com/page-header",
