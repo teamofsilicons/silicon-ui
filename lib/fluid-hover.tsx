@@ -3,9 +3,10 @@
 /**
  * Fluid hover: in a set of items (a menu, a list, tabs, a grid), the item nearest the pointer is lit, even while the
  * pointer is in a gap, the padding or past the last item, and one highlight springs between items. A click in a gap goes
- * to the lit item, so what is lit is what a click hits. A new pointer entry fades the highlight in where it lands instead
- * of sliding it over from the last item. The keyboard moves it without travel, and reduced motion keeps the fade but
- * drops the travel.
+ * to the lit item, so what is lit is what a click hits. A heading or a dividing line between items is not a gap: nothing
+ * is lit over it, and a click there does nothing. A new pointer entry fades the highlight in where it lands instead of
+ * sliding it over from the last item. The keyboard moves it without travel, and reduced motion keeps the fade but drops
+ * the travel.
  *
  *   const list = useRef<HTMLUListElement>(null);
  *   const hover = useFluidHover(list, { items: "[data-item]" });
@@ -57,6 +58,28 @@ const defaultDisabled = (item: HTMLElement) =>
 
 /** Controls that sit between items keep their own clicks. */
 const CONTROL = "input, textarea, select, button, a, summary, [contenteditable], [role='textbox'], [role='searchbox'], [role='button']";
+
+/**
+ * Whether the pointer is on something that is neither an item nor a wrapper of items: a heading, a dividing line, a note.
+ * Its margins count too, since a line is only a pixel high. A click there must not start the item next to it. What sits
+ * beside an item in the same row (a count, a button) belongs to that row.
+ */
+function isApart(event: MouseEvent<HTMLElement>, selector: string, axis: "x" | "y" | "xy") {
+  const root = event.currentTarget, target = event.target as Element, { clientX: x, clientY: y } = event;
+  if (target.closest(selector)) return false;
+  if (axis !== "xy" && [...root.querySelectorAll(selector)].some(item => {
+    const r = item.getBoundingClientRect();
+    return !!(r.width || r.height) && (axis === "y" ? y >= r.top && y <= r.bottom : x >= r.left && x <= r.right);
+  })) return false;
+  if (target !== root && !target.querySelector(selector)) return true;
+  return [...target.children].some(child => {
+    if (child.matches(selector) || child.querySelector(selector)) return false;
+    const style = getComputedStyle(child);
+    if (style.position === "absolute" || style.position === "fixed") return false;
+    const r = child.getBoundingClientRect(), margin = (side: string) => Math.max(0, parseFloat(style.getPropertyValue(`margin-${side}`)) || 0);
+    return !!(r.width || r.height) && x >= r.left - margin("left") && x <= r.right + margin("right") && y >= r.top - margin("top") && y <= r.bottom + margin("bottom");
+  });
+}
 
 /** The item's box relative to the container, summing offsets through positioned ancestors in between. */
 export function rectOf(item: HTMLElement, container: HTMLElement): FluidRect {
@@ -142,8 +165,10 @@ export function useFluidHover<T extends HTMLElement>(container: RefObject<T | nu
       if (!isOwn(event)) return;
       pointer.current = true;
       const { clientX, clientY } = event;
+      const apart = gapClick && isApart(event, selector, axis);
       cancelAnimationFrame(frame.current);
       frame.current = requestAnimationFrame(() => {
+        if (apart) return light(null, false);
         const over = disabled === "clear" ? document.elementFromPoint(clientX, clientY)?.closest<HTMLElement>(selector) : null;
         light(over && isItemDisabled(over) ? null : pickNearest(enabledItems(), clientX, clientY, axis), true);
       });
@@ -161,7 +186,7 @@ export function useFluidHover<T extends HTMLElement>(container: RefObject<T | nu
     onClick: (event: MouseEvent<T>) => {
       if (!gapClick || !isOwn(event)) return;
       const target = event.target as Element;
-      if (!target.isConnected || target.closest(selector) || target.closest(CONTROL)) return;
+      if (!target.isConnected || target.closest(selector) || target.closest(CONTROL) || isApart(event, selector, axis)) return;
       const { item } = current.current;
       if (item?.isConnected && !isItemDisabled(item)) forwardClick(item, event);
     },
@@ -181,12 +206,12 @@ export interface NearestItemOptions extends Omit<FluidHoverOptions, "followFocus
 /**
  * Fluid hover's picking without its highlight, for a list that already keeps its own active item and highlight (a listbox
  * with aria-activedescendant, a roving list): the mouse picks the nearest enabled item, gaps and padding included, and a
- * click in a gap goes to that item. Spread the result on the container.
+ * click in a gap goes to that item. Headings and dividing lines pick nothing. Spread the result on the container.
  */
 // A hook only so callbacks that touch refs can be passed during render; it keeps no state.
 export function useNearestItem<T extends HTMLElement>({ items: selector, axis = "y", isItemDisabled = defaultDisabled, gapClick = true, onPick }: NearestItemOptions) {
   const nearest = (event: MouseEvent<T>) => {
-    if (!isOwn(event)) return null;
+    if (!isOwn(event) || isApart(event, selector, axis)) return null;
     const items = [...event.currentTarget.querySelectorAll<HTMLElement>(selector)].filter(item => !isItemDisabled(item));
     return pickNearest(items, event.clientX, event.clientY, axis);
   };

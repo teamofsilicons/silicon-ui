@@ -83,7 +83,7 @@ export function CommandPalette({ items, placeholder = "Search commands", onSelec
     return () => observer.disconnect();
   }, []);
 
-  // Fluid hover: the mouse makes the nearest result active, group headings and padding included, and a click there runs it.
+  // Fluid hover: the mouse makes the nearest result active, padding included, and a click there runs it. Group headings do nothing.
   const nearest = useNearestItem<HTMLDivElement>({ items: '[role="option"]', onPick: item => {
     const index = Number(item.dataset.index);
     if (index !== safeActiveIndex) { pointer.current = true; setActiveIndex(index); }

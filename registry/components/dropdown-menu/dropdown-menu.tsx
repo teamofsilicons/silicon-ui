@@ -26,8 +26,8 @@
  *
  * Every part shares one look: the same surface, the gliding highlight, the entrance that grows from the trigger.
  */
-import { Fragment, cloneElement, forwardRef, isValidElement, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
-import type { ComponentPropsWithoutRef, ReactNode, Ref } from "react";
+import { Fragment, cloneElement, forwardRef, isValidElement, useEffect, useImperativeHandle, useLayoutEffect, useRef, useState } from "react";
+import type { ComponentPropsWithoutRef, ReactNode, Ref, RefObject } from "react";
 import * as DropdownPrimitive from "@radix-ui/react-dropdown-menu";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { Check, ChevronDown, ChevronRight } from "lucide-react";
@@ -189,13 +189,29 @@ export const DropdownMenuSubTrigger = forwardRef<HTMLDivElement, DropdownMenuSub
   );
 });
 
-/** The submenu's own menu, opening beside its trigger. */
-export const DropdownMenuSubContent = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof DropdownPrimitive.SubContent>>(function DropdownMenuSubContent({ className, children, sideOffset = 6, collisionPadding = 12, ...props }, ref) {
+/** On a phone there is seldom room for a whole submenu beside its parent, so the CSS moves it over the parent. It must not
+ *  cover the item that opened it, where a second tap would pick something else: this puts it below that item, or above it
+ *  at the bottom of the screen. Runs as the submenu opens. */
+function PhonePlace({ surface, onPlace }: { surface: RefObject<HTMLDivElement | null>; onPlace: (offset: number) => void }) {
+  // Not a layout effect: those of a child run before the menu's own ref is set.
+  useEffect(() => {
+    const menu = surface.current, item = document.getElementById(menu?.getAttribute("aria-labelledby") ?? "");
+    if (!menu || !item || !window.matchMedia("(max-width: 639px)").matches) return onPlace(0);
+    const box = item.getBoundingClientRect(), height = menu.offsetHeight;
+    onPlace(box.bottom + height > window.innerHeight - 12 && box.top - height > 12 ? -height : box.height);
+  }, [onPlace, surface]);
+  return null;
+}
+
+/** The submenu's own menu, opening beside its trigger, or over the parent menu where a phone has no room for it. */
+export const DropdownMenuSubContent = forwardRef<HTMLDivElement, ComponentPropsWithoutRef<typeof DropdownPrimitive.SubContent>>(function DropdownMenuSubContent({ className, children, sideOffset = 6, alignOffset, collisionPadding = 12, ...props }, ref) {
+  const [place, setPlace] = useState(0);
   const { highlight, contentProps } = useMenuHighlight(ITEMS);
   const surface = useSurfaceRef(ref);
   return (
     <DropdownPrimitive.Portal>
-      <DropdownPrimitive.SubContent {...props} {...contentProps} ref={surface} sideOffset={sideOffset} collisionPadding={collisionPadding} loop className={cx(styles.menu, className)}>
+      <DropdownPrimitive.SubContent {...props} {...contentProps} ref={surface} sideOffset={sideOffset} alignOffset={alignOffset ?? place} collisionPadding={collisionPadding} loop className={cx(styles.menu, styles.submenu, className)}>
+        <PhonePlace surface={surface} onPlace={setPlace} />
         <MenuHighlight state={highlight} className={styles.highlight} />
         {children}
       </DropdownPrimitive.SubContent>

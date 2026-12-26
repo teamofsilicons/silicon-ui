@@ -16,6 +16,10 @@
 .menu[data-side="top"] { --menu-y: 5px; }
 .menu[data-side="left"] { --menu-x: 5px; --menu-y: 0px; }
 .menu[data-side="right"] { --menu-x: -5px; --menu-y: 0px; }
+/* A submenu keeps its own width. Where the room beside its parent is smaller, it moves back over the parent by the rest. */
+.submenu { --room: calc(100vw - 24px - 2 * var(--space-tight) - 2px); min-width: min(12rem, var(--room)); max-width: var(--room); }
+.submenu[data-side="right"] { translate: min(0px, calc(var(--radix-dropdown-menu-content-available-width) - 100%)); }
+.submenu[data-side="left"] { translate: max(0px, calc(100% - var(--radix-dropdown-menu-content-available-width))); }
 @starting-style {
   .menu[data-state="open"] { opacity: 0; transform: translate(var(--menu-x), var(--menu-y)) scale(.97); }
   .menu[data-state="open"] .item { opacity: 0; transform: translate(calc(var(--menu-x) * .4), calc(var(--menu-y) * .4)); }

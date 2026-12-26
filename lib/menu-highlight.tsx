@@ -16,6 +16,7 @@ const ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradi
 /**
  * Fluid hover for a Radix menu or listbox (lib/fluid-hover): the item nearest the pointer is lit, gaps and padding
  * included, a click in a gap picks the lit item, and the keyboard moves the highlight with Radix's focus, without travel.
+ * Headings and dividing lines light nothing, and a click on them does nothing.
  * Spread `contentProps` on the content, call `reset` when it opens, and render `<MenuHighlight state={highlight} … />`
  * as its first child. Items mark a destructive tone with `data-tone="danger"`.
  */
