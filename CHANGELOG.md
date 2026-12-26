@@ -2,6 +2,13 @@
 
 Changes ship continuously from `main`. Every item links to its live preview on [ui.teamofsilicons.com](https://ui.teamofsilicons.com).
 
+## 2026-12-26, 0.10.1
+
+### Fixed
+
+- **[Button](https://ui.teamofsilicons.com/button) and [Button link](https://ui.teamofsilicons.com/button-link) keep a label's words together.** A label written as `Connect {name}` or `Show ({count})` showed an 8px gap at each join: 0.10.0 put every piece of text in its own element, and the button's gap for icons went between them. Neighbouring text now shares one element, as it did up to 0.9.0; an icon beside the words keeps its gap. `npm test` checks it on the built package, and GitHub now runs it.
+- A patch release on npm (**0.10.1**); nothing else changed. Apps on `^0.10.0` get it with their next install.
+
 ## 2026-12-26, 0.10.0
 
 ### Added

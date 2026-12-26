@@ -31,6 +31,7 @@
     "storybook": "npm run build:stories && storybook dev -p 6006",
     "build-storybook": "npm run build:stories && storybook build -o dist/storybook",
     "check:tokens": "node packaging/check.mjs",
+    "test": "npm run build:package && node --test tests/*.test.mjs",
     "build:inventory": "node scripts/build-inventory.mjs",
     "check:component": "node scripts/check-component.mjs",
     "check:experimental": "node scripts/check-experimental.mjs",
