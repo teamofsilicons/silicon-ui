@@ -33,13 +33,16 @@ type TokenKind = "comment" | "string" | "number" | "keyword" | "type" | "functio
 const keywordPattern = /^(?:abstract|as|async|await|break|case|catch|class|const|continue|default|delete|do|else|enum|export|extends|finally|for|from|function|get|if|implements|import|in|instanceof|interface|let|new|of|private|protected|public|readonly|return|set|static|switch|throw|try|type|typeof|var|void|while|with|yield|SELECT|FROM|WHERE|INSERT|UPDATE|DELETE)$/;
 const literalPattern = /^(?:true|false|null|undefined|NaN|Infinity)$/;
 const typePattern = /^(?:Array|Boolean|Date|Error|Map|Number|Promise|Record|Set|String|ReactNode|HTMLElement|HTMLButtonElement|Event|unknown|never|void|any|boolean|number|string|object)$/;
-const tokenPattern = /\/\*[\s\S]*?\*\/|\/\/[^\n]*|<!--[\s\S]*?-->|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$-]*\b|[{}[\]();,.<>:=+*/!?|&-]/g;
+/** A web address comes first and stays one piece, or everything after its `//` would read as a comment. */
+const addressPattern = /^[a-z][a-z\d+.-]*:\/\//;
+const tokenPattern = /\b[a-z][a-z\d+.-]*:\/\/[^\s"'`<>()]+|\/\*[\s\S]*?\*\/|\/\/[^\n]*|<!--[\s\S]*?-->|`(?:\\.|[^`\\])*`|"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|\b\d+(?:\.\d+)?\b|\b[A-Za-z_$][\w$-]*\b|[{}[\]();,.<>:=+*/!?|&-]/g;
 
 function normaliseLanguage(language: string) {
   return language.toLowerCase().replace(/^\./, "");
 }
 
 function tokenKind(value: string, source: string, index: number, language: string): TokenKind | undefined {
+  if (addressPattern.test(value)) return undefined;
   if (value.startsWith("//") || value.startsWith("/*") || value.startsWith("<!--")) return "comment";
   if (value.startsWith("\"") || value.startsWith("'") || value.startsWith("`")) {
     return language === "json" && /^\s*:/.test(source.slice(index + value.length)) ? "property" : "string";

@@ -1,5 +1,24 @@
 [
   {
+    "name": "account-menu",
+    "title": "Account menu",
+    "kind": "component",
+    "category": "Actions",
+    "status": "experimental",
+    "experimentalParts": [],
+    "description": "A sidebar's account row and its menu on the browser's own popover: works before script runs and in server-rendered pages.",
+    "variants": {
+      "presentation": [
+        "menu",
+        "list"
+      ]
+    },
+    "composes": [],
+    "import": "@teamofsilicons/silicon-ui/account-menu",
+    "docs": "https://ui.teamofsilicons.com/account-menu",
+    "storybook": "components-actions-account-menu--default"
+  },
+  {
     "name": "action-button",
     "title": "Action button",
     "kind": "component",
@@ -23,7 +42,10 @@
     "status": "stable",
     "experimentalParts": [
       "Button size=\"xs\"",
-      "Button variant=\"soft\""
+      "Button variant=\"soft\"",
+      "Button variant=\"link\"",
+      "Button muted",
+      "Button shape=\"pill\""
     ],
     "description": "A clear, responsive action with quiet secondary states.",
     "variants": {
@@ -32,13 +54,18 @@
         "secondary",
         "ghost",
         "danger",
-        "soft"
+        "soft",
+        "link"
       ],
       "size": [
         "xs",
         "sm",
         "md",
         "lg"
+      ],
+      "shape": [
+        "soft",
+        "pill"
       ]
     },
     "composes": [],
@@ -80,7 +107,8 @@
     "category": "Actions",
     "status": "stable",
     "experimentalParts": [
-      "ButtonLink variant=\"soft\""
+      "ButtonLink variant=\"soft\"",
+      "ButtonLink variant=\"link\""
     ],
     "description": "A link that looks exactly like a button, for actions that go somewhere.",
     "variants": {},
@@ -149,12 +177,25 @@
     "kind": "component",
     "category": "Actions",
     "status": "stable",
-    "experimentalParts": [],
+    "experimentalParts": [
+      "CopyButton shape=\"pill\"",
+      "CopyButton variant=\"soft\"",
+      "CopyButton size=\"xs\""
+    ],
     "description": "Copy a value with immediate confirmation.",
     "variants": {
       "variant": [
         "outline",
-        "plain"
+        "plain",
+        "soft"
+      ],
+      "size": [
+        "xs",
+        "sm"
+      ],
+      "shape": [
+        "soft",
+        "pill"
       ]
     },
     "composes": [],
@@ -425,7 +466,18 @@
     "kind": "component",
     "category": "Actions",
     "status": "stable",
-    "experimentalParts": [],
+    "experimentalParts": [
+      "UserMenu triggerSize",
+      "UserMenu fullWidth",
+      "UserMenu accounts",
+      "UserMenu currentAccountId",
+      "UserMenu onSwitch",
+      "UserMenu onAddAccount",
+      "UserMenu onManageAccounts",
+      "UserMenu accountLabels",
+      "UserMenu side",
+      "UserMenu presentation"
+    ],
     "description": "Your account, settings, theme, and sign out behind the avatar. Opens as a bottom sheet on phones.",
     "variants": {
       "status": [
@@ -452,6 +504,18 @@
         "start",
         "center",
         "end"
+      ],
+      "triggerSize": [
+        "sm",
+        "md"
+      ],
+      "side": [
+        "auto",
+        "top"
+      ],
+      "presentation": [
+        "menu",
+        "list"
       ]
     },
     "composes": [],
@@ -594,7 +658,8 @@
       ]
     },
     "composes": [
-      "avatar"
+      "avatar",
+      "tooltip"
     ],
     "import": "@teamofsilicons/silicon-ui/avatar-group",
     "docs": "https://ui.teamofsilicons.com/avatar-group",
@@ -614,7 +679,14 @@
         "success",
         "info",
         "warning",
-        "danger"
+        "danger",
+        "blue",
+        "violet",
+        "green",
+        "amber",
+        "orange",
+        "coral",
+        "rose"
       ],
       "size": [
         "sm",
@@ -711,14 +783,36 @@
     "storybook": "components-data-chat-thread--default"
   },
   {
+    "name": "chip",
+    "title": "Chip",
+    "kind": "component",
+    "category": "Data",
+    "status": "experimental",
+    "experimentalParts": [],
+    "description": "A small tinted label with an icon, in eight tones and four sizes: a status, a type, an app, or a filter you press.",
+    "variants": {},
+    "composes": [],
+    "import": "@teamofsilicons/silicon-ui/chip",
+    "docs": "https://ui.teamofsilicons.com/chip",
+    "storybook": "components-data-chip--default"
+  },
+  {
     "name": "code-block",
     "title": "Code block",
     "kind": "component",
     "category": "Data",
     "status": "stable",
-    "experimentalParts": [],
+    "experimentalParts": [
+      "CodeBlock header=\"path\"",
+      "CodeBlock fade"
+    ],
     "description": "Present code with legible hierarchy and copy access.",
-    "variants": {},
+    "variants": {
+      "header": [
+        "full",
+        "path"
+      ]
+    },
     "composes": [],
     "import": "@teamofsilicons/silicon-ui/code-block",
     "docs": "https://ui.teamofsilicons.com/code-block",
@@ -778,14 +872,17 @@
     "category": "Data",
     "status": "stable",
     "experimentalParts": [],
-    "description": "Keep collection filters close and easy to reset.",
+    "description": "Every field of a collection as a chip that opens its values, with Clear at the end.",
     "variants": {
       "align": [
         "start",
         "end"
       ]
     },
-    "composes": [],
+    "composes": [
+      "button",
+      "chip"
+    ],
     "import": "@teamofsilicons/silicon-ui/filter-toolbar",
     "docs": "https://ui.teamofsilicons.com/filter-toolbar",
     "storybook": "components-data-filter-toolbar--default"
@@ -862,6 +959,20 @@
     "import": "@teamofsilicons/silicon-ui/line-chart",
     "docs": "https://ui.teamofsilicons.com/line-chart",
     "storybook": "components-data-line-chart--default"
+  },
+  {
+    "name": "list-row",
+    "title": "List row",
+    "kind": "component",
+    "category": "Data",
+    "status": "experimental",
+    "experimentalParts": [],
+    "description": "A two-line row you pick one of, as in a mail inbox: chips and an age, then the message, with selected and unread states.",
+    "variants": {},
+    "composes": [],
+    "import": "@teamofsilicons/silicon-ui/list-row",
+    "docs": "https://ui.teamofsilicons.com/list-row",
+    "storybook": "components-data-list-row--default"
   },
   {
     "name": "metric-card",
@@ -1050,6 +1161,20 @@
     "storybook": "components-disclosure-accordion--default"
   },
   {
+    "name": "app-shell",
+    "title": "App shell",
+    "kind": "component",
+    "category": "Disclosure",
+    "status": "experimental",
+    "experimentalParts": [],
+    "description": "An app's frame: a full-height sidebar you can resize in steps beside a page box that scrolls on its own, a ⌘K command palette, and a menu sheet on phones.",
+    "variants": {},
+    "composes": [],
+    "import": "@teamofsilicons/silicon-ui/app-shell",
+    "docs": "https://ui.teamofsilicons.com/app-shell",
+    "storybook": "components-disclosure-app-shell--default"
+  },
+  {
     "name": "bottom-sheet",
     "title": "Bottom sheet",
     "kind": "component",
@@ -1070,7 +1195,8 @@
     "category": "Disclosure",
     "status": "stable",
     "experimentalParts": [
-      "Breadcrumb maxItems"
+      "Breadcrumb maxItems",
+      "Breadcrumb includesCurrent"
     ],
     "description": "Show where a page sits in a hierarchy.",
     "variants": {},
@@ -1087,9 +1213,17 @@
     "kind": "component",
     "category": "Disclosure",
     "status": "stable",
-    "experimentalParts": [],
+    "experimentalParts": [
+      "DialogContent hideHeader",
+      "DialogContent placement"
+    ],
     "description": "A focused surface for decisions that need attention.",
-    "variants": {},
+    "variants": {
+      "placement": [
+        "center",
+        "top"
+      ]
+    },
     "composes": [],
     "import": "@teamofsilicons/silicon-ui/dialog",
     "docs": "https://ui.teamofsilicons.com/dialog",
@@ -1169,6 +1303,20 @@
     "import": "@teamofsilicons/silicon-ui/nav-list",
     "docs": "https://ui.teamofsilicons.com/nav-list",
     "storybook": "components-disclosure-nav-list--default"
+  },
+  {
+    "name": "page-bar",
+    "title": "Page bar",
+    "kind": "component",
+    "category": "Disclosure",
+    "status": "experimental",
+    "experimentalParts": [],
+    "description": "The bar at the top of a page: a link to its parent, the title and the page's actions, pinned as it scrolls.",
+    "variants": {},
+    "composes": [],
+    "import": "@teamofsilicons/silicon-ui/page-bar",
+    "docs": "https://ui.teamofsilicons.com/page-bar",
+    "storybook": "components-disclosure-page-bar--default"
   },
   {
     "name": "popover",
@@ -1624,7 +1772,10 @@
     "kind": "component",
     "category": "Inputs",
     "status": "stable",
-    "experimentalParts": [],
+    "experimentalParts": [
+      "Input prefix",
+      "Input suffix"
+    ],
     "description": "A single line field with clear labels and useful states.",
     "variants": {},
     "composes": [],
@@ -1814,7 +1965,9 @@
     "kind": "component",
     "category": "Inputs",
     "status": "stable",
-    "experimentalParts": [],
+    "experimentalParts": [
+      "SearchField hideLabel"
+    ],
     "description": "A recognizable search entry point with clear affordances.",
     "variants": {},
     "composes": [],

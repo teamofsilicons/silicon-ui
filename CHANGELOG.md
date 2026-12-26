@@ -8,7 +8,10 @@ Changes ship continuously from `main`. Every item links to its live preview on [
 
 - **[Button](https://ui.teamofsilicons.com/button) and [Button link](https://ui.teamofsilicons.com/button-link) keep a label's words together.** A label written as `Connect {name}` or `Show ({count})` showed an 8px gap at each join: 0.10.0 put every piece of text in its own element, and the button's gap for icons went between them. Neighbouring text now shares one element, as it did up to 0.9.0; an icon beside the words keeps its gap. `npm test` checks it on the built package, and GitHub now runs it.
 - **The npm package accepts `motion` 14 as well as 13.** It asked for 13 only, so an app on 14 loaded both, and its own "reduce motion" setting did not reach our components. `motion` 14 removed internal functions only; no component changed for it.
-- A patch release on npm (**0.10.1**); nothing else changed. Apps on `^0.10.0` get it with their next install.
+- **[Code block](https://ui.teamofsilicons.com/code-block) no longer colours web addresses as comments (raised by Ting).** In `curl https://example.com/install.sh`, everything after `https:` looked like a comment. An address is now one piece in the plain text colour, and a comment after it still reads as one.
+- **[Avatar group](https://ui.teamofsilicons.com/avatar-group) shows its names in a [Tooltip](https://ui.teamofsilicons.com/tooltip) (from Calc).** The name used to sit inside the stack, so the window's edge or a bar above it cut it off. It now stays inside the window, and the Tab key reaches each person's name too, except where the stack sits inside a link or button.
+- **[Empty state](https://ui.teamofsilicons.com/empty-state)'s icon has its room back (raised by Mode).** Its box is 48px again. It read `--space-page`, which became 32px with the compact sizes of 0.7.0, so the 24px icon nearly filled it.
+- A patch release on npm (**0.10.1**). Apps on `^0.10.0` get it with their next install.
 
 ## 2026-12-26, 0.10.0
 
