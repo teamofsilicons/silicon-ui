@@ -3,7 +3,7 @@
 /* Baseline alignment keeps the smaller mono language label on the file name's baseline; the icon centres on its own. */
 .file { display: flex; min-width: 0; align-items: baseline; gap: var(--space-related); color: var(--text-secondary); font-family: var(--font-body); font-size: var(--text-sm); font-weight: var(--weight-medium); letter-spacing: var(--tracking-body); line-height: var(--leading-body); }
 .file > svg { flex: none; align-self: center; color: var(--text-muted); }
-.filename { position: relative; min-width: 0; overflow: hidden; color: var(--foreground); }
+.filename { position: relative; min-width: 0; overflow-x: clip; color: var(--foreground); }
 /* Changing text stacks old and new words in one cell; reserve spans hold the widest label so the cell never snaps. */
 .swap { display: inline-grid; min-width: 0; white-space: nowrap; }
 .swap > span, .swapStack > span { grid-area: 1 / 1; min-width: 0; }
