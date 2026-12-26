@@ -18,7 +18,7 @@ export type ButtonShape = "soft" | "pill";
 export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, "onDrag" | "onDragEnd" | "onDragStart" | "onAnimationStart"> {
   /** The look: `primary` (default) for the main action, `secondary` bordered, `ghost` quiet, `danger` destructive, `soft` filled for bars, `link` underlined text. */
   variant?: ButtonVariant;
-  /** Height: `xs` 24px, `sm` 36px, `md` 44px (default), `lg` 50px. */
+  /** Height: `xs` 24px, `sm` 32px, `md` 36px (default), `lg` 40px. With `data-density="comfortable"`: 24, 36, 44 and 50px. */
   size?: ButtonSize;
   /** Shows a spinner in place of the label and sets aria-busy, keeping the button's width. */
   loading?: boolean;

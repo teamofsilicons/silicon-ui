@@ -318,8 +318,8 @@ export function UserMenu({ user, status: statusProp, defaultStatus = "available"
     setHighlight(current => ({ top: stop.offsetTop, height: stop.offsetHeight, tone: stop.dataset.tone, glide: current !== null }));
   }
 
-  // Fluid hover: the mouse focuses the nearest row, separators and padding included, so the highlight (which follows focus)
-  // lights it and the keyboard carries on from there. A click in a gap picks that row.
+  // Fluid hover: the mouse focuses the nearest row, padding included, so the highlight (which follows focus)
+  // lights it and the keyboard carries on from there. A click in a gap picks that row; separators do nothing.
   const nearest = useNearestItem<HTMLDivElement>({ items: '[data-stop="item"]', onPick: item => { if (document.activeElement !== item) item.focus({ preventScroll: true }); } });
   // The inline switches are not rows, so the pointer over them releases the highlight instead of dragging it along.
   function onListPointerMove(event: PointerEvent<HTMLDivElement>) {
