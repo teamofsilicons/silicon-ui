@@ -1,6 +1,6 @@
 "use client";
 
-import { Children, Fragment, forwardRef, isValidElement, useCallback, useEffect, useLayoutEffect, useRef } from "react";
+import { Children, Fragment, createElement, forwardRef, isValidElement, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useReducedMotion } from "motion/react";
 import type { TargetAndTransition, Variants } from "motion/react";
@@ -92,13 +92,24 @@ function useMorphWidth(content: RefObject<HTMLElement | null>, key: string, redu
   return width;
 }
 
-/** Words in their own element, trimmed to the capitals (see .text), so the button centres them; icons stay as they are. */
-const trimWords = (children: ReactNode): ReactNode => Children.map(children, child => {
-  if (typeof child === "string" || typeof child === "number") return String(child).trim() ? <span className={styles.text}>{child}</span> : null;
-  // A fragment's words are the button's words too.
-  if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) return trimWords(child.props.children);
-  return child;
-});
+/** Words in their own element, trimmed to the capitals (see .text), so the button centres them; icons stay as they are.
+ *  Neighbouring text shares one element: `Connect {name}` arrives as two strings, and the button's gap would part them. */
+function trimWords(children: ReactNode): ReactNode {
+  const parts: ReactNode[] = [];
+  let words = "";
+  const flush = () => { if (words.trim()) parts.push(<span className={styles.text}>{words}</span>); words = ""; };
+  const add = (nodes: ReactNode) => Children.forEach(nodes, child => {
+    if (child == null || typeof child === "boolean") return;
+    if (typeof child === "string" || typeof child === "number" || typeof child === "bigint") { words += child; return; }
+    // A fragment's words are the button's words too.
+    if (isValidElement<{ children?: ReactNode }>(child) && child.type === Fragment) { add(child.props.children); return; }
+    flush();
+    parts.push(child);
+  });
+  add(children);
+  flush();
+  return createElement(Fragment, null, ...parts);
+}
 
 function LabelPhase({ children, icon, reduced, ref }: { children: ReactNode; icon: boolean; reduced: boolean; ref?: Ref<HTMLSpanElement> }) {
   const present = useIsPresent();

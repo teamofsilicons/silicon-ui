@@ -26,6 +26,7 @@ the registry build and the registry check share it.
 | `npm run check:registry` | `check-registry.mjs` | `public/r/` does not match the source, a listed file is missing, or two items export the same name | yes |
 | `npm run check:tokens` | `packaging/check.mjs` | a CSS file uses a raw value where a token exists | yes |
 | `npm run check:experimental` | `check-experimental.mjs` | an experimental component breaks the consistency rules | yes |
+| `npm test` | `build:package`, then `tests/*.test.mjs` | the npm package does not build, or a test on the built package fails | yes |
 | `npm run check:component -- <name>` | `check-component.mjs` | one component breaks them; use it while building | no |
 
 `npm run check` runs the type check, lint, `check:registry` and `check:tokens`.
